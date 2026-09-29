@@ -1,0 +1,113 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.24.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "ZTtp",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "IcUF",
+      "code_hash": "1292bb3870b02ac9a75c85eae643ccb7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"the-problem-mean-field-theory-solves\">The problem mean field theory solves</h1>\n<span class=\"paragraph\">If we have a system that interacts with one another where the system contains N seperate entities that all bounce around and engage with each other in some capacity, how could we analyze the behaviour of the system?</span>\n<span class=\"paragraph\">If we simply care about the rough behaviours, we can split the n seperate entities up independently by considering their average interaction patterns. Something akin to <marimo-tex class=\"arithmatex\">||(E[E[X|Y]] = E[X]||)</marimo-tex>.  </span>\n<span class=\"paragraph\">We replace the interactions of each variable with each other variable with the interactions with each variable to the average of all other variables. </span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hbol",
+      "code_hash": "f86d30dc4b0fc4ab1048a89f327590b3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"the-corresponding-foundation-of-mean-field-theory\">The corresponding foundation of Mean Field Theory</h1></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PoxH",
+      "code_hash": "10e3c8b153d1c7f1d17d57016b4ebfcc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"boltzmann-distribution\">Boltzmann Distribution</h2>\n<span class=\"paragraph\">The boltzmann distribution gives us the probability of a particular microstate given a macrostate of the system. In other words, if the macrostate is how much energy a system has, a microstate would describe the probability of the 'energies' of each individual particle. This might not be precise, but it might be good enough for now.</span>\n<marimo-tex class=\"arithmatex\">||[p(s) = \\frac{\\exp(-\\beta H(s))}{Z}, Z= \\sum_s \\exp(\\beta H(s)), \\beta = \\frac{1}{k_\\beta T}||]</marimo-tex></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "FMGc",
+      "code_hash": "cab71e9f5389a618cebac5c697a37e5d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ising-model\">Ising Model</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "WaID",
+      "code_hash": "2ce3f2d97e7f309746e8f2811a702977",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"weiss-molecular-field-theor\">Weiss Molecular Field Theor</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "cgBW",
+      "code_hash": "616dfcc28d69cc34e4c2dad23198f8f7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"gibbs-bogoliubov-feynman-inequality\">Gibbs-Bogoliubov-Feynman Inequality</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RjwN",
+      "code_hash": "c95591f8c2b4c357d62b876cb02452aa",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"landau-theory\">Landau theory</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
