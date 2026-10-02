@@ -20,12 +20,12 @@
     },
     {
       "id": "MJUe",
-      "code_hash": "a17c7b56b8df349650e2182428ddf3cb",
+      "code_hash": "534e6716cc6d7f547fd09ae69c88c19a",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">In our attempt to uncover a theory for learning mechanics, one particularly useful avenue might be to gather insight from solved solutions in simpler but adjacent examples. We might look at smaller networks and ask the question like: \"When a simple model generalizes to perform well at a specific task, what specifically does it learn to garner insight for its solution?\" Another way to ask this is, precicely how does a simple model understand the information that it's been given? And ajointly, how does that compare to the patterns we can analytically discover about a given data system?</span>\n<span class=\"paragraph\">The statistics of an arbitrary data system isn't easy to parse, so instead we opt for a more specific structure.</span>\n<span class=\"paragraph\">The following is a perfect binary tree, and samples can be determined by enumerating each of the branches as features for the leaves, with 1's for those features if there is a path from the root to the leaf and 0 otherwise.</span>\n<span class=\"paragraph\">You can ascribe any particular semantic structure you would like to these samples. The branches might describe something akin to species of plants. Regardless of the specific meanings you give to each datapoint, the data itself has a very particular structure.</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"introduction\">Introduction</h1>\n<span class=\"paragraph\">In our attempt to uncover a theory for learning mechanics, one particularly useful avenue might be to gather insight from solved solutions in simpler but adjacent examples. We might look at smaller networks and ask the question like: \"When a simple model generalizes to perform well at a specific task, what specifically does it learn to garner insight for its solution?\" Another way to ask this is, precicely how does a simple model understand the information that it's been given? And ajointly, how does that compare to the patterns we can analytically discover about a given data system?</span></span>"
           }
         }
       ],
@@ -33,7 +33,20 @@
     },
     {
       "id": "vblA",
-      "code_hash": "07d47470bb50e57349d677863002548f",
+      "code_hash": "bb3d6a264e08a6eaf276e2bfef5856ea",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"data-statistics\">Data Statistics</h1>\n<span class=\"paragraph\">The statistics of an arbitrary data system isn't easy to parse, so instead we opt for a more specific structure.</span>\n<span class=\"paragraph\">The following is a binary tree. </span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "45f3175fdaeaf6633ea896fe84b7c03c",
       "outputs": [
         {
           "type": "data",
@@ -42,43 +55,36 @@
           }
         }
       ],
-      "console": [
-        {
-          "type": "stream",
-          "name": "stdout",
-          "text": "0 1\n0 2\n1 3\n1 4\n2 5\n2 6\n3 7\n3 8\n4 9\n4 10\n5 11\n5 12\n6 13\n6 14\n",
-          "mimetype": "text/plain"
-        }
-      ]
-    },
-    {
-      "id": "bkHC",
-      "code_hash": "a02ff534cedfa94d73f2d687843eb3bf",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Now we know that our matrix has a specific structure, but what can we determine about the statistics of the dataset? In other words, should a function approximator successfully approximate this data, what might we expect it to learn? Le</span></span>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "vxrq",
-      "code_hash": "b41d08021f2fa0a27581651c27a63dd5",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "application/vnd.marimo+mimebundle": "{\"image/png\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAzAAAAM6CAYAAABek6Z9AAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAewgAAHsIBbtB1PgAANnZJREFUeJzt3Xm4VXW9+PEP5xxBUAaFkAOHQdEYRDQRLac0xVlRca6riZSl5a1HtPLetMFuat3HckpxSNGuJQ43sXJ8yJJSOBoCjjgzKYLMg3AO6/eHP/aVR0BQ1l7nu8/r9Tzf59mw1tnrc/c94XmftdfaLSIiCwAAgARUFT0AAADAxhIwAABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDIEDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQDAEDAAAkQ8AAAADJqCl6gDy1bNkyBg4cGBERc+bMicbGxoInAgCA5qO6ujo6d+4cERGTJ0+OlStXfurnrOiAGThwYEycOLHoMQAAoNkbPHhw1NfXf+rn8RYyAAAgGRV9BmbOnDmlx6vnHh+x+t0Cp2levjyof9EjAABQsG27dIhrJ14eEWv/bP5pVHTArHXNy+p3I1a/XdwwzczcmV2KHgEAgCZkc12P7i1kAABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDIEDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDIEDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDJqynWgfffdNw477LCoq6uLVatWxeuvvx5//OMf47nnnivXCAAAQOJyD5gddtghRo8eHfvss89Htv3sZz+L//mf/4lvfvObsWjRorxHAQAAEpdrwHTt2jXGjRsXPXr0iIaGhrjjjjvi8ccfj5YtW8Zxxx0Xhx12WJx22mnRrVu3OOSQQ2LlypV5jgMAACQu12tgrrnmmujRo0esXr06TjjhhDjzzDPj1ltvjVGjRsXhhx8eP/nJTyIi4otf/GKcf/75eY4CAABUgNwCZuDAgXHcccdFRMTtt98ef/zjHz+yz49+9KOYMmVKRER873vfiy233DKvcQAAgAqQW8Cccsoppcc33HDDOvfJsixGjRoVERHt27ePww8/PK9xAACACpBbwBx44IEREbFkyZKYMGHCevd77LHHSo+/9KUv5TUOAABQAXILmJ133jkiIl5++eVobGxc734vv/xyNDQ0rPU1AAAA65LLXcg6dOgQbdu2jYiIGTNmbHDfxsbGePvtt6Ouri66d+++Scfp1q3bBrfX1tZu0vMBAABNWy4BsyZeIiKWLl36sfsvWbLkI1+3MT4ujgAAgMqSy1vIWrZsWXq8atWqj91/zT6tWrXKYxwAAKBC5HIG5sNnXTbm1sitW7eOiP87E7Ox6urqNri9trY2Jk6cuEnPCQAANF25BMzChQtLjzt06PCx+6/Z58NftzFmzpy5SfsDAABpy+UtZMuXLy/FRa9evTa4b5s2baJTp04RETFt2rQ8xgEAACpEbrdRfvbZZyMionfv3tGuXbv17jd48ODS48mTJ+c1DgAAUAFyC5gHHnggIiKqq6vjiCOOWO9+Rx99dOnx2LFj8xoHAACoALkFzJgxY2Lx4sURETFy5Miorq7+yD6dO3eOM888MyIipk6dGvX19XmNAwAAVIDcAmbu3Llx2WWXRUTEoEGD4uabby7dbSzig3i59957Y9ttt42IDyIHAABgQ3K5C9kaP//5z2O33XaLE088Mc4444w4+uijY8KECdGyZcvYe++9S7dYvuiii+Khhx7KcxQAAKAC5BowWZbFySefHE888URccMEFUVdXF4cddlhp+9SpU+Oiiy5y7QsAALBRcg2YiA8i5qqrroqrrroqdtlll+jWrVs0NDTE66+/Hq+++mrehwcAACpI7gHzYVOmTIkpU6aU85AAAEAFye0ifgAAgM1NwAAAAMkQMAAAQDIEDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDIEDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDIEDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQDAEDAAAkQ8AAAADJqCl6gHL58qD+MXdml6LHaDYemjWp6BGalUO77lb0CAAAZeEMDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDIEDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDIEDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMmoKdeBWrRoEf369Yva2tqIiJg7d248++yz5To8AABQAXINmGHDhsXee+8de+yxR+y+++6x9dZbl7Y9+OCDcfjhh+d5eAAAoMLkGjDXX399dOrUKSIiGhsb4/nnn4/+/fvneUgAAKCC5RowY8aMiWnTpkV9fX0888wzsWLFimhoaMjzkAAAQAXLNWDOOeectf5cXV2d5+EAAIAK5y5kAABAMgQMAACQDAEDAAAko2yfA5OHbt26bXD7ms+cAQAAKkPSATNjxoyiRwAAAMrIW8gAAIBkJH0Gpq6uboPba2trY+LEiWWaBgAAyFvSATNz5syiRwAAAMrIW8gAAIBkCBgAACAZAgYAAEiGgAEAAJIhYAAAgGTkehey3r17R69evUp/rqr6v17q2LFjHHTQQWvtP3HixFi0aFGeIwEAAAnLNWBGjBgR3//+99e5bfDgwfHoo4+u9Xf77rtvjB8/Ps+RAACAhOUaMNOmTftIpGzIggUL8hsGAABIXq4Bc8stt8Qtt9yS5yEAAIBmxEX8AABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDIEDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDIEDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDIEDAAAkIyaogegMh3adbeiR2hWHpo1qegRmh3f4wBQDGdgAACAZAgYAAAgGQIGAABIhoABAACSIWAAAIBkCBgAACAZAgYAAEiGgAEAAJIhYAAAgGQIGAAAIBkCBgAASIaAAQAAkiFgAACAZAgYAAAgGQIGAABIhoABAACSIWAAAIBkCBgAACAZAgYAAEiGgAEAAJIhYAAAgGQIGAAAIBkCBgAASIaAAQAAkiFgAACAZAgYAAAgGQIGAABIhoABAACSIWAAAIBkCBgAACAZAgYAAEiGgAEAAJIhYAAAgGQIGAAAIBkCBgAASIaAAQAAklGT1xO3aNEiBg4cGPvvv3/sscce0bVr16itrY0WLVrEnDlzor6+Pu6888545pln8hoBAACoMLkFzPjx4+MLX/jCOrf1798/DjjggBg5cmTcddddMWLEiFi8eHFeowAAABUit7eQtW7dOiIi5syZE7/+9a/jmGOOiV122SX69esXp556akycODEiIk466aT485//HFVV3s0GAABsWG5nYGbPnh3XX399/Pa3v42VK1eute3FF1+MMWPGxD333BNDhw6NfffdN0aMGBGjRo3KaxwAAKAC5Hba46ijjoobbrjhI/GyRmNjY3z729+O1atXR8QHZ2IAAAA2JLeAWRMmGzJ9+vSYM2dORETssMMOeY0CAABUiEIvPKmqqor27dtHRMTy5cuLHAUAAEhAoQFz2GGHlS72r6+vL3IUAAAgAbldxP9xtthii7j88stLf/4kF/B369Ztg9tra2s3+TkBAICmq7CAueaaa2LAgAERETF69OgYP378Jj/HjBkzNvdYAABAE1bIW8hGjhwZX//61yMi4rnnnotvfvObRYwBAAAkpuxnYM4+++z4xS9+ERERr732Whx66KGxbNmyT/RcdXV1G9xeW1tb+sBMAAAgfWUNmOHDh8d1110XERFvvvlmfOlLX4qZM2d+4uf7NF8LAACkp2xvITvzzDPjxhtvjKqqqnjrrbfiwAMPjDfffLNchwcAACpAWQLmjDPOWCteDjjggHj99dfLcWgAAKCC5B4w//Zv/xY333xzVFdXx5tvvileAACATyzXa2C+/OUvx29/+9u14uWNN97I85AAAEAFy+0MzCmnnBK33nprVFdXxxtvvCFeAACATy23MzA33HBD1NR88PTt2rWLcePGfezX9O7dO1avXp3XSAAAQOJyC5iqqv87ubPtttvGtttu+7Ff06JFi7zGAQAAKkBuAdO/f/+1ImZjNDY25jQNAABQCXILmOnTp+f11AAAQDNVtg+yBAAA+LQEDAAAkAwBAwAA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AACSIWAAAIBkCBgAACAZAgYAAEiGgAEAAJJR0R9kCQAAVBZnYAAAgGQIGAAAIBkCBgAASIaAAQAAkiFgAACAZAgYAAAgGQIGAABIhoABAACSIWAAAIBk1BQ9AGtr27ZtDB06NPbYY4/o1KlTvPfee/Hss8/GvffeG/Pnzy96vIrTp0+f2GOPPWLw4MHRrVu3iIh44YUX4uKLLy54ssrTo0eP2HfffaN3797RpUuX6NChQyxatCheeumleOSRR+K5554resSK06dPn9hvv/2iR48eUVtbG23atIn58+fHCy+8EA8//HBMmzat6BEr3mc+85m4+uqro7q6OiIi/vKXv8Qtt9xS8FTp23vvveO73/3uRu171113xZgxY3KeqPnZaaed4qijjorevXtH+/bt4+23345XXnklxo4dG7NmzSp6vKQNGDAgLrnkkk36mtmzZ8d5552X00RNU2Y1jXXSSSdlc+fOzdZl0aJF2de+9rXCZ6yU9Yc//CFbsGDBOl/rv//974XPV0nroIMOyt544411vtYf9tBDD2W9evUqfN5KWEcccUQ2c+bMj33NH3jggayurq7weSt53XfffWu95ldffXXhM1XCOvnkkz/2+3uNSy65pPB5K2ltv/322dixY9f7ejc2NmY33nhj4XOmvA466KCN/v5e4+mnny587nIuZ2CaiFNPPTXuuOOOqKqqitmzZ8eoUaNi2rRp0aNHj/ja174W22+/fYwaNSpatWoV11xzTdHjJm/PPfeMtm3bxosvvhj19fVRX18fV1xxRbRs2bLo0SpOXV1d9OzZMyIiZs2aFQ8++GA8/fTT8d5770VtbW0cf/zxse+++8YhhxwS//znP2PfffeNV199teCp09a9e/fo3LlzTJgwIerr62P69Okxc+bMaNWqVfTo0SNOPfXU2HHHHePII4+Mf/7znzFo0KCYM2dO0WNXnNNPPz2OPfbYWLZsWbRp06bocSrWyJEj44033ljv9ueff758w1S4QYMGxYMPPhidOnWKhoaGGDt2bIwbNy7efffd2HrrrWOXXXaJoUOHRt++fYseNWmTJ0+OE0444WP3O/vss2PIkCEREXHnnXfmPVaTU3hFNffVuXPnbNGiRVmWZdnLL7+cde7cea3t7du3z55++uksy7Ls/fffz3r37l34zKmvPfbYI2vbtu1af7d8+fIsy5yB2dzrjDPOyKZOnZqdeOKJWXV19Tr3ufDCC0u/RXrssccKnzn11a1bt2ybbbZZ7/YWLVpkv/jFL0qv+W9+85vCZ660VVdXl82fPz/LsiwbOXJk6bV2BmbzrA+fgdl1110Ln6c5rM6dO2dz5szJsizLpk+fvsHXfaeddip83kpf1dXV2axZs0o/G37mM58pfKYyr8IHaPbriiuuKP1DfPDBB69zn9122620zy233FL4zJW4BEw+q1OnTllVVdXH7vf444+Xvsd79uxZ+NyVvmpqako/YE+bNq3weSptPfzww1mWZdmtt96a7bzzzgJmMy8BU/71hz/8IcuyLFu5cmU2cODAwudp7uuYY44p/W9gzJgxhc9T7uUuZE3AySefHBERr776ajz66KPr3GfSpEnx1FNPRUTEcccdF1tssUXZ5oNPY+7cubF69eqP3e/hhx8uPe7fv3+eIxERDQ0NMXv27IiIqKnxbuLN6ZxzzokhQ4bE22+/vdEXmkNT1qtXrxg2bFhERIwePTomT55c8EScddZZpcc33nhjgZMUw3+1Cta7d+/o0aNHRESMGzdug/s+9thjsddee0WHDh1i9913LwUNVIIPX3/UokWLAidpHjp27Bg77LBDRERMnDix4GkqR+/eveOKK66IiIhzzz035s+fH127di14qso2bNiwOOuss6Jjx46xZMmSeOONN2LcuHHx5JNPFj1axTjttNNKd9K7/fbbC56GLl26xBFHHBEREW+++WY88sgjBU9UfgKmYAMGDCg9/rgLDT+8feeddxYwVJSDDz649NhFt/nq169f/OY3v4lWrVrF0qVL3TZ8M2nRokXcdtttsdVWW8WYMWPi3nvvLXqkZuGHP/zhOv/+6aefjq997Wvxr3/9q8wTVZ599tknIiJWrlwZTz75ZLRq1SqOOuqo2G+//eIzn/lMLFy4MCZPnhxjx46NmTNnFjxt5fvqV79aOnN+8803R5ZlBU9UfgKmYN27dy89njFjxgb3/fD2D38dpO6www6LvffeOyIixo8fv8E7CrFpTjzxxDjppJMi4oPPmaqrq4udd945IiL+8Y9/xNlnnx0vvvhikSNWjAsuuCD22WefmDdvXpx77rlFj1PxFi9eHI899lhMmTIlpk+fHsuWLYtevXrF0KFDY/DgwTFo0KD4xz/+EUcfffR6357Nxlnzb8Zbb70Vu+++e9xxxx2lM7gf9qtf/Sp+/etfx0UXXRSNjY3lHrPZGD58eERENDY2NuvPlSr8QpzmvH7wgx+ULsI64ogjNrjvoEGDSvv+8pe/LHz2Slsu4i9m1dbWZjNmzMiyLMtWrVqV7bXXXoXPVEnrkksuydbliSeeyA499NDC56uUNWDAgGzFihVZlmXZl7/85bW2uYh/86/OnTtnW2211Xq3jxgxImtoaMiyLMvee++9bNttty185pTXwoULsyzLspkzZ5Ye/+lPf8q+8Y1vZKeddlp2ySWXZNOnTy99n//ud78rfOZKXfvvv3/pdX7ggQcKn6fAVfgAzXp9+IeLIUOGbHDfgQMH+o9gjkvAlH+1adMmmzBhQun7+vvf/37hM1Xa6tevXzZs2LBs2LBh2Ve+8pXsxz/+cTZ16tTSa3733Xdnbdq0KXzOlFdNTU32zDPPrPcHCgFTzPrJT35Set1/9KMfFT5PymvVqlVr/QLk7LPP/sg+7dq1y5588snSPscdd1zhc1fiuu2220qv8dChQwufp8BV+ADNen348wGOPvroDe671157lfb9+c9/XvjslbYETHlXq1atskceeaT0PT1q1KjCZ2ouq0WLFmv98uT3v/994TOlvNb8oLxgwYKsW7duH9kuYIpZ7dq1y1auXJllWZbV19cXPk/Ka8GCBaXv4QcffHC9+/Xt2zdrbGzMsizLHn300cLnrrTVrl27bOnSpVmWZdmsWbPW+9lqzWG5jXLBFi5cWHrcoUOHDe774e0f/jpITcuWLeN///d/Sxfujx49Os4+++yCp2o+siyLH//4x6U715x88smx4447FjxVmnbdddf4/ve/HxEfXAPjAuamY9GiRfHCCy9ERMROO+1U8DRpW7BgQenx3Xffvd79XnzxxZg6dWpEROm6RjafU089Ndq0aRMREbfeemuzvs7IRfwFmzZtWulxr169Nrhvz5491/l1kJKWLVvGvffeG4cddlhERNxxxx1x5plnNsu7qBTtvvvuiyFDhkRExOc///l45ZVXCp4oPbvttltsscUW0dDQEIceemgccsghH9mnXbt2pceHHXZYjBkzJiIi7rrrrtJj8rFkyZKIiNhqq60KniRtL7/8culnkI+7ycobb7wRAwcOjNatW0f79u39wnUzWvPZL6tXr46bb7654GmKJWAKNmXKlFi9enVUVVXFoEGDNrjv4MGDS499iBQp2mKLLeKee+6JI488MiIifve738UZZ5yxUR90yeb34R8sfDjup1NTU1P6oL8N2XHHHUtnu9b8ppr8rPkMnnnz5hU8SdomTZpU+mXHhz+za11atWpVevz+++/nOldzsssuu5R+DvzrX/8ar776asETFUvAFGzevHnx5JNPxt577x0HHHBAtGnTJpYtW/aR/aqrq0u/sX7ppZecgSE5W2yxRdx9991x1FFHRcQH8XL66aeLlwL169ev9Hj69OkFTpKucePGxQknnLDBfbp37x5XXnllRET85S9/Kf3m1Ocd5at///6ldzY888wzxQ6TuD/+8Y9xwQUXRMQHZx3//Oc/r3O/Fi1axMCBAyPig49+WLFiRdlmrHQjRowoPb7xxhsLnKTpKPxCnOa+RowYUbo47oILLljnPmeeeWZpn+9973uFz1yJy0X8+a2amprsvvvuK30P33777VlVVVXhczXn1bFjx+ztt9/OsizLFi5cmLVq1arwmSp1uYi//Kuqqmqtm4Scfvrphc+U+lpz98JXX301a9269Tr3Ofnkk0uv+bXXXlv4zJWyWrZsmc2dOzfLsiybO3du1rJly8JnagKr8AGa/aqqqsomT56cZVmWLV++PDvxxBPX2n7IIYeU7rv+xhtvZFtuuWXhM1fiEjD5rOrq6uyee+4p/Ufttttuy1q0aFH4XJW6WrRokf3kJz/J9txzz/Xu86UvfSl7/vnnS/8/+e53v1v43JW8BMzmXb169couuOCCrH///uvc3rt37+zBBx8sveZPPfWUX5hshnXwwQeX7jD2pz/9KevUqdNa2w8//PBs/vz5pV+KdO/evfCZK2V9OAyvvPLKwudpCqvF/39AwbbffvsYP3581NbWRsQHd/KYNm1a9OzZs3Q6dv78+fHFL34xpkyZUuSoFeH444+PU089da2/O+6446K6ujrmzp0bf/3rX9fadumll8azzz5bxgkrxwUXXBBXXHFFRESsWrUqxo4d+7FvG7vtttvigQceKMd4Fae6ujoaGhoi4oN/M2bNmhXvvPNOLFy4MNq1axcDBgyI7bbbrrT/L37xi7jwwguLGrdZ2HnnnUvXu1xzzTXx7W9/u+CJ0jZo0KCor6+PiIg5c+aUvsdXrlwZPXv2jAEDBkRV1Qc3Wa2vr48jjjgi3n333SJHrhjf+c53Sm+HXL58eTz11FOxaNGi+OxnPxt9+/aNiIjFixfHsGHDSnc55NN7+OGHS9cgDRgwIJ577rmCJ2oaCq8o64PVuXPnbPTo0dmyZcuyD3v//feze+65x28zNuP6j//4j2xT+MTyT75++tOfbtJrnWVZdv755xc+d8rre9/7XvbII4985N+SNZYtW5bdc8892T777FP4rM1hOQOzedc222yT/exnP8smTJiQNTQ0rPN7/Pnnn8/OO++8rKampvB5K20ddNBBa30A8RorV67MxowZk332s58tfMZKWj179iyd+frHP/5R+DxNZTkD0wRtvfXWscsuu0THjh1j/vz58dxzz611D3Y+vT59+sSAAQM2ev+///3vMWfOnBwnqlz9+/df62LxjTF58mQ3qtgMWrZsGT169Ija2trYZpttYvny5TF79ux44YUXmvXnB5Rb27ZtS7dXfuWVV5zN3Yzatm0bPXr0iC5dukSbNm1iwYIF8dJLL/n3ugzq6upixx13jLZt28a8efPi2WefjaVLlxY9VsXp0aNH6e5jL7zwgpt//H8CBgAASEZV0QMAAABsLAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDIEDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQDAEDAAAkQ8AAAADJEDAAAEAyBAwAAJAMAQMAACRDwAAAAMkQMAAAQDIEDAAAkAwBAwAAJEPAAAAAyRAwAABAMgQMAACQjP8HvexKPECEXBkAAAAASUVORK5CYII=\", \"__metadata__\": {\"image/png\": {\"width\": 408, \"height\": 413}}}"
-          }
-        }
-      ],
       "console": []
     },
     {
       "id": "lEQa",
+      "code_hash": "ea8a55118a9d6e97557d820188af84b2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">This binary tree can provide a simple structure to how we generate data. Consider the following</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "fdaff67e9a7c86637985d9a2707e313e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
       "code_hash": "c3a217ac432f0f9f5d30960605c73cac",
       "outputs": [
         {
@@ -91,7 +97,7 @@
       "console": []
     },
     {
-      "id": "ZGhk",
+      "id": "SFPL",
       "code_hash": "057254f0b6d22181ff244a5c72156ff0",
       "outputs": [
         {
@@ -104,7 +110,7 @@
       "console": []
     },
     {
-      "id": "rmHa",
+      "id": "BYtC",
       "code_hash": "fd0337cd73f7336eeed8a670afd56883",
       "outputs": [
         {
@@ -117,7 +123,7 @@
       "console": []
     },
     {
-      "id": "PKri",
+      "id": "RGSE",
       "code_hash": "797f65c75065750234446e5a3937ff37",
       "outputs": [
         {
@@ -137,8 +143,21 @@
       ]
     },
     {
-      "id": "SFPL",
-      "code_hash": "7c1c7360c773df6ab2b2c2bcd67acc28",
+      "id": "Kclp",
+      "code_hash": "e181efcf155eef21719f37511de1f32f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "f412a2fd1e1b67116c4c3d718d1923e0",
       "outputs": [
         {
           "type": "data",
@@ -150,13 +169,7 @@
       "console": []
     },
     {
-      "id": "xhbR",
-      "code_hash": null,
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "BYtC",
+      "id": "Hstk",
       "code_hash": "9192d3d932d1d86972e386a6629c6e46",
       "outputs": [
         {
@@ -169,53 +182,25 @@
       "console": []
     },
     {
-      "id": "RGSE",
+      "id": "nWHF",
       "code_hash": "f198ca194d84e95f109bae9bf58ed02d",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
-      "id": "Kclp",
+      "id": "iLit",
       "code_hash": "c56f1688cb516754e85039d1c26d465b",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     },
     {
-      "id": "emfo",
-      "code_hash": "74722a61064d33698aefc3437ab2523d",
-      "outputs": [
-        {
-          "type": "error",
-          "ename": "exception",
-          "evalue": "sub got incompatible shapes for broadcasting: (8, 15), (8, 14).\n--------------------\nFor simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.",
-          "traceback": null
-        }
-      ],
-      "console": [
-        {
-          "type": "stream",
-          "name": "stderr",
-          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_4313/__marimo__cell_emfo_.py\"</span>, line <span class=\"m\">14</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">loss</span> <span class=\"o\">=</span> <span class=\"n\">train_step</span><span class=\"p\">(</span><span class=\"n\">model</span><span class=\"p\">,</span> <span class=\"n\">optimizer</span><span class=\"p\">,</span> <span class=\"n\">X</span><span class=\"p\">,</span> <span class=\"n\">Y</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/mnt/c/Users/grays/OneDrive/Desktop/github things/PhysicsofLearning/.venv/lib/python3.14/site-packages/flax/nnx/transforms/compilation.py\"</span>, line <span class=\"m\">1023</span>, in <span class=\"n\">__call__</span>\n<span class=\"w\">    </span><span class=\"n\">pure_args_out</span><span class=\"p\">,</span> <span class=\"n\">pure_kwargs_out</span><span class=\"p\">,</span> <span class=\"n\">pure_out</span> <span class=\"o\">=</span> <span class=\"bp\">self</span><span class=\"o\">.</span><span class=\"n\">jitted_fn</span><span class=\"p\">(</span>\n<span class=\"w\">                                               </span><span class=\"pm\">~~~~~~~~~~~~~~^</span>\n<span class=\"w\">    </span>  <span class=\"o\">*</span><span class=\"n\">pure_args</span><span class=\"p\">,</span> <span class=\"o\">**</span><span class=\"n\">pure_kwargs</span>\n<span class=\"w\">      </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span><span class=\"p\">)</span>\n<span class=\"w\">    </span><span class=\"pm\">^</span>\n  File <span class=\"nb\">\"/mnt/c/Users/grays/OneDrive/Desktop/github things/PhysicsofLearning/.venv/lib/python3.14/site-packages/flax/nnx/transforms/compilation.py\"</span>, line <span class=\"m\">138</span>, in <span class=\"n\">__call__</span>\n<span class=\"w\">    </span><span class=\"n\">out</span> <span class=\"o\">=</span> <span class=\"bp\">self</span><span class=\"o\">.</span><span class=\"n\">f</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"n\">args</span><span class=\"p\">,</span> <span class=\"o\">**</span><span class=\"n\">kwargs</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/tmp/marimo_4313/__marimo__cell_Kclp_.py\"</span>, line <span class=\"m\">5</span>, in <span class=\"n\">train_step</span>\n<span class=\"w\">    </span><span class=\"n\">loss</span><span class=\"p\">,</span> <span class=\"n\">grads</span> <span class=\"o\">=</span> <span class=\"n\">nnx</span><span class=\"o\">.</span><span class=\"n\">value_and_grad</span><span class=\"p\">(</span><span class=\"n\">loss_fn</span><span class=\"p\">)(</span><span class=\"n\">model</span><span class=\"p\">)</span>\n<span class=\"w\">                  </span><span class=\"pm\">~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^</span>\n  File <span class=\"nb\">\"/mnt/c/Users/grays/OneDrive/Desktop/github things/PhysicsofLearning/.venv/lib/python3.14/site-packages/flax/nnx/graphlib.py\"</span>, line <span class=\"m\">2114</span>, in <span class=\"n\">update_context_manager_wrapper</span>\n<span class=\"w\">    </span><span class=\"k\">return</span> <span class=\"n\">f</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"n\">args</span><span class=\"p\">,</span> <span class=\"o\">**</span><span class=\"n\">kwargs</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/mnt/c/Users/grays/OneDrive/Desktop/github things/PhysicsofLearning/.venv/lib/python3.14/site-packages/flax/nnx/transforms/autodiff.py\"</span>, line <span class=\"m\">250</span>, in <span class=\"n\">grad_wrapper</span>\n<span class=\"w\">    </span><span class=\"n\">fn_out</span> <span class=\"o\">=</span> <span class=\"n\">gradded_fn</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"n\">pure_args</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/mnt/c/Users/grays/OneDrive/Desktop/github things/PhysicsofLearning/.venv/lib/python3.14/site-packages/flax/nnx/transforms/autodiff.py\"</span>, line <span class=\"m\">122</span>, in <span class=\"n\">__call__</span>\n<span class=\"w\">    </span><span class=\"n\">out</span> <span class=\"o\">=</span> <span class=\"bp\">self</span><span class=\"o\">.</span><span class=\"n\">f</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"n\">args</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/tmp/marimo_4313/__marimo__cell_Kclp_.py\"</span>, line <span class=\"m\">4</span>, in <span class=\"n\">loss_fn</span>\n<span class=\"w\">    </span><span class=\"k\">return</span> <span class=\"mf\">0.5</span> <span class=\"o\">*</span> <span class=\"n\">jnp</span><span class=\"o\">.</span><span class=\"n\">mean</span><span class=\"p\">(</span><span class=\"n\">jnp</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">((</span><span class=\"n\">Y</span> <span class=\"o\">-</span> <span class=\"n\">m</span><span class=\"p\">(</span><span class=\"n\">X</span><span class=\"p\">))</span> <span class=\"o\">**</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"n\">axis</span><span class=\"o\">=-</span><span class=\"mi\">1</span><span class=\"p\">))</span>\n<span class=\"w\">                                   </span><span class=\"pm\">~~^~~~~~</span>\n  File <span class=\"nb\">\"/mnt/c/Users/grays/OneDrive/Desktop/github things/PhysicsofLearning/.venv/lib/python3.14/site-packages/jax/_src/numpy/array_methods.py\"</span>, line <span class=\"m\">1532</span>, in <span class=\"n\">op</span>\n<span class=\"w\">    </span><span class=\"k\">return</span> <span class=\"nb\">getattr</span><span class=\"p\">(</span><span class=\"bp\">self</span><span class=\"o\">.</span><span class=\"n\">aval</span><span class=\"p\">,</span> <span class=\"sa\">f</span><span class=\"s2\">\"_</span><span class=\"si\">{</span><span class=\"n\">name</span><span class=\"si\">}</span><span class=\"s2\">\"</span><span class=\"p\">)(</span><span class=\"bp\">self</span><span class=\"p\">,</span> <span class=\"o\">*</span><span class=\"n\">args</span><span class=\"p\">)</span>\n<span class=\"w\">           </span><span class=\"pm\">~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^</span>\n  File <span class=\"nb\">\"/mnt/c/Users/grays/OneDrive/Desktop/github things/PhysicsofLearning/.venv/lib/python3.14/site-packages/jax/_src/numpy/array_methods.py\"</span>, line <span class=\"m\">758</span>, in <span class=\"n\">_operator_sub</span>\n<span class=\"w\">    </span><span class=\"k\">return</span> <span class=\"n\">ufuncs</span><span class=\"o\">.</span><span class=\"n\">subtract</span><span class=\"p\">(</span><span class=\"bp\">self</span><span class=\"p\">,</span> <span class=\"n\">cast</span><span class=\"p\">(</span><span class=\"n\">ArrayLike</span><span class=\"p\">,</span> <span class=\"n\">other</span><span class=\"p\">))</span>\n<span class=\"w\">           </span><span class=\"pm\">~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n  File <span class=\"nb\">\"/mnt/c/Users/grays/OneDrive/Desktop/github things/PhysicsofLearning/.venv/lib/python3.14/site-packages/jax/_src/numpy/ufunc_api.py\"</span>, line <span class=\"m\">183</span>, in <span class=\"n\">__call__</span>\n<span class=\"w\">    </span><span class=\"k\">return</span> <span class=\"n\">call</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"n\">args</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/mnt/c/Users/grays/OneDrive/Desktop/github things/PhysicsofLearning/.venv/lib/python3.14/site-packages/jax/_src/numpy/ufuncs.py\"</span>, line <span class=\"m\">1678</span>, in <span class=\"n\">subtract</span>\n<span class=\"w\">    </span><span class=\"n\">out</span> <span class=\"o\">=</span> <span class=\"n\">lax</span><span class=\"o\">.</span><span class=\"n\">sub</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"n\">promote_args</span><span class=\"p\">(</span><span class=\"s2\">\"subtract\"</span><span class=\"p\">,</span> <span class=\"n\">x</span><span class=\"p\">,</span> <span class=\"n\">y</span><span class=\"p\">))</span>\n<span class=\"gr\">TypeError</span>: <span class=\"n\">sub got incompatible shapes for broadcasting: (8, 15), (8, 14).</span>\n<span class=\"x\">--------------------</span>\n<span class=\"x\">For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.</span>\n</pre></div>\n</span>",
-          "mimetype": "application/vnd.marimo+traceback"
-        }
-      ]
+      "id": "ZHCJ",
+      "code_hash": "440cb68fb4228d7bf5630a084de184aa",
+      "outputs": [],
+      "console": []
     },
     {
-      "id": "Hstk",
+      "id": "ROlb",
       "code_hash": "cb02f61cd7e402e9e5a8a31a28ff62d4",
       "outputs": [
         {
@@ -228,20 +213,13 @@
       "console": []
     },
     {
-      "id": "nWHF",
-      "code_hash": "78d7fd0bf6b98054907c99f63af3a141",
-      "outputs": [
-        {
-          "type": "error",
-          "ename": "multiple-defs",
-          "evalue": "The variable 'x' was defined by another cell",
-          "traceback": []
-        }
-      ],
+      "id": "qnkX",
+      "code_hash": "0ee044ed4268a6177b1fb31887dff58b",
+      "outputs": [],
       "console": []
     },
     {
-      "id": "iLit",
+      "id": "TqIu",
       "code_hash": "c6417e110683623def9dca9b26cef51d",
       "outputs": [
         {
@@ -254,31 +232,31 @@
       "console": []
     },
     {
-      "id": "ZHCJ",
-      "code_hash": "d16b3af8d1bcb852078ced16d4461979",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "ROlb",
-      "code_hash": "452d4477e10afe0daf7b517a7a390209",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "qnkX",
-      "code_hash": "8d696f413d12ab418cb0d7afa01973c2",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "TqIu",
-      "code_hash": "020b48c58e10cc5103942cfd5ce3a684",
-      "outputs": [],
-      "console": []
-    },
-    {
       "id": "Vxnm",
+      "code_hash": "ed6b187f37ba7d77a2c0d3e33ae7569f",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "935e882bfac04bed225c58253c01ac97",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "a9b172e06af47a0b3261ab1fa53ce14d",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "c0e979f08b04f9bab65f44cfaeb76d37",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
       "code_hash": null,
       "outputs": [],
       "console": []

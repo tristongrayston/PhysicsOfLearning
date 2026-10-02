@@ -6,34 +6,27 @@
   },
   "cells": [
     {
-      "id": "ZTtp",
-      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "IcUF",
-      "code_hash": "1292bb3870b02ac9a75c85eae643ccb7",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"the-problem-mean-field-theory-solves\">The problem mean field theory solves</h1>\n<span class=\"paragraph\">If we have a system that interacts with one another where the system contains N seperate entities that all bounce around and engage with each other in some capacity, how could we analyze the behaviour of the system?</span>\n<span class=\"paragraph\">If we simply care about the rough behaviours, we can split the n seperate entities up independently by considering their average interaction patterns. Something akin to <marimo-tex class=\"arithmatex\">||(E[E[X|Y]] = E[X]||)</marimo-tex>.  </span>\n<span class=\"paragraph\">We replace the interactions of each variable with each other variable with the interactions with each variable to the average of all other variables. </span></span>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
       "id": "Hbol",
-      "code_hash": "f86d30dc4b0fc4ab1048a89f327590b3",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "aad6a2039e4a4e26f2f92e5e15ca02ee",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"the-problem-mean-field-theory-solves\">The problem mean field theory solves</h1>\n<span class=\"paragraph\">If we have a system that interacts with one another where the system contains N seperate entities that all bounce around and engage with each other in some capacity, how could we analyze the behaviour of the system?</span>\n<span class=\"paragraph\">If we simply care about the rough behaviours, we can split the n seperate entities up independently by considering their average interaction patterns. Something akin to <marimo-tex class=\"arithmatex\">||(E[E[X|Y]] = E[X]||)</marimo-tex>.</span>\n<span class=\"paragraph\">We replace the interactions of each variable with each other variable with the interactions with each variable to the average of all other variables.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "5940ba670a9cb52b453a78d9a65fdee6",
       "outputs": [
         {
           "type": "data",
@@ -45,7 +38,7 @@
       "console": []
     },
     {
-      "id": "PoxH",
+      "id": "bkHC",
       "code_hash": "10e3c8b153d1c7f1d17d57016b4ebfcc",
       "outputs": [
         {
@@ -58,8 +51,8 @@
       "console": []
     },
     {
-      "id": "FMGc",
-      "code_hash": "cab71e9f5389a618cebac5c697a37e5d",
+      "id": "lEQa",
+      "code_hash": "7cc054713d80c298f89a0afc38842770",
       "outputs": [
         {
           "type": "data",
@@ -71,20 +64,20 @@
       "console": []
     },
     {
-      "id": "WaID",
-      "code_hash": "2ce3f2d97e7f309746e8f2811a702977",
+      "id": "PKri",
+      "code_hash": "d708b74b7ad17319e55df640128b3224",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"weiss-molecular-field-theor\">Weiss Molecular Field Theor</h2></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"weiss-molecular-field-theory\">Weiss Molecular Field Theory</h2></span>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "cgBW",
+      "id": "Xref",
       "code_hash": "616dfcc28d69cc34e4c2dad23198f8f7",
       "outputs": [
         {
@@ -97,7 +90,7 @@
       "console": []
     },
     {
-      "id": "RjwN",
+      "id": "SFPL",
       "code_hash": "c95591f8c2b4c357d62b876cb02452aa",
       "outputs": [
         {
