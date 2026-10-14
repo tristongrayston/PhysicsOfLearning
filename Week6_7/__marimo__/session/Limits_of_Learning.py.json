@@ -1,0 +1,60 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.24.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "ymlz",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hbol",
+      "code_hash": "843b2b9abbabf7567e9f06541fc30008",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Papers:</span>\n<ul>\n<li>On Lazy Training in Diff Programming</li>\n<li>A mean field view of the landscape of two-layer neural networks</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulGl",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "SJPC",
+      "code_hash": "fb925e414e68514f3aaf60c5922fefe8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"discretization-hypothesis\">Discretization Hypothesis</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "mFcN",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    }
+  ]
+}
