@@ -25,7 +25,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Lazy Training Dynamics
@@ -36,16 +36,30 @@ def _(mo):
 
     Lazy training is the term used for when a model...
     1. has weights that do not move far from initialization.
-    2. has weights that update in a similar fashion to a linearized model.
+    2. has weights that update in a similar fashion to its linearized model.
 
-    mo.image(src="Week2_3/public/half_snowman.png", width=400)
+    Here, we define linearized model to be the first order taylor series expansion around the initialization.
+
+
+
+    In other words, it is the phenomena that occurs when your model's weights stay confined within some small region. This occurs despite training loss decreasing.
+
+
 
     [When does it come about (i.e. what limit)]
+
+
 
     [What are the positives +]
 
     [What are the negatives -]
     """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.image(src=mo.notebook_location() / "public" / "lazy_training.png", width=400)
     return
 
 
@@ -63,8 +77,13 @@ def _(mo):
     [What are the positives +]
 
     [What are the negatives -]
+    """)
+    return
 
 
+@app.cell
+def _(mo):
+    mo.md(r"""
     ### Mean Field Dynamics
 
     The first guess of what you might do with this idea is scaling the width and the depth.

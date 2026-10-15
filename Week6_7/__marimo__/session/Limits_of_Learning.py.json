@@ -33,20 +33,26 @@
     },
     {
       "id": "QJNU",
-      "code_hash": "72073750cd7c05c666fd82b476b71551",
+      "code_hash": "8bb93648e5c8bdd1e59d238dd77159a9",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"lazy-training-dynamics\">Lazy Training Dynamics</h3>\n<span class=\"paragraph\">[What is lazy training]</span>\n<span class=\"paragraph\">How different are a models weights from the point that is starts learning to the point that it stops, given that you have some guarentee that the model is atleast performing well on the training set? You might have some intuition that if the model is learning anything at all, it would have to be considerably different from these two points in time. It turns out, this is not nessessarily the case. </span>\n<span class=\"paragraph\">Lazy training is the term used for when a model... </span>\n<ol>\n<li>has weights that do not move far from initialization.</li>\n<li>has weights that update in a similar fashion to a linearized model.</li>\n</ol>\n<span class=\"paragraph\">mo.image(src=\"Week2_3/public/half_snowman.png\", width=400)</span>\n<span class=\"paragraph\">[When does it come about (i.e. what limit)]</span>\n<span class=\"paragraph\">[What are the positives +]</span>\n<span class=\"paragraph\">[What are the negatives -]</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"lazy-training-dynamics\">Lazy Training Dynamics</h3>\n<span class=\"paragraph\">[What is lazy training]</span>\n<span class=\"paragraph\">How different are a models weights from the point that is starts learning to the point that it stops, given that you have some guarentee that the model is atleast performing well on the training set? You might have some intuition that if the model is learning anything at all, it would have to be considerably different from these two points in time. It turns out, this is not nessessarily the case. </span>\n<span class=\"paragraph\">Lazy training is the term used for when a model... </span>\n<ol>\n<li>has weights that do not move far from initialization.</li>\n<li>has weights that update in a similar fashion to its linearized model.</li>\n</ol>\n<span class=\"paragraph\">Here, we define linearized model to be the first order taylor series expansion around the initialization. </span>\n<span class=\"paragraph\">In other words, it is the phenomena that occurs when your model's weights stay confined within some small region. This occurs despite training loss decreasing. </span>\n<span class=\"paragraph\">[When does it come about (i.e. what limit)]</span>\n<span class=\"paragraph\">[What are the positives +]</span>\n<span class=\"paragraph\">[What are the negatives -]</span></span>"
           }
         }
       ],
       "console": []
     },
     {
+      "id": "VcQh",
+      "code_hash": "b0a16aa54712b7d2de9dfd7b6a7eabf0",
+      "outputs": [],
+      "console": []
+    },
+    {
       "id": "TBGw",
-      "code_hash": "8f804a67d833b0737e8372cfde66a009",
+      "code_hash": "8d6271d91821644518fea5928179cfd5",
       "outputs": [
         {
           "type": "data",
@@ -55,6 +61,12 @@
           }
         }
       ],
+      "console": []
+    },
+    {
+      "id": "ZpiZ",
+      "code_hash": null,
+      "outputs": [],
       "console": []
     },
     {
