@@ -6,7 +6,7 @@
   },
   "cells": [
     {
-      "id": "ymlz",
+      "id": "Hbol",
       "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
       "outputs": [
         {
@@ -19,27 +19,34 @@
       "console": []
     },
     {
-      "id": "Hbol",
-      "code_hash": "843b2b9abbabf7567e9f06541fc30008",
+      "id": "MJUe",
+      "code_hash": "998273abee99f52f920d93399900bc53",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Papers:</span>\n<ul>\n<li>On Lazy Training in Diff Programming</li>\n<li>A mean field view of the landscape of two-layer neural networks</li>\n</ul></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"introduction-reading-guide\">Introduction / Reading Guide</h2>\n<span class=\"paragraph\">It's often a useful tool in quantitative sciences to consider what happens when we push things towards their natural limit. Physicists use this all the time, for example, to derive useful insights about pressure, or the quantum world. How might we apply that analytical tool to learning with neural networks? As in, if can we analyze the behaviour of neural networks if we consider some of its attributes at scale?</span>\n<span class=\"paragraph\">In this blog post, we cover the basic ideas of lazy learning, rich/feature learning and the mean field perspectives on learning.  </span>\n<h2 id=\"core-ideas\">Core Ideas</h2>\n<span class=\"paragraph\">The first guess of what you might do with this idea is scaling the width and the depth. </span>\n<span class=\"paragraph\">[insert image of 2 layer neural network with arrows at it's depth pointing outwards]</span>\n<h2 id=\"computational-examples\">Computational Examples</h2>\n<h2 id=\"glossary\">Glossary</h2>\n<h2 id=\"resources\">Resources:</h2>\n<ul>\n<li>On Lazy Training in Diff Programming</li>\n</ul>\n<h2 id=\"-a-mean-field-view-of-the-landscape-of-two-layer-neural-networks\">- A mean field view of the landscape of two-layer neural networks</h2></span>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "ulGl",
-      "code_hash": null,
-      "outputs": [],
+      "id": "vblA",
+      "code_hash": "8789b60ffee84904883350e241160092",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"></span>"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "SJPC",
-      "code_hash": "fb925e414e68514f3aaf60c5922fefe8",
+      "id": "bkHC",
+      "code_hash": "df80b02fad868464244338c3349c1de5",
       "outputs": [
         {
           "type": "data",
@@ -51,7 +58,20 @@
       "console": []
     },
     {
-      "id": "mFcN",
+      "id": "lEQa",
+      "code_hash": null,
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "GCXD",
       "code_hash": null,
       "outputs": [],
       "console": []
