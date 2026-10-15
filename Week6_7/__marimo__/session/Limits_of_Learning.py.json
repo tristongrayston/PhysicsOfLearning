@@ -20,12 +20,38 @@
     },
     {
       "id": "MJUe",
-      "code_hash": "998273abee99f52f920d93399900bc53",
+      "code_hash": "0d54541e13dda7f64b5699ad88d76f96",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"introduction-reading-guide\">Introduction / Reading Guide</h2>\n<span class=\"paragraph\">It's often a useful tool in quantitative sciences to consider what happens when we push things towards their natural limit. Physicists use this all the time, for example, to derive useful insights about pressure, or the quantum world. How might we apply that analytical tool to learning with neural networks? As in, if can we analyze the behaviour of neural networks if we consider some of its attributes at scale?</span>\n<span class=\"paragraph\">In this blog post, we cover the basic ideas of lazy learning, rich/feature learning and the mean field perspectives on learning.  </span>\n<h2 id=\"core-ideas\">Core Ideas</h2>\n<span class=\"paragraph\">The first guess of what you might do with this idea is scaling the width and the depth. </span>\n<span class=\"paragraph\">[insert image of 2 layer neural network with arrows at it's depth pointing outwards]</span>\n<h2 id=\"computational-examples\">Computational Examples</h2>\n<h2 id=\"glossary\">Glossary</h2>\n<h2 id=\"resources\">Resources:</h2>\n<ul>\n<li>On Lazy Training in Diff Programming</li>\n</ul>\n<h2 id=\"-a-mean-field-view-of-the-landscape-of-two-layer-neural-networks\">- A mean field view of the landscape of two-layer neural networks</h2></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"introduction-reading-guide\">Introduction / Reading Guide</h2>\n<span class=\"paragraph\">It's often a useful tool in quantitative sciences to consider what happens when we push things towards their natural limit. Physicists use this all the time, for example, to derive useful insights about pressure, or the quantum world. How might we apply that analytical tool to learning with neural networks? As in, if can we analyze the behaviour of neural networks if we consider some of its attributes at scale?</span>\n<span class=\"paragraph\">In this blog post, we cover the basic ideas of lazy learning, rich/feature learning and the mean field perspectives on learning. This is by no means an exahustive list on learning limits.  </span>\n<h2 id=\"core-ideas\">Core Ideas</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "QJNU",
+      "code_hash": "72073750cd7c05c666fd82b476b71551",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"lazy-training-dynamics\">Lazy Training Dynamics</h3>\n<span class=\"paragraph\">[What is lazy training]</span>\n<span class=\"paragraph\">How different are a models weights from the point that is starts learning to the point that it stops, given that you have some guarentee that the model is atleast performing well on the training set? You might have some intuition that if the model is learning anything at all, it would have to be considerably different from these two points in time. It turns out, this is not nessessarily the case. </span>\n<span class=\"paragraph\">Lazy training is the term used for when a model... </span>\n<ol>\n<li>has weights that do not move far from initialization.</li>\n<li>has weights that update in a similar fashion to a linearized model.</li>\n</ol>\n<span class=\"paragraph\">mo.image(src=\"Week2_3/public/half_snowman.png\", width=400)</span>\n<span class=\"paragraph\">[When does it come about (i.e. what limit)]</span>\n<span class=\"paragraph\">[What are the positives +]</span>\n<span class=\"paragraph\">[What are the negatives -]</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TBGw",
+      "code_hash": "8f804a67d833b0737e8372cfde66a009",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"rich-training-dynamics\">Rich Training Dynamics</h3>\n<span class=\"paragraph\">[What is rich training]</span>\n<span class=\"paragraph\">Rich Training Dynamics are probably best thought about as 'not lazy training'. In other words, you have a model that moves far from it's initiaized weights. </span>\n<span class=\"paragraph\">[When does it come about (i.e. what limit)]</span>\n<span class=\"paragraph\">[What are the positives +]</span>\n<span class=\"paragraph\">[What are the negatives -]</span>\n<h3 id=\"mean-field-dynamics\">Mean Field Dynamics</h3>\n<span class=\"paragraph\">The first guess of what you might do with this idea is scaling the width and the depth. </span>\n<span class=\"paragraph\">[insert image of 2 layer neural network with arrows at it's depth pointing outwards]</span>\n<h2 id=\"computational-examples\">Computational Examples</h2>\n<h2 id=\"glossary\">Glossary</h2>\n<h2 id=\"resources\">Resources:</h2>\n<ul>\n<li>On Lazy Training in Diff Programming</li>\n<li>A mean field view of the landscape of two-layer neural networks</li>\n</ul>\n<h2 id=\"further-resources\">Further Resources</h2>\n<span class=\"paragraph\"><a href=\"https://thegregyang.com/#tensorprograms\" rel=\"noopener noreferrer\" target=\"_blank\">Tensor Programs Series</a>\nA series of papers titled with roman numerals, notation and math heavy but have interesting theoretical results that connect the ideas above.</span></span>"
           }
         }
       ],
