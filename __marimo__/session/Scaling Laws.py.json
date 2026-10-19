@@ -1,0 +1,54 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.24.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "hEDf",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nZMm",
+      "code_hash": "7758bd74f95eba6389e69b810ca2b82a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"scaling-laws\">Scaling Laws</h1>\n<span class=\"paragraph\">If we're attempting to solve the dynamics of learning with neural networks, </span>\n<span class=\"paragraph\">Training with neural networks is a funny thing. Generally speaking, we know how neural networks learn. The science of gradient descent is well documented and specified. But we don't know <em>why</em> they learn. If we define learning as the process of generalization, the process of interpolating to data some agent or model has not seen, the factors determining this process have not been fully defined.</span>\n<span class=\"paragraph\">There have been a few papers that have surfaced detailing that our training performance is almost seperable from our generalization<marimo-tex class=\"arithmatex\">||(^{\\text{1, 2}}||)</marimo-tex>, where the training performance is a demonstration of knowing how we learn, and generalization is typically measured by test performance.</span>\n<span class=\"paragraph\">In other words, generalization is at this moment an observed quantity. And for an observed quantity, we can ask empirical scientists for some insights regarding when we might see it and how we might promote it. By scanning various training runs, we can set various elements of that process under investigation and hold everything else constant, we can fit a curve to whatever pattern we find (should we find a pattern at all) and then have some best practices for how best to train these models. </span>\n<span class=\"paragraph\">For those looking to find some elegant theory on the movement of these models through parameter space, these practices give us a top-down perspective on what might be interesting to look for. </span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Udlk",
+      "code_hash": "fdabeffea0f054478cb9d598155b9d90",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Resources:</span>\n<ol>\n<li><a href=\"https://arxiv.org/pdf/1611.03530\" rel=\"noopener noreferrer\" target=\"_blank\">Understanding deep learning requires rethinking generalization</a></li>\n<li><a href=\"https://arxiv.org/pdf/1706.05394\" rel=\"noopener noreferrer\" target=\"_blank\">A Closer Look at Memorization in Deep Networks</a></li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "mGNj",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    }
+  ]
+}

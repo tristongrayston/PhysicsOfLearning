@@ -585,7 +585,6 @@ def _(mo):
 @app.cell
 def _(mo, rot_playing, rot_step, rot_timer):
     mo.hstack([rot_playing, rot_step, rot_timer], align="center", widths=[0, 1, 0])
-
     return
 
 
