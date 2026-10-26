@@ -32,8 +32,8 @@
       "console": []
     },
     {
-      "id": "FgoH",
-      "code_hash": "08e18c8d72c4e0ea77b613ab6b0f7e2c",
+      "id": "vblA",
+      "code_hash": "3cf2f5de3361e0c1b6708ae7d2c4ffde",
       "outputs": [
         {
           "type": "data",
@@ -45,39 +45,46 @@
       "console": []
     },
     {
-      "id": "vQOf",
-      "code_hash": "024e5f9a9f78278d89068b2d3b2e677d",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"effects-on-transformer-generalization-via-scaling-model-size-and-datasize\">Effects on Transformer Generalization via Scaling Model Size and Datasize</h2>\n<h2 id=\"derivations-describing-the-phenomena\">Derivations Describing the Phenomena</h2></span>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "hUka",
-      "code_hash": null,
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "vblA",
-      "code_hash": "fdabeffea0f054478cb9d598155b9d90",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Resources:</span>\n<ol>\n<li><a href=\"https://arxiv.org/pdf/1611.03530\" rel=\"noopener noreferrer\" target=\"_blank\">Understanding deep learning requires rethinking generalization</a></li>\n<li><a href=\"https://arxiv.org/pdf/1706.05394\" rel=\"noopener noreferrer\" target=\"_blank\">A Closer Look at Memorization in Deep Networks</a></li>\n</ol></span>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
       "id": "bkHC",
+      "code_hash": "b8b318773f077bb353a8a6b67f904676",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"effects-on-transformer-generalization-via-scaling-model-size-and-datasize\">Effects on Transformer Generalization via Scaling Model Size and Datasize</h2>\n<h3 id=\"scaling-n\">Scaling N</h3>\n<h3 id=\"scaling-p\">Scaling P</h3>\n<h3 id=\"overfitt\">Overfitt</h3></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "acd4c58c90a2c5ce98cf230a359ad78a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"derivations-describing-the-phenomena\">Derivations Describing the Phenomena</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "9875adbaaa299ce7006753098238cf25",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Resources:</span>\n<ol>\n<li><a href=\"https://arxiv.org/pdf/1611.03530\" rel=\"noopener noreferrer\" target=\"_blank\">Understanding deep learning requires rethinking generalization</a></li>\n<li><a href=\"https://arxiv.org/pdf/1706.05394\" rel=\"noopener noreferrer\" target=\"_blank\">A Closer Look at Memorization in Deep Networks</a></li>\n<li><a href=\"https://arxiv.org/pdf/2012.04728\" rel=\"noopener noreferrer\" target=\"_blank\">Neural Mechanics, Symmetry and Broken Conservation Laws in Deep Learning Dynamics</a></li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
       "code_hash": null,
       "outputs": [],
       "console": []

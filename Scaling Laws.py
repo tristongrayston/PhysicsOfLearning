@@ -39,6 +39,12 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## Effects on Transformer Generalization via Scaling Model Size and Datasize
+
+    ### Scaling N
+
+    ### Scaling P
+
+    ### Overfitting
     """)
     return
 
@@ -58,6 +64,7 @@ def _(mo):
 
     1. [Understanding deep learning requires rethinking generalization](https://arxiv.org/pdf/1611.03530)
     2. [A Closer Look at Memorization in Deep Networks](https://arxiv.org/pdf/1706.05394)
+    3. [Neural Mechanics, Symmetry and Broken Conservation Laws in Deep Learning Dynamics](https://arxiv.org/pdf/2012.04728)
     """)
     return
 
