@@ -6,7 +6,7 @@
   },
   "cells": [
     {
-      "id": "hEDf",
+      "id": "Hbol",
       "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
       "outputs": [
         {
@@ -19,20 +19,52 @@
       "console": []
     },
     {
-      "id": "nZMm",
-      "code_hash": "7758bd74f95eba6389e69b810ca2b82a",
+      "id": "MJUe",
+      "code_hash": "736b1e72d7ad0b4302a098ccbf16927d",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"scaling-laws\">Scaling Laws</h1>\n<span class=\"paragraph\">If we're attempting to solve the dynamics of learning with neural networks, </span>\n<span class=\"paragraph\">Training with neural networks is a funny thing. Generally speaking, we know how neural networks learn. The science of gradient descent is well documented and specified. But we don't know <em>why</em> they learn. If we define learning as the process of generalization, the process of interpolating to data some agent or model has not seen, the factors determining this process have not been fully defined.</span>\n<span class=\"paragraph\">There have been a few papers that have surfaced detailing that our training performance is almost seperable from our generalization<marimo-tex class=\"arithmatex\">||(^{\\text{1, 2}}||)</marimo-tex>, where the training performance is a demonstration of knowing how we learn, and generalization is typically measured by test performance.</span>\n<span class=\"paragraph\">In other words, generalization is at this moment an observed quantity. And for an observed quantity, we can ask empirical scientists for some insights regarding when we might see it and how we might promote it. By scanning various training runs, we can set various elements of that process under investigation and hold everything else constant, we can fit a curve to whatever pattern we find (should we find a pattern at all) and then have some best practices for how best to train these models. </span>\n<span class=\"paragraph\">For those looking to find some elegant theory on the movement of these models through parameter space, these practices give us a top-down perspective on what might be interesting to look for. </span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"scaling-laws\">Scaling Laws</h1>\n<span class=\"paragraph\">If we're attempting to solve the dynamics of learning with neural networks,</span>\n<span class=\"paragraph\">Training with neural networks is a funny thing. Generally speaking, we know how neural networks learn. The science of gradient descent is well documented and specified. But we don't know <em>why</em> they learn. If we define learning as the process of generalization, the process of interpolating to data some agent or model has not seen, the factors determining this process have not been fully defined. <strong>Come back here, this is kinda gross.</strong></span>\n<span class=\"paragraph\">There have been a few papers that have surfaced detailing that our training performance is almost seperable from our generalization<marimo-tex class=\"arithmatex\">||(^{\\text{1, 2}}||)</marimo-tex>, where the training performance is a demonstration of knowing how we learn, and generalization is typically measured by test performance.</span>\n<span class=\"paragraph\">In other words, generalization is at this moment an observed quantity, rather than a derived one. Through our observations, we can make various conclusions about how generalization might come into effect, for example, through large enough models and with large enough datasets. Empirical analysis of these features within learning may assist us in our search for a larger theory.</span></span>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "Udlk",
+      "id": "FgoH",
+      "code_hash": "08e18c8d72c4e0ea77b613ab6b0f7e2c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"effects-on-generalization-via-scaling-model-size-and-datasize\">Effects on Generalization via Scaling Model Size and Datasize</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vQOf",
+      "code_hash": "024e5f9a9f78278d89068b2d3b2e677d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"effects-on-transformer-generalization-via-scaling-model-size-and-datasize\">Effects on Transformer Generalization via Scaling Model Size and Datasize</h2>\n<h2 id=\"derivations-describing-the-phenomena\">Derivations Describing the Phenomena</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "hUka",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "vblA",
       "code_hash": "fdabeffea0f054478cb9d598155b9d90",
       "outputs": [
         {
@@ -45,7 +77,7 @@
       "console": []
     },
     {
-      "id": "mGNj",
+      "id": "bkHC",
       "code_hash": null,
       "outputs": [],
       "console": []
