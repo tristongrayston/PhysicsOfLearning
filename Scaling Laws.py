@@ -23,16 +23,169 @@ def _(mo):
 
     There's likely more than one reason for this focus, but for the purposes of this deck we can highlight the generalization components of neural networks. What do we mean by generalization?
 
-    Suppose we have a set of data $D = (x, y)_{i=0}^N$ that originated from some unknown distribution $P$. We can define a function $f: X \to Y$, and some metric loss $L: (Y, Y) \to \mathbb{R}$. Then we can define two terms:
+    Suppose we have a set of data $D = \{(x_i, y_i)\}_{i=0}^N$ that originated from some unknown distribution $P$. We can define a function $f: X \to Y$, and some metric loss $L: Y \times Y \to \mathbb{R}_{\geq 0}$. Then we can define two terms:
 
-    *Empirical Risk Minimization*: Consider the set of functions $F$. The empirical risk minimizing functions are the set of functions $F^e = \{\inf_{f} L(f(x), y), \forall (x, y) \in D\}$.
+    *Empirical Risk Minimization*: Consider the set of functions $F$. We can define a risk metric $\hat{R}(f) = \frac{1}{N} \sum_{i=0}^N L(f(x_i), y_i)$. The empirical risk minimizing functions are the set of functions $F^e = \{f^* = \argmin_{f \in F} \hat{R}(f^* )\}$.
 
     *Population Risk Minimization*: A function that minimizes population loss is the set of functions $\{ \inf_{f^*} L(f^*(x), y), \forall (x, y) \sim P \}$
 
     So a generalizing function is one that minimizes population risk.
 
-    Now, many functions can do this, or approximately do this. For example, we can take
+    Now, many functions can do this, or approximately do this, for certain classes of data. For example, if our data is linearly seperable, we can model this with a boundary condition via linear regression.
+    """)
+    return
 
+
+@app.cell(hide_code=True)
+def _():
+    import numpy as np
+    import matplotlib.pyplot as plt
+    from sklearn.datasets import make_blobs
+    from sklearn.linear_model import LinearRegression, SGDClassifier
+    from sklearn.svm import LinearSVC
+    from sklearn.metrics import log_loss, accuracy_score
+
+    X, y = make_blobs(
+        n_samples=200, centers=[[-1.5, -1.5], [1.5, 1.5]],
+        cluster_std=0.7, random_state=0,
+    )
+    # A near hard-margin linear SVM reaches 100% train accuracy only if the data is separable
+    _svm = LinearSVC(C=1e4, max_iter=10000).fit(X, y)
+    separable = _svm.score(X, y) == 1.0
+    return (
+        LinearRegression,
+        SGDClassifier,
+        X,
+        accuracy_score,
+        log_loss,
+        np,
+        plt,
+        y,
+    )
+
+
+@app.cell(hide_code=True)
+def _(LinearRegression, X, accuracy_score, y):
+    # Regress on targets in {-1,+1}, threshold at 0. No iterative training.
+    ols = LinearRegression().fit(X, 2 * y - 1)
+    ols_w, ols_b = ols.coef_, ols.intercept_
+    ols_acc = accuracy_score(y, (ols.predict(X) > 0).astype(int))
+    return ols_acc, ols_b, ols_w
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    lr = mo.ui.dropdown(
+        options={"0.002": 2e-3, "0.01": 1e-2, "0.05": 5e-2},
+        value="0.01", label="SGD learning rate (eta0)",
+    )
+    lr
+    return (lr,)
+
+
+@app.cell(hide_code=True)
+def _(SGDClassifier, X, accuracy_score, log_loss, lr, np, y):
+    _rng = np.random.default_rng(0)
+    _clf = SGDClassifier(
+        loss="log_loss", learning_rate="constant", eta0=lr.value,
+        alpha=0.0, random_state=0,
+    )
+    # partial_fit has no coef_init: allocate coef_ with one sample, then overwrite
+    _clf.partial_fit(X[:1], y[:1], classes=np.array([0, 1]))
+    _clf.coef_ = np.array([[2.0, -2.0]])   # boundary roughly orthogonal to the correct one
+    _clf.intercept_ = np.array([1.0])
+
+    def _record():
+        history.append((
+            _clf.coef_[0].copy(), _clf.intercept_[0],
+            log_loss(y, _clf.predict_proba(X)),
+            accuracy_score(y, _clf.predict(X)),
+        ))
+
+    _batch, _epochs = 10, 30
+    history = []  # step 0 = the bad initialization
+    _record()
+    for _ in range(_epochs):
+        _idx = _rng.permutation(len(X))
+        for _s in range(0, len(X), _batch):
+            _bi = _idx[_s:_s + _batch]
+            _clf.partial_fit(X[_bi], y[_bi])
+            _record()
+    return (history,)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    get_step, set_step = mo.state(0)
+    return get_step, set_step
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    play = mo.ui.button(value=False, on_click=lambda v: not v, label="▶ Play / ⏸ Pause")
+    ticker = mo.ui.refresh(
+        options=[0.1, 0.25], default_interval=0.1, label="frame interval (s)",
+    )
+    stride = mo.ui.dropdown(options={"1": 1, "5": 5, "10": 10}, value="5", label="steps per frame")
+    mo.hstack([play, ticker, stride], justify="start")
+    return play, stride, ticker
+
+
+@app.cell(hide_code=True)
+def _(get_step, history, mo, set_step):
+    step = mo.ui.slider(
+        0, len(history) - 1, value=get_step(), step=1,
+        label="SGD step", full_width=True, on_change=set_step,
+    )
+    step
+    return (step,)
+
+
+@app.cell(hide_code=True)
+def _(history, play, set_step, stride, ticker):
+    ticker  # referencing it makes this cell re-run on every tick
+    if play.value:
+        set_step(lambda s: min(s + stride.value, len(history) - 1))
+    return
+
+
+@app.cell(hide_code=True)
+def _(X, history, np, ols_acc, ols_b, ols_w, plt, step, y):
+    def _boundary(ax, w, b, **kw):
+        # Plots {x : w.x + b = 0}
+        _xs = np.linspace(X[:, 0].min() - 1, X[:, 0].max() + 1, 2)
+        if abs(w[1]) > 1e-12:
+            ax.plot(_xs, -(w[0] * _xs + b) / w[1], **kw)
+        elif abs(w[0]) > 1e-12:
+            ax.axvline(-b / w[0], **kw)
+
+    _w, _b, _loss, _acc = history[step.value]
+    _fig, (_ax1, _ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+
+    _ax1.scatter(X[:, 0], X[:, 1], c=y, cmap="coolwarm", edgecolor="k", s=25)
+    _boundary(_ax1, _w, _b, color="blue", lw=2,
+              label=f"SGD logistic, step {step.value} (acc {_acc:.3f})")
+    _boundary(_ax1, ols_w, ols_b, color="green", ls="--", lw=1.5,
+              label=f"OLS closed form (acc {ols_acc:.3f})")
+    _ax1.set_xlim(X[:, 0].min() - 1, X[:, 0].max() + 1)
+    _ax1.set_ylim(X[:, 1].min() - 1, X[:, 1].max() + 1)
+    _ax1.set_xlabel("$x_1$"); _ax1.set_ylabel("$x_2$")
+    _ax1.legend(loc="upper left", fontsize=8)
+    _ax1.set_title("Decision boundary $w^\\top x + b = 0$")
+
+    _ax2.plot([h[2] for h in history], color="k")
+    _ax2.axvline(step.value, color="red", ls=":")
+    _ax2.set_xlabel("SGD step"); _ax2.set_ylabel("train log-loss")
+    _ax2.set_yscale("log")
+    _ax2.set_title(f"Empirical risk = {_loss:.4f}")
+    plt.tight_layout()
+    _fig
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     [Empirical Findings]
     []
     []
