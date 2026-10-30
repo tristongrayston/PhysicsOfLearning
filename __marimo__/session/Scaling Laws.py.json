@@ -150,12 +150,12 @@
     },
     {
       "id": "fLfU",
-      "code_hash": "81cc5400fea09cbf84fa78f892903d72",
+      "code_hash": "b5182ea81f6c664a2d4e87de806ae175",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Neural networks are special because </span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">So if many functions can achieve some generalization properties, what is so special about neural networks? Well, it's their expressivity</span></span>"
           }
         }
       ],

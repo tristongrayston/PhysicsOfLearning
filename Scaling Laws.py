@@ -199,7 +199,7 @@ def _(X, history, np, ols_acc, ols_b, ols_w, plt, step, y):
 @app.cell
 def _(mo):
     mo.md(r"""
-    Neural networks are special because
+    So if many functions can achieve some generalization properties, what is so special about neural networks? Well, it's their expressivity.
     """)
     return
 
