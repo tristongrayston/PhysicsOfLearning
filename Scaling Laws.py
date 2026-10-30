@@ -27,9 +27,9 @@ def _(mo):
 
     *Empirical Risk Minimization*: Consider the set of functions $F$. We can define a risk metric $\hat{R}(f) = \frac{1}{N} \sum_{i=0}^N L(f(x_i), y_i)$. The empirical risk minimizing functions are the set of functions $F^e = \{f^* = \argmin_{f \in F} \hat{R}(f^* )\}$.
 
-    *Population Risk Minimization*: A function that minimizes population loss is the set of functions $\{ \inf_{f^*} L(f^*(x), y), \forall (x, y) \sim P \}$
+    *Population Risk Minimization*: We can define another risk metric: $R(f) = \mathbb{E}_{(x, y) \sim P }[L(f(x_i), y)]$. A function that minimizes population loss is the set of functions $\{f^* = \argmin_{f \in F} R(f^*)\}$
 
-    So a generalizing function is one that minimizes population risk.
+    An optimal function is one that minimizes population risk, and a generalizing function is one where the gap between it's empirical risk and population risk is small.
 
     Now, many functions can do this, or approximately do this, for certain classes of data. For example, if our data is linearly seperable, we can model this with a boundary condition via linear regression.
     """)
