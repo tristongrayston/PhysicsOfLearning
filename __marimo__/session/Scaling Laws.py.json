@@ -20,15 +20,21 @@
     },
     {
       "id": "MJUe",
-      "code_hash": "736b1e72d7ad0b4302a098ccbf16927d",
+      "code_hash": "723d6c8e61170218b12334a295e97d10",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"scaling-laws\">Scaling Laws</h1>\n<span class=\"paragraph\">If we're attempting to solve the dynamics of learning with neural networks,</span>\n<span class=\"paragraph\">Training with neural networks is a funny thing. Generally speaking, we know how neural networks learn. The science of gradient descent is well documented and specified. But we don't know <em>why</em> they learn. If we define learning as the process of generalization, the process of interpolating to data some agent or model has not seen, the factors determining this process have not been fully defined. <strong>Come back here, this is kinda gross.</strong></span>\n<span class=\"paragraph\">There have been a few papers that have surfaced detailing that our training performance is almost seperable from our generalization<marimo-tex class=\"arithmatex\">||(^{\\text{1, 2}}||)</marimo-tex>, where the training performance is a demonstration of knowing how we learn, and generalization is typically measured by test performance.</span>\n<span class=\"paragraph\">In other words, generalization is at this moment an observed quantity, rather than a derived one. Through our observations, we can make various conclusions about how generalization might come into effect, for example, through large enough models and with large enough datasets. Empirical analysis of these features within learning may assist us in our search for a larger theory.</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"scaling-laws\">Scaling Laws</h1>\n<h2 id=\"why-do-we-care-about-neural-networks\">Why do we care about neural networks?</h2>\n<span class=\"paragraph\">Neural networks are one tool in a plethora of methods that were made to find patterns from data. People often forget that simpler methods of linear regression, random forests, and markov models are all extremely useful (and oft more robust) in the same domain that neural networks find themselves in. In fact, statisticians have and will continue to achieve novel and insightful findings whilst steering clear of neural networks entirely. Why then has this particular tool captured the attention of the world? What exactly makes it different?</span>\n<h3 id=\"generalization\">Generalization</h3>\n<span class=\"paragraph\">There's likely more than one reason for this focus, but for the purposes of this deck we can highlight the generalization components of neural networks. What do we mean by generalization? </span>\n<span class=\"paragraph\">Suppose we have a set of data <marimo-tex class=\"arithmatex\">||(D = (x, y)_{i=0}^N||)</marimo-tex> that originated from some unknown distribution <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex>. We can define a function <marimo-tex class=\"arithmatex\">||(f: X \\to Y||)</marimo-tex>, and some metric loss <marimo-tex class=\"arithmatex\">||(L: (Y, Y) \\to \\mathbb{R}||)</marimo-tex>. Then we can define two terms: </span>\n<span class=\"paragraph\"><em>Empirical Risk Minimization</em>: Consider the set of functions <marimo-tex class=\"arithmatex\">||(F||)</marimo-tex>. The empirical risk minimizing functions are the set of functions <marimo-tex class=\"arithmatex\">||(F^e = \\{\\inf_{f} L(f(x), y), \\forall (x, y) \\in D\\}||)</marimo-tex>. </span>\n<span class=\"paragraph\"><em>Population Risk Minimization</em>: A function that minimizes population loss is the set of functions <marimo-tex class=\"arithmatex\">||(\\{ \\inf_{f^*} L(f^*(x), y), \\forall (x, y) \\sim P \\}||)</marimo-tex></span>\n<span class=\"paragraph\">So a generalizing function is one that minimizes population risk. </span>\n<span class=\"paragraph\">Now, many functions can do this, or approximately do this. For example, we can take</span>\n<span class=\"paragraph\">[Empirical Findings]\n[]\n[]\n[]</span></span>"
           }
         }
       ],
+      "console": []
+    },
+    {
+      "id": "KBYQ",
+      "code_hash": null,
+      "outputs": [],
       "console": []
     },
     {
@@ -46,12 +52,12 @@
     },
     {
       "id": "bkHC",
-      "code_hash": "b8b318773f077bb353a8a6b67f904676",
+      "code_hash": "d3374694218e3fffd6dc0305d45d1094",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"effects-on-transformer-generalization-via-scaling-model-size-and-datasize\">Effects on Transformer Generalization via Scaling Model Size and Datasize</h2>\n<h3 id=\"scaling-n\">Scaling N</h3>\n<h3 id=\"scaling-p\">Scaling P</h3>\n<h3 id=\"overfitt\">Overfitt</h3></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"effects-on-transformer-generalization-via-scaling-model-size-and-datasize\">Effects on Transformer Generalization via Scaling Model Size and Datasize</h2>\n<h3 id=\"scaling-n\">Scaling N</h3>\n<h3 id=\"scaling-p\">Scaling P</h3>\n<h3 id=\"overfitting\">Overfitting</h3></span>"
           }
         }
       ],

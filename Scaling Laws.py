@@ -16,6 +16,34 @@ def _(mo):
     mo.md(r"""
     # Scaling Laws
 
+    ## Why do we care about neural networks?
+    Neural networks are one tool in a plethora of methods that were made to find patterns from data. People often forget that simpler methods of linear regression, random forests, and markov models are all extremely useful (and oft more robust) in the same domain that neural networks find themselves in. In fact, statisticians have and will continue to achieve novel and insightful findings whilst steering clear of neural networks entirely. Why then has this particular tool captured the attention of the world? What exactly makes it different?
+
+    ### Generalization
+
+    There's likely more than one reason for this focus, but for the purposes of this deck we can highlight the generalization components of neural networks. What do we mean by generalization?
+
+    Suppose we have a set of data $D = (x, y)_{i=0}^N$ that originated from some unknown distribution $P$. We can define a function $f: X \to Y$, and some metric loss $L: (Y, Y) \to \mathbb{R}$. Then we can define two terms:
+
+    *Empirical Risk Minimization*: Consider the set of functions $F$. The empirical risk minimizing functions are the set of functions $F^e = \{\inf_{f} L(f(x), y), \forall (x, y) \in D\}$.
+
+    *Population Risk Minimization*: A function that minimizes population loss is the set of functions $\{ \inf_{f^*} L(f^*(x), y), \forall (x, y) \sim P \}$
+
+    So a generalizing function is one that minimizes population risk.
+
+    Now, many functions can do this, or approximately do this. For example, we can take
+
+    [Empirical Findings]
+    []
+    []
+    []
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
     If we're attempting to solve the dynamics of learning with neural networks,
 
     Training with neural networks is a funny thing. Generally speaking, we know how neural networks learn. The science of gradient descent is well documented and specified. But we don't know *why* they learn. If we define learning as the process of generalization, the process of interpolating to data some agent or model has not seen, the factors determining this process have not been fully defined. **Come back here, this is kinda gross.**
