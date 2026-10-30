@@ -45,22 +45,24 @@ def _():
     from sklearn.svm import LinearSVC
     from sklearn.metrics import log_loss, accuracy_score
 
-    X, y = make_blobs(
-        n_samples=200, centers=[[-1.5, -1.5], [1.5, 1.5]],
-        cluster_std=0.7, random_state=0,
-    )
+    _centers = [[-1.5, -1.5], [1.5, 1.5]]
+    X, y = make_blobs(n_samples=200, centers=_centers, cluster_std=0.7, random_state=0)
+    # Fresh draw from the same distribution P; this stands in for population risk R(f)
+    X_test, y_test = make_blobs(n_samples=1000, centers=_centers, cluster_std=0.7, random_state=1)
     # A near hard-margin linear SVM reaches 100% train accuracy only if the data is separable
-    _svm = LinearSVC(C=1e4, max_iter=10000).fit(X, y)
+    _svm = LinearSVC(C=1e4, max_iter=100_000).fit(X, y)
     separable = _svm.score(X, y) == 1.0
     return (
         LinearRegression,
         SGDClassifier,
         X,
+        X_test,
         accuracy_score,
         log_loss,
         np,
         plt,
         y,
+        y_test,
     )
 
 
@@ -84,7 +86,7 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(SGDClassifier, X, accuracy_score, log_loss, lr, np, y):
+def _(SGDClassifier, X, X_test, accuracy_score, log_loss, lr, np, y, y_test):
     _rng = np.random.default_rng(0)
     _clf = SGDClassifier(
         loss="log_loss", learning_rate="constant", eta0=lr.value,
@@ -100,6 +102,7 @@ def _(SGDClassifier, X, accuracy_score, log_loss, lr, np, y):
             _clf.coef_[0].copy(), _clf.intercept_[0],
             log_loss(y, _clf.predict_proba(X)),
             accuracy_score(y, _clf.predict(X)),
+            log_loss(y_test, _clf.predict_proba(X_test)),   # new
         ))
 
     _batch, _epochs = 10, 30
@@ -152,18 +155,17 @@ def _(history, play, set_step, stride, ticker):
 @app.cell(hide_code=True)
 def _(X, history, np, ols_acc, ols_b, ols_w, plt, step, y):
     def _boundary(ax, w, b, **kw):
-        # Plots {x : w.x + b = 0}
         _xs = np.linspace(X[:, 0].min() - 1, X[:, 0].max() + 1, 2)
         if abs(w[1]) > 1e-12:
             ax.plot(_xs, -(w[0] * _xs + b) / w[1], **kw)
         elif abs(w[0]) > 1e-12:
             ax.axvline(-b / w[0], **kw)
 
-    _w, _b, _loss, _acc = history[step.value]
+    _w, _b, _loss, _acc, _tloss = history[step.value]
     _fig, (_ax1, _ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
 
     _ax1.scatter(X[:, 0], X[:, 1], c=y, cmap="coolwarm", edgecolor="k", s=25)
-    _boundary(_ax1, _w, _b, color="blue", lw=2,
+    _boundary(_ax1, _w, _b, color="white", lw=2,
               label=f"SGD logistic, step {step.value} (acc {_acc:.3f})")
     _boundary(_ax1, ols_w, ols_b, color="green", ls="--", lw=1.5,
               label=f"OLS closed form (acc {ols_acc:.3f})")
@@ -173,11 +175,22 @@ def _(X, history, np, ols_acc, ols_b, ols_w, plt, step, y):
     _ax1.legend(loc="upper left", fontsize=8)
     _ax1.set_title("Decision boundary $w^\\top x + b = 0$")
 
-    _ax2.plot([h[2] for h in history], color="k")
-    _ax2.axvline(step.value, color="red", ls=":")
-    _ax2.set_xlabel("SGD step"); _ax2.set_ylabel("train log-loss")
+    _train = np.array([h[2] for h in history])
+    _test = np.array([h[4] for h in history])
+    _ax2.plot(_train, color="white", label="train $\\hat R$")
+    _ax2.plot(_test, color="tab:blue", label="test $\\approx R$")
     _ax2.set_yscale("log")
-    _ax2.set_title(f"Empirical risk = {_loss:.4f}")
+    _ax2.set_xlabel("SGD step"); _ax2.set_ylabel("log-loss (log scale)")
+    # Gap can be negative -> separate linear axis
+    _ax2g = _ax2.twinx()
+    _ax2g.plot(_test - _train, color="tab:orange", ls="--", label="gap $R - \\hat R$")
+    _ax2g.axhline(0, color="tab:orange", lw=0.5)
+    _ax2g.set_ylabel("gap (linear)", color="tab:orange")
+    _ax2.axvline(step.value, color="red", ls=":")
+    _h1, _l1 = _ax2.get_legend_handles_labels()
+    _h2, _l2 = _ax2g.get_legend_handles_labels()
+    _ax2.legend(_h1 + _h2, _l1 + _l2, fontsize=8, loc="upper right")
+    _ax2.set_title(f"train {_loss:.4f} | test {_tloss:.4f} | gap {_tloss - _loss:+.4f}")
     plt.tight_layout()
     _fig
     return
@@ -186,10 +199,7 @@ def _(X, history, np, ols_acc, ols_b, ols_w, plt, step, y):
 @app.cell
 def _(mo):
     mo.md(r"""
-    [Empirical Findings]
-    []
-    []
-    []
+    Neural networks are special because
     """)
     return
 
