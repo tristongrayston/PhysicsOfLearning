@@ -199,7 +199,10 @@ def _(X, history, np, ols_acc, ols_b, ols_w, plt, step, y):
 @app.cell
 def _(mo):
     mo.md(r"""
-    So if many functions can achieve some generalization properties, what is so special about neural networks? Well, it's their expressivity.
+    So if many functions can achieve some generalization properties, what is so special about neural networks? Among a few things, we can point at their expressivity as universal function approximators$^1$. While an existance proof exist that neural networks can approximate true functions over domains in the infinite parameter limit, we don't know how this happens in practice. An approach, then, is to look at functions that appear to have generalized and connect them via some patterns. How might parameters scale with generalization capabilities? What about the amount of data? Does it matter if the data is fed into the model in some batch or is that an independant factor to performance? We briefly cover that in this notebook.
+
+    ---
+    1. [A Survey on Universal Approximation Theorems](https://arxiv.org/html/2407.12895#S4)
     """)
     return
 

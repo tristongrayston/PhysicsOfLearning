@@ -1,0 +1,209 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.24.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "6ee08538a423de52edba0136a09e59e7",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "534e6716cc6d7f547fd09ae69c88c19a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"introduction\">Introduction</h1>\n<span class=\"paragraph\">In our attempt to uncover a theory for learning mechanics, one particularly useful avenue might be to gather insight from solved solutions in simpler but adjacent examples. We might look at smaller networks and ask the question like: \"When a simple model generalizes to perform well at a specific task, what specifically does it learn to garner insight for its solution?\" Another way to ask this is, precicely how does a simple model understand the information that it's been given? And ajointly, how does that compare to the patterns we can analytically discover about a given data system?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "fe0383e0f340ca1680ea2b6123a32775",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"data-statistics\">Data Statistics</h1>\n<span class=\"paragraph\">The statistics of an arbitrary data system isn't easy to parse, so instead we opt for a more specific structure.</span>\n<span class=\"paragraph\">The following is a binary tree.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "45f3175fdaeaf6633ea896fe84b7c03c",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "ea8a55118a9d6e97557d820188af84b2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">This binary tree can provide a simple structure to how we generate data. Consider the following</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "b41d08021f2fa0a27581651c27a63dd5",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "c3a217ac432f0f9f5d30960605c73cac",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "057254f0b6d22181ff244a5c72156ff0",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "fd0337cd73f7336eeed8a670afd56883",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "797f65c75065750234446e5a3937ff37",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "e181efcf155eef21719f37511de1f32f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "f412a2fd1e1b67116c4c3d718d1923e0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"model-and-training\">Model and Training</h1></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "9192d3d932d1d86972e386a6629c6e46",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">This is my first time using jax, so I'm going to use this file similarly to hold my newfound knowledge of jax. Developmental tricks that I otherwise will forget.</span>\n<span class=\"paragraph\"><a href=\"https://cloud.google.com/blog/products/ai-machine-learning/guide-to-jax-for-pytorch-developers\" rel=\"noopener noreferrer\" target=\"_blank\">Jax fundamentals guide</a>.</span>\n<span class=\"paragraph\">Firstly, within this guide, they talk a bit about the <em>initialization of rngs</em>?</span>\n<span class=\"paragraph\">I need to rehash my definition for what <em>functional programming</em> means and how it differentiates itself from oop. But the above is nessessary, the authors say, because they want to avoid global random states.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "f198ca194d84e95f109bae9bf58ed02d",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "c56f1688cb516754e85039d1c26d465b",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "440cb68fb4228d7bf5630a084de184aa",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "cb02f61cd7e402e9e5a8a31a28ff62d4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">how would you define that error?</span>\n<span class=\"paragraph\">Because marimo runs automatically, if you redefine the model above, the corresponding cells from below it will run automatically. Is that a bug? Or just something I'm not particularly used to... Probably the latter.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "0ee044ed4268a6177b1fb31887dff58b",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "c6417e110683623def9dca9b26cef51d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"both-matrices\">Both matrices</h1>\n<span class=\"paragraph\">We've shown above that in this example, learning to epoch 140 with sgd gives us a partially optimized singular value for <marimo-tex class=\"arithmatex\">||(\\alpha_0||)</marimo-tex>. So what happens when we freeze the weights here?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "ed6b187f37ba7d77a2c0d3e33ae7569f",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "935e882bfac04bed225c58253c01ac97",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "a9b172e06af47a0b3261ab1fa53ce14d",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "c0e979f08b04f9bab65f44cfaeb76d37",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    }
+  ]
+}
