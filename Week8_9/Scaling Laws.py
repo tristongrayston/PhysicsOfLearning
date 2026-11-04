@@ -270,7 +270,7 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.vstack([
-        mo.md("### Loss vs. $N$ and $D$ (Kaplan et al. 2020, Fig. 1)"),
+        mo.md("### Loss vs. $N$ and $D$ (Kaplan et al. 2020)"),
         mo.image(src="Week8_9/public/Scaling_n_d.png", width=400),
     ])
 
