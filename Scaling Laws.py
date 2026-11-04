@@ -226,7 +226,9 @@ def _(mo):
     mo.md(r"""
     ## Effects on Transformer Generalization via Scaling Model Size and Datasize
 
-    [Brief one sentence prose on language being a good domain for this]
+    [Brief one sentence prose on language being a good domain for this].
+
+    [State these results are primarily from kaplan et al, linked at the bottom.]
     """)
     return
 
@@ -236,13 +238,34 @@ def _(mo):
     mo.md(r"""
     ### Scaling N
 
-    [Defining some parameters]
+    With natural language as our domain, we're attempting to limit the total combination of words to strings that convey some information and are generally comprehensible. How might the ability to do this scale with the number of tunable parameters?
 
-    [State the infinite data limit]
+    We can define $L$ as the test loss of the model, measured by cross entropy. $N$ is the number of non embedding parameters in the model$^1$, $D$ is the dataset size, $B_{crit}$ is the critical batch size.
 
-    [Show result]
+    **Infinite data limit.** Consider models trained on datasets large enough that performance is limited only by $N$ ($D \to \infty$), trained to convergence with early stopping. In this regime the loss depends on $N$ alone:
 
-    ### Scaling P
+    $$
+    L(N) = \left(\frac{N_c}{N}\right)^{\alpha_N}, \qquad \alpha_N \approx 0.076, \qquad N_c \approx 8.8 \times 10^{13}
+    $$
+
+    (Kaplan et al. 2020, Eq. 1.1; Fig. 1 right, Fig. 6.) The trend spans roughly six orders of magnitude in $N$, measured on WebText2 with a byte-pair-encoding vocabulary of 50,257 tokens. Each doubling of $N$ multiplies the loss by
+
+    $$
+    2^{-\alpha_N} \approx 0.95,
+    $$
+
+    so doubling $N$ reduces $L$ by about 5%.
+
+    **Caveat.** The pure power law implies $L \to 0$ as $N \to \infty$, which is impossible because natural language has nonzero entropy. The trend must eventually flatten (Kaplan et al. 2020, §6.3). Hoffmann et al. 2022 handle this with an irreducible term:
+
+    $$
+    L(N, D) = E + \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}}, \qquad E \approx 1.69
+    $$
+
+
+    ---
+
+    1. The difference between embedding parameters and non embedding parameters is mostly a convenience that the authors have to highlight the power law present. It's reasonable to do as the scale of embedding parameters is not strongly related to performance and can be scaled up or down to some degree without meaningfully impacting test loss.
     """)
     return
 
@@ -250,6 +273,8 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
+    ### Scaling P
+
     [Defining some parameters]
 
     [State the infinite parameter limit]

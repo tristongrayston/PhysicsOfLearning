@@ -176,12 +176,12 @@
     },
     {
       "id": "iLit",
-      "code_hash": "0c522fa81993f70bd5d0af17d06f9e87",
+      "code_hash": "a93664de69d1f8caa3e97112059a88f7",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"effects-on-transformer-generalization-via-scaling-model-size-and-datasize\">Effects on Transformer Generalization via Scaling Model Size and Datasize</h2>\n<span class=\"paragraph\">[Brief one sentence prose on language being a good domain for this]</span>\n<h3 id=\"scaling-n\">Scaling N</h3>\n<span class=\"paragraph\">[Defining some parameters]</span>\n<span class=\"paragraph\">[State the infinite data limit]</span>\n<span class=\"paragraph\">[Show result]</span>\n<h3 id=\"scaling-p\">Scaling P</h3>\n<span class=\"paragraph\">[Defining some parameters]</span>\n<span class=\"paragraph\">[State the infinite p limit]</span>\n<span class=\"paragraph\">[Show result]</span>\n<h3 id=\"overfitting\">Overfitting</h3></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"effects-on-transformer-generalization-via-scaling-model-size-and-datasize\">Effects on Transformer Generalization via Scaling Model Size and Datasize</h2>\n<span class=\"paragraph\">[Brief one sentence prose on language being a good domain for this].</span>\n<span class=\"paragraph\">[State these r are primarily from kaplan et al, linked at the bottom.]</span></span>"
           }
         }
       ],
@@ -189,12 +189,12 @@
     },
     {
       "id": "GkBm",
-      "code_hash": "3fcd5dade7c2bfe2f36542e513eff9dc",
+      "code_hash": "e5ba9e8fd6ed6f7cb85fbe6e8f2e930e",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"scaling-n\">Scaling N</h3>\n<span class=\"paragraph\">[Defining some parameters]</span>\n<span class=\"paragraph\">[State the infinite data limit]</span>\n<span class=\"paragraph\">[Show result]</span>\n<h3 id=\"scaling-p\">Scaling P</h3>\n<span class=\"paragraph\">[Defining some parameters]</span>\n<span class=\"paragraph\">[State the infinite parameter limit]</span>\n<span class=\"paragraph\">[Show result]</span>\n<span class=\"paragraph\">[Talk briefly on overfitting]</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"scaling-n\">Scaling N</h3>\n<span class=\"paragraph\">[Prose]</span>\n<span class=\"paragraph\">With natural language as our domain, we're attempting to limit the total combination of words to strings that convey some information and are generally comprehensible. How might the ability to do this scale with the number of tunable parameters? </span>\n<span class=\"paragraph\">[Defining some parameters]</span>\n<span class=\"paragraph\">We can define <marimo-tex class=\"arithmatex\">||(L||)</marimo-tex> as the test loss of the model, measured by cross entropy. <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> is the number of non embedding parameters in the model<marimo-tex class=\"arithmatex\">||(^1||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(D||)</marimo-tex> is the dataset size, <marimo-tex class=\"arithmatex\">||(B_{crit}||)</marimo-tex> is the critical batch size </span>\n<span class=\"paragraph\">[State the infinite data limit]</span>\n<span class=\"paragraph\">[Show result]</span>\n<hr />\n<ol>\n<li>The difference between embedding parameters and non embedding parameters is mostly a convenience that the authors have to highlight the power law present. It's reasonable to do as the scale of embedding parameters is not strongly related to performance and can be scaled up or down to some degree without meaningfully impacting test loss. </li>\n</ol></span>"
           }
         }
       ],
@@ -202,8 +202,15 @@
     },
     {
       "id": "yBMx",
-      "code_hash": null,
-      "outputs": [],
+      "code_hash": "a7c36c5442263206688c5259526ea965",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">[Defining some parameters]</span>\n<span class=\"paragraph\">[State the infinite parameter limit]</span>\n<span class=\"paragraph\">[Show result]</span>\n<span class=\"paragraph\">[Talk briefly on overfitting]</span></span>"
+          }
+        }
+      ],
       "console": []
     },
     {
