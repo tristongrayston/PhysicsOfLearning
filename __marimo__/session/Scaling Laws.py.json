@@ -175,29 +175,35 @@
       "console": []
     },
     {
-      "id": "nWHF",
-      "code_hash": "3cf2f5de3361e0c1b6708ae7d2c4ffde",
+      "id": "iLit",
+      "code_hash": "0c522fa81993f70bd5d0af17d06f9e87",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"effects-on-generalization-via-scaling-model-size-and-datasize\">Effects on Generalization via Scaling Model Size and Datasize</h2></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"effects-on-transformer-generalization-via-scaling-model-size-and-datasize\">Effects on Transformer Generalization via Scaling Model Size and Datasize</h2>\n<span class=\"paragraph\">[Brief one sentence prose on language being a good domain for this]</span>\n<h3 id=\"scaling-n\">Scaling N</h3>\n<span class=\"paragraph\">[Defining some parameters]</span>\n<span class=\"paragraph\">[State the infinite data limit]</span>\n<span class=\"paragraph\">[Show result]</span>\n<h3 id=\"scaling-p\">Scaling P</h3>\n<span class=\"paragraph\">[Defining some parameters]</span>\n<span class=\"paragraph\">[State the infinite p limit]</span>\n<span class=\"paragraph\">[Show result]</span>\n<h3 id=\"overfitting\">Overfitting</h3></span>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "iLit",
-      "code_hash": "d3374694218e3fffd6dc0305d45d1094",
+      "id": "GkBm",
+      "code_hash": "3fcd5dade7c2bfe2f36542e513eff9dc",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"effects-on-transformer-generalization-via-scaling-model-size-and-datasize\">Effects on Transformer Generalization via Scaling Model Size and Datasize</h2>\n<h3 id=\"scaling-n\">Scaling N</h3>\n<h3 id=\"scaling-p\">Scaling P</h3>\n<h3 id=\"overfitting\">Overfitting</h3></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"scaling-n\">Scaling N</h3>\n<span class=\"paragraph\">[Defining some parameters]</span>\n<span class=\"paragraph\">[State the infinite data limit]</span>\n<span class=\"paragraph\">[Show result]</span>\n<h3 id=\"scaling-p\">Scaling P</h3>\n<span class=\"paragraph\">[Defining some parameters]</span>\n<span class=\"paragraph\">[State the infinite parameter limit]</span>\n<span class=\"paragraph\">[Show result]</span>\n<span class=\"paragraph\">[Talk briefly on overfitting]</span></span>"
           }
         }
       ],
+      "console": []
+    },
+    {
+      "id": "yBMx",
+      "code_hash": null,
+      "outputs": [],
       "console": []
     },
     {

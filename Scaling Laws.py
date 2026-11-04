@@ -224,7 +224,9 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    ## Effects on Generalization via Scaling Model Size and Datasize
+    ## Effects on Transformer Generalization via Scaling Model Size and Datasize
+
+    [Brief one sentence prose on language being a good domain for this]
     """)
     return
 
@@ -232,13 +234,29 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    ## Effects on Transformer Generalization via Scaling Model Size and Datasize
-
     ### Scaling N
 
-    ### Scaling P
+    [Defining some parameters]
 
-    ### Overfitting
+    [State the infinite data limit]
+
+    [Show result]
+
+    ### Scaling P
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    [Defining some parameters]
+
+    [State the infinite parameter limit]
+
+    [Show result]
+
+    [Talk briefly on overfitting]
     """)
     return
 
