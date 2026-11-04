@@ -1,0 +1,199 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.24.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "da47a76125f0bf25b7beaf082513d970",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"scaling-laws\">Scaling Laws</h1>\n<h2 id=\"why-do-we-care-about-neural-networks\">Why do we care about neural networks?</h2>\n<span class=\"paragraph\">Neural networks are one tool in a plethora of methods that were made to find patterns from data. People often forget that simpler methods of linear regression, random forests, and markov models are all extremely useful (and oft more robust) in the same domain that neural networks find themselves in. In fact, statisticians have and will continue to achieve novel and insightful findings whilst steering clear of neural networks entirely. Why then has this particular tool captured the attention of the world? What exactly makes it different?</span>\n<h3 id=\"generalization\">Generalization</h3>\n<span class=\"paragraph\">There's likely more than one reason for this focus, but for the purposes of this deck we can highlight the generalization components of neural networks. What do we mean by generalization?</span>\n<span class=\"paragraph\">Suppose we have a set of data <marimo-tex class=\"arithmatex\">||(D = \\{(x_i, y_i)\\}_{i=0}^N||)</marimo-tex> that originated from some unknown distribution <marimo-tex class=\"arithmatex\">||(P||)</marimo-tex>. We can define a function <marimo-tex class=\"arithmatex\">||(f: X \\to Y||)</marimo-tex>, and some metric loss <marimo-tex class=\"arithmatex\">||(L: Y \\times Y \\to \\mathbb{R}_{\\geq 0}||)</marimo-tex>. Then we can define two terms:</span>\n<span class=\"paragraph\"><em>Empirical Risk Minimization</em>: Consider the set of functions <marimo-tex class=\"arithmatex\">||(F||)</marimo-tex>. We can define a risk metric <marimo-tex class=\"arithmatex\">||(\\hat{R}(f) = \\frac{1}{N} \\sum_{i=0}^N L(f(x_i), y_i)||)</marimo-tex>. The empirical risk minimizing functions are the set of functions <marimo-tex class=\"arithmatex\">||(F^e = \\{f^* = \\argmin_{f \\in F} \\hat{R}(f^* )\\}||)</marimo-tex>.</span>\n<span class=\"paragraph\"><em>Population Risk Minimization</em>: We can define another risk metric: <marimo-tex class=\"arithmatex\">||(R(f) = \\mathbb{E}_{(x, y) \\sim P }[L(f(x_i), y)]||)</marimo-tex>. A function that minimizes population loss is the set of functions <marimo-tex class=\"arithmatex\">||(\\{f^* = \\argmin_{f \\in F} R(f^*)\\}||)</marimo-tex></span>\n<span class=\"paragraph\">An optimal function is one that minimizes population risk, and a generalizing function is one where the gap between it's empirical risk and population risk is small.</span>\n<span class=\"paragraph\">Now, many functions can do this, or approximately do this, for certain classes of data. For example, if our data is linearly seperable, we can model this with a boundary condition via linear regression.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "3c996b355dd3232f82ebb6c96d88aa7c",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "a2c58d35b4048e5b4b5c771fe76f0887",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "b30a7b4e8ff25b4b82afc5c50a114edb",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "9a36f454bad63fee2b4030c9bfa17acf",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "6598b96943e06393af458fc209c57cf0",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "c7e052471a11646e2d589914b0ef85b3",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "4d4cf5562ff8ceb03fa652839c8fe6bf",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "7850b2b968482c2eb9271b70f93628e7",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "3e2cbc1cea70ba1b42f2113eca7f5965",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "c9681c1491514ce3e10423c81e0a04cd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">So if many functions can achieve some generalization properties, what is so special about neural networks? Among a few things, we can point at their expressivity as universal function approximators<marimo-tex class=\"arithmatex\">||(^1||)</marimo-tex>. While an existance proof exist that neural networks can approximate true functions over domains in the infinite parameter limit, we don't know how this happens in practice. An approach, then, is to look at functions that appear to have generalized and connect them via some patterns. How might parameters scale with generalization capabilities? What about the amount of data? Does it matter if the data is fed into the model in some batch or is that an independant factor to performance? We briefly cover that in this notebook.</span>\n<hr />\n<ol>\n<li><a href=\"https://arxiv.org/html/2407.12895#S4\" rel=\"noopener noreferrer\" target=\"_blank\">A Survey on Universal Approximation Theorems</a></li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "d7364ea68c32a4b40177fa3a3f5b3502",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">If we're attempting to solve the dynamics of learning with neural networks,</span>\n<span class=\"paragraph\">Training with neural networks is a funny thing. Generally speaking, we know how neural networks learn. The science of gradient descent is well documented and specified. But we don't know <em>why</em> they learn. If we define learning as the process of generalization, the process of interpolating to data some agent or model has not seen, the factors determining this process have not been fully defined. <strong>Come back here, this is kinda gross.</strong></span>\n<span class=\"paragraph\">There have been a few papers that have surfaced detailing that our training performance is almost seperable from our generalization<marimo-tex class=\"arithmatex\">||(^{\\text{1, 2}}||)</marimo-tex>, where the training performance is a demonstration of knowing how we learn, and generalization is typically measured by test performance.</span>\n<span class=\"paragraph\">In other words, generalization is at this moment an observed quantity, rather than a derived one. Through our observations, we can make various conclusions about how generalization might come into effect, for example, through large enough models and with large enough datasets. Empirical analysis of these features within learning may assist us in our search for a larger theory.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "08442187c896cfb859fba871d6e10dff",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"effects-on-transformer-generalization-via-scaling-model-size-and-datasize\">Effects on Transformer Generalization via Scaling Model Size and Datasize</h2>\n<span class=\"paragraph\">[Brief one sentence prose on language being a good domain for this].</span>\n<span class=\"paragraph\">[State these results are primarily from kaplan et al, linked at the bottom.]</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "57da74b79d8d5f4ae563a2a92cdb429c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"scaling-n\">Scaling N</h3>\n<span class=\"paragraph\">With natural language as our domain, we're attempting to limit the total combination of words to strings that convey some information and are generally comprehensible. How might the ability to do this scale with the number of tunable parameters?</span>\n<span class=\"paragraph\">We can define <marimo-tex class=\"arithmatex\">||(L||)</marimo-tex> as the test loss of the model, measured by cross entropy. <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> is the number of non embedding parameters in the model<marimo-tex class=\"arithmatex\">||(^1||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(D||)</marimo-tex> is the dataset size, <marimo-tex class=\"arithmatex\">||(B_{crit}||)</marimo-tex> is the critical batch size.</span>\n<span class=\"paragraph\">Consider models trained on datasets large enough that performance is limited only by <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> (<marimo-tex class=\"arithmatex\">||(D \\to \\infty||)</marimo-tex>), trained to convergence with early stopping<marimo-tex class=\"arithmatex\">||(^2||)</marimo-tex>. In this regime the loss depends on <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> alone:</span>\n<marimo-tex class=\"arithmatex\">||[\nL(N) = \\left(\\frac{N_c}{N}\\right)^{\\alpha_N}, \\qquad \\alpha_N \\approx 0.076, \\qquad N_c \\approx 8.8 \\times 10^{13}\n||]</marimo-tex><span class=\"paragraph\">(Kaplan et al. 2020, Eq. 1.1) </span>\n<span class=\"paragraph\">We see a very similar result from scaling the amount of data.</span>\n<marimo-tex class=\"arithmatex\">||[\nL(D) = \\left(\\frac{D_c}{D}\\right)^{\\alpha_D}, \\qquad \\alpha_D \\approx 0.095, \\qquad D_c \\approx 5.4 \\times 10^{13} \\text{ tokens}\n||]</marimo-tex><span class=\"paragraph\">(Kaplan et al. 2020, Eq. 1.2) </span>\n<hr />\n<ol>\n<li>The difference between embedding parameters and non embedding parameters is mostly a convenience that the authors have to highlight the power law present. It's reasonable to do as the scale of embedding parameters is not strongly related to performance and can be scaled up or down to some degree without meaningfully impacting test loss.</li>\n<li>Early stopping is used because...</li>\n<li>The pure power law implies <marimo-tex class=\"arithmatex\">||(L \\to 0||)</marimo-tex> as <marimo-tex class=\"arithmatex\">||(N \\to \\infty||)</marimo-tex>, which is impossible because natural language has nonzero entropy. The trend must eventually flatten</li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "e181efcf155eef21719f37511de1f32f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "hwCp",
+      "code_hash": "962ed9c1c35edd663a295dd9ced36386",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">In practice, we would have a limited amount of both quantities, and reasonably we'd like to find a scaling function with both of these as reasonable inputs. We'd want this equation to fundamentally represent the behaviours as both of the equations above in isolation, thus we might consider</span>\n<marimo-tex class=\"arithmatex\">||[L(N, D) = \\left(\\left(\\frac{N_c}{N}\\right)^\\frac{\\alpha_N}{\\alpha_D} + \\frac{D_c}{D}\\right)^{\\alpha_D}||]</marimo-tex></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "acd4c58c90a2c5ce98cf230a359ad78a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"derivations-describing-the-phenomena\">Derivations Describing the Phenomena</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "9875adbaaa299ce7006753098238cf25",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Resources:</span>\n<ol>\n<li><a href=\"https://arxiv.org/pdf/1611.03530\" rel=\"noopener noreferrer\" target=\"_blank\">Understanding deep learning requires rethinking generalization</a></li>\n<li><a href=\"https://arxiv.org/pdf/1706.05394\" rel=\"noopener noreferrer\" target=\"_blank\">A Closer Look at Memorization in Deep Networks</a></li>\n<li><a href=\"https://arxiv.org/pdf/2012.04728\" rel=\"noopener noreferrer\" target=\"_blank\">Neural Mechanics, Symmetry and Broken Conservation Laws in Deep Learning Dynamics</a></li>\n</ol></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": null,
+      "outputs": [],
+      "console": []
+    }
+  ]
+}

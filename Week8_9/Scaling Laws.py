@@ -242,46 +242,47 @@ def _(mo):
 
     We can define $L$ as the test loss of the model, measured by cross entropy. $N$ is the number of non embedding parameters in the model$^1$, $D$ is the dataset size, $B_{crit}$ is the critical batch size.
 
-    **Infinite data limit.** Consider models trained on datasets large enough that performance is limited only by $N$ ($D \to \infty$), trained to convergence with early stopping. In this regime the loss depends on $N$ alone:
+    Consider models trained on datasets large enough that performance is limited only by $N$ ($D \to \infty$), trained to convergence with early stopping$^2$. In this regime the loss depends on $N$ alone:
 
     $$
     L(N) = \left(\frac{N_c}{N}\right)^{\alpha_N}, \qquad \alpha_N \approx 0.076, \qquad N_c \approx 8.8 \times 10^{13}
     $$
 
-    (Kaplan et al. 2020, Eq. 1.1; Fig. 1 right, Fig. 6.) The trend spans roughly six orders of magnitude in $N$, measured on WebText2 with a byte-pair-encoding vocabulary of 50,257 tokens. Each doubling of $N$ multiplies the loss by
+    (Kaplan et al. 2020, Eq. 1.1)
+
+    We see a very similar result from scaling the amount of data.
 
     $$
-    2^{-\alpha_N} \approx 0.95,
+    L(D) = \left(\frac{D_c}{D}\right)^{\alpha_D}, \qquad \alpha_D \approx 0.095, \qquad D_c \approx 5.4 \times 10^{13} \text{ tokens}
     $$
 
-    so doubling $N$ reduces $L$ by about 5%.
-
-    **Caveat.** The pure power law implies $L \to 0$ as $N \to \infty$, which is impossible because natural language has nonzero entropy. The trend must eventually flatten (Kaplan et al. 2020, §6.3). Hoffmann et al. 2022 handle this with an irreducible term:
-
-    $$
-    L(N, D) = E + \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}}, \qquad E \approx 1.69
-    $$
-
+    (Kaplan et al. 2020, Eq. 1.2)
 
     ---
 
     1. The difference between embedding parameters and non embedding parameters is mostly a convenience that the authors have to highlight the power law present. It's reasonable to do as the scale of embedding parameters is not strongly related to performance and can be scaled up or down to some degree without meaningfully impacting test loss.
+    2. Early stopping is used because...
+    3. The pure power law implies $L \to 0$ as $N \to \infty$, which is impossible because natural language has nonzero entropy. The trend must eventually flatten
     """)
     return
 
 
 @app.cell
 def _(mo):
+    mo.vstack([
+        mo.md("### Loss vs. $N$ and $D$ (Kaplan et al. 2020, Fig. 1)"),
+        mo.image(src="Week8_9/public/Scaling_n_d.png", width=400),
+    ])
+
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
-    ### Scaling P
+    In practice, we would have a limited amount of both quantities, and reasonably we'd like to find a scaling function with both of these as reasonable inputs. We'd want this equation to fundamentally represent the behaviours as both of the equations above in isolation, thus we might consider:
 
-    [Defining some parameters]
-
-    [State the infinite parameter limit]
-
-    [Show result]
-
-    [Talk briefly on overfitting]
+    $$L(N, D) = \left(\left(\frac{N_c}{N}\right)^\frac{\alpha_N}{\alpha_D} + \frac{D_c}{D}\right)^{\alpha_D}$$
     """)
     return
 
