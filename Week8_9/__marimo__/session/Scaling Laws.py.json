@@ -126,12 +126,12 @@
     },
     {
       "id": "iLit",
-      "code_hash": "57da74b79d8d5f4ae563a2a92cdb429c",
+      "code_hash": "4cbe42a9c1007bfcea5dcb109f7f981c",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"scaling-n\">Scaling N</h3>\n<span class=\"paragraph\">With natural language as our domain, we're attempting to limit the total combination of words to strings that convey some information and are generally comprehensible. How might the ability to do this scale with the number of tunable parameters?</span>\n<span class=\"paragraph\">We can define <marimo-tex class=\"arithmatex\">||(L||)</marimo-tex> as the test loss of the model, measured by cross entropy. <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> is the number of non embedding parameters in the model<marimo-tex class=\"arithmatex\">||(^1||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(D||)</marimo-tex> is the dataset size, <marimo-tex class=\"arithmatex\">||(B_{crit}||)</marimo-tex> is the critical batch size.</span>\n<span class=\"paragraph\">Consider models trained on datasets large enough that performance is limited only by <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> (<marimo-tex class=\"arithmatex\">||(D \\to \\infty||)</marimo-tex>), trained to convergence with early stopping<marimo-tex class=\"arithmatex\">||(^2||)</marimo-tex>. In this regime the loss depends on <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> alone:</span>\n<marimo-tex class=\"arithmatex\">||[\nL(N) = \\left(\\frac{N_c}{N}\\right)^{\\alpha_N}, \\qquad \\alpha_N \\approx 0.076, \\qquad N_c \\approx 8.8 \\times 10^{13}\n||]</marimo-tex><span class=\"paragraph\">(Kaplan et al. 2020, Eq. 1.1) </span>\n<span class=\"paragraph\">We see a very similar result from scaling the amount of data.</span>\n<marimo-tex class=\"arithmatex\">||[\nL(D) = \\left(\\frac{D_c}{D}\\right)^{\\alpha_D}, \\qquad \\alpha_D \\approx 0.095, \\qquad D_c \\approx 5.4 \\times 10^{13} \\text{ tokens}\n||]</marimo-tex><span class=\"paragraph\">(Kaplan et al. 2020, Eq. 1.2) </span>\n<hr />\n<ol>\n<li>The difference between embedding parameters and non embedding parameters is mostly a convenience that the authors have to highlight the power law present. It's reasonable to do as the scale of embedding parameters is not strongly related to performance and can be scaled up or down to some degree without meaningfully impacting test loss.</li>\n<li>Early stopping is used because...</li>\n<li>The pure power law implies <marimo-tex class=\"arithmatex\">||(L \\to 0||)</marimo-tex> as <marimo-tex class=\"arithmatex\">||(N \\to \\infty||)</marimo-tex>, which is impossible because natural language has nonzero entropy. The trend must eventually flatten</li>\n</ol></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"scaling-n\">Scaling N</h3>\n<span class=\"paragraph\">With natural language as our domain, we're attempting to limit the total combination of words to strings that convey some information and are generally comprehensible. How might the ability to do this scale with the number of tunable parameters?</span>\n<span class=\"paragraph\">We can define <marimo-tex class=\"arithmatex\">||(L||)</marimo-tex> as the test loss of the model, measured by cross entropy. <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> is the number of non embedding parameters in the model<marimo-tex class=\"arithmatex\">||(^1||)</marimo-tex>, <marimo-tex class=\"arithmatex\">||(D||)</marimo-tex> is the dataset size, <marimo-tex class=\"arithmatex\">||(B_{crit}||)</marimo-tex> is the critical batch size.</span>\n<span class=\"paragraph\">Consider models trained on datasets large enough that performance is limited only by <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> (<marimo-tex class=\"arithmatex\">||(D \\to \\infty||)</marimo-tex>), trained to convergence with early stopping<marimo-tex class=\"arithmatex\">||(^2||)</marimo-tex>. In this regime the loss depends on <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex> alone:</span>\n<marimo-tex class=\"arithmatex\">||[\nL(N) = \\left(\\frac{N_c}{N}\\right)^{\\alpha_N}, \\qquad \\alpha_N \\approx 0.076, \\qquad N_c \\approx 8.8 \\times 10^{13}\n||]</marimo-tex><span class=\"paragraph\">(Kaplan et al. 2020, Eq. 1.1)</span>\n<span class=\"paragraph\">We see a very similar result from scaling the amount of data.</span>\n<marimo-tex class=\"arithmatex\">||[\nL(D) = \\left(\\frac{D_c}{D}\\right)^{\\alpha_D}, \\qquad \\alpha_D \\approx 0.095, \\qquad D_c \\approx 5.4 \\times 10^{13} \\text{ tokens}\n||]</marimo-tex><span class=\"paragraph\">(Kaplan et al. 2020, Eq. 1.2)</span>\n<hr />\n<ol>\n<li>The difference between embedding parameters and non embedding parameters is mostly a convenience that the authors have to highlight the power law present. It's reasonable to do as the scale of embedding parameters is not strongly related to performance and can be scaled up or down to some degree without meaningfully impacting test loss.</li>\n<li>Early stopping is used because...</li>\n<li>The pure power law implies <marimo-tex class=\"arithmatex\">||(L \\to 0||)</marimo-tex> as <marimo-tex class=\"arithmatex\">||(N \\to \\infty||)</marimo-tex>, which is impossible because natural language has nonzero entropy. The trend must eventually flatten</li>\n</ol></span>"
           }
         }
       ],
@@ -139,38 +139,18 @@
     },
     {
       "id": "ZHCJ",
-      "code_hash": "e181efcf155eef21719f37511de1f32f",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"></span>"
-          }
-        }
-      ],
-      "console": []
-    },
-    {
-      "id": "hwCp",
-      "code_hash": "962ed9c1c35edd663a295dd9ced36386",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">In practice, we would have a limited amount of both quantities, and reasonably we'd like to find a scaling function with both of these as reasonable inputs. We'd want this equation to fundamentally represent the behaviours as both of the equations above in isolation, thus we might consider</span>\n<marimo-tex class=\"arithmatex\">||[L(N, D) = \\left(\\left(\\frac{N_c}{N}\\right)^\\frac{\\alpha_N}{\\alpha_D} + \\frac{D_c}{D}\\right)^{\\alpha_D}||]</marimo-tex></span>"
-          }
-        }
-      ],
+      "code_hash": "e237ad555c21c186b1f6158b61a5fc5f",
+      "outputs": [],
       "console": []
     },
     {
       "id": "ROlb",
-      "code_hash": "acd4c58c90a2c5ce98cf230a359ad78a",
+      "code_hash": "f422c3f054c0b5149f5727e50dcf8066",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"derivations-describing-the-phenomena\">Derivations Describing the Phenomena</h2></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">In practice, we would have a limited amount of both quantities, and reasonably we'd like to find a scaling function with both of these as reasonable inputs. We'd want this equation to fundamentally represent the behaviours as both of the equations above in isolation, thus we might consider:</span>\n<marimo-tex class=\"arithmatex\">||[L(N, D) = \\left(\\left(\\frac{N_c}{N}\\right)^\\frac{\\alpha_N}{\\alpha_D} + \\frac{D_c}{D}\\right)^{\\alpha_D}||]</marimo-tex></span>"
           }
         }
       ],
@@ -178,6 +158,19 @@
     },
     {
       "id": "qnkX",
+      "code_hash": "60c5bc1e95c0f8b72460db7378999e6d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"how-does-this-compare-to-normal-neural-mechanics\">How does this compare to normal neural mechanics?</h3>\n<span class=\"paragraph\">[Define terms]</span>\n<span class=\"paragraph\">[Define critical batch size]</span>\n<span class=\"paragraph\">[Define N(C_min)]</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
       "code_hash": "9875adbaaa299ce7006753098238cf25",
       "outputs": [
         {
@@ -190,7 +183,7 @@
       "console": []
     },
     {
-      "id": "TqIu",
+      "id": "Vxnm",
       "code_hash": null,
       "outputs": [],
       "console": []

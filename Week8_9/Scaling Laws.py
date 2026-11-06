@@ -273,7 +273,6 @@ def _(mo):
         mo.md("### Loss vs. $N$ and $D$ (Kaplan et al. 2020)"),
         mo.image(src="Week8_9/public/Scaling_n_d.png", width=400),
     ])
-
     return
 
 
@@ -290,7 +289,14 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    ## Derivations Describing the Phenomena
+    ### How does this compare to normal neural mechanics?
+
+
+    [Define terms]
+
+    [Define critical batch size]
+
+    [Define N(C_min)]
     """)
     return
 
