@@ -315,42 +315,203 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.vstack([mo.md(r"""
-    ## Power laws
+    mo.md(r"""
+    ### Power laws
 
     [Briefly explain the math/the fitting of power laws here in simple language.]
 
-    - The authors consider some kind of neural network structure
-    - On the *multi-task sparse parity* problem. Each input is a binary string made of two parts:
-        - **Control bits** ($n_{\text{tasks}}$ of them): exactly one is set to 1, a one-hot code that says which task to solve.
-        - **Task bits** ($n$ of them): uniformly random bits. Each task $i$ has its own fixed subset $S_i$ of $k$ task bits, and the label is the parity (XOR) of those bits: $y = \sum_{j \in S_i} x_j \bmod 2$.
+    The authors train single hidden layer neural networks with ReLU activation on multi-task sparce parity (see figure below).
 
-        So the network has to read the control bits to work out which subtask is active, then compute the parity of that subtask's $k$ bits. Each subtask is a separate skill (a "quantum") that the network either has or doesn't.
+    On the *multi-task sparse parity* problem.$^1$ Each input is a binary string made of two parts:
 
-        The active control bit is drawn from a **Zipfian (power-law) distribution**, $P(\text{task } i) \propto i^{-(\alpha+1)}$. A few tasks show up very often and most are rare. This is what produces power-law scaling: the network learns the common tasks first, and each extra unit of data or parameters buys a rarer, less frequent task.
+    **Control bits** ($n_{\text{tasks}}$ of them): exactly one is set to 1, a one-hot code that says which task to solve.
+    **Task bits** ($n$ of them): uniformly random bits. Each task $i$ has its own fixed subset $S_i$ of $k$ task bits, and the label is the parity (XOR) of those bits: $y = \sum_{j \in S_i} x_j \bmod 2$.
 
-    """),
-        mo.md("### The Quantization Model of Neural Scaling (Michaud et al. 2023)"),
-        mo.image(src="Week8_9/public/Multitask Sparce Parity .png", width=500),
-        mo.md(r"""
-    - They argue that performance is directly proportional to the quanta learned.
+    So the network has to read the control bits to work out which subtask is active, then compute the parity of that subtask's $k$ bits. Each subtask is a separate skill (a "quantum") that the network either has or doesn't.
 
-    - They then use performance as a scaling metric and vary N (though in this case it's just width), number of steps, and D.
-    """),
-    ])
+    The active control bit is drawn from a **Zipfian (power-law) distribution**, $P(\text{task } i) \propto i^{-(\alpha+1)}$. The essence is that some events are ordered such that the probability of an event occuring is inversely proportional to their order.
+
+    ---
+    1. The full parity problem is considered to be a very difficult challenge to solve: the signal is dampened exponentially with the number of bits, and eventually the signal becomes drowned out by the noise (See Shalev-Shwartz et al., 2017, "Failures of Gradient-Based Deep Learning"). Here, they overcome that with the degree of parity being at most three.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md("### The Quantization Model of Neural Scaling (Michaud et al. 2023)"),
+    mo.image(src="Week8_9/public/Multitask Sparce Parity .png", width=500),
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
- 
+    - They argue that performance is directly proportional to the quanta learned.
+
+    We might note that the distribution of data here is uneven by design, so in this case, the arguement that the first quanta is learned is identical to saying the problem with the highest representation within the dataset is learned first.
+
+    - They then use performance as a scaling metric and vary N (though in this case it's just width), number of steps, and D.
     """)
     return
 
 
 @app.cell
 def _():
+    import jax
+    import jax.numpy as jnp
+    import optax
+    from flax import nnx
+
+    def make_parity_tasks(key, n_tasks, n_bits, k):
+        # Each task gets its own fixed random subset of k task bits (no repeats within a subset)
+        _keys = jax.random.split(key, n_tasks)
+        return jax.vmap(lambda kk: jax.random.choice(kk, n_bits, (k,), replace=False))(_keys)
+
+    def zipf_probs(n_tasks, alpha):
+        # P(task i) ∝ i^-(alpha+1), i = 1..n_tasks
+        _p = jnp.arange(1, n_tasks + 1, dtype=jnp.float32) ** -(alpha + 1)
+        return _p / _p.sum()
+
+    def sample_parity_batch(key, subsets, probs, batch_size, n_bits, task_ids=None):
+        # Returns x = [one-hot control bits | random task bits], y = parity of the active task's subset
+        _n_tasks = subsets.shape[0]
+        _k_task, _k_bits = jax.random.split(key)
+        if task_ids is None:
+            task_ids = jax.random.choice(_k_task, _n_tasks, (batch_size,), p=probs)
+        _control = jax.nn.one_hot(task_ids, _n_tasks)
+        _bits = jax.random.bernoulli(_k_bits, 0.5, (batch_size, n_bits)).astype(jnp.int32)
+        _relevant = jnp.take_along_axis(_bits, subsets[task_ids], axis=1)
+        _y = _relevant.sum(axis=1) % 2
+        _x = jnp.concatenate([_control, _bits.astype(jnp.float32)], axis=1)
+        return _x, _y, task_ids
+
+    return (
+        jax,
+        jnp,
+        make_parity_tasks,
+        nnx,
+        optax,
+        sample_parity_batch,
+        zipf_probs,
+    )
+
+
+@app.cell
+def _(jax, jnp, nnx, optax, sample_parity_batch):
+    class ParityMLP(nnx.Module):
+        def __init__(self, d_in, width, rngs):
+            self.l1 = nnx.Linear(d_in, width, rngs=rngs)
+            self.l2 = nnx.Linear(width, 2, rngs=rngs)
+
+        def __call__(self, x):
+            return self.l2(nnx.relu(self.l1(x)))
+
+    def train_parity(width, n_steps, subsets, probs, n_bits, batch_size=2048, learning_rate=1e-3,
+                     seed=0, eval_every=500, n_eval_per_task=200):
+        """Train one MLP on online samples. Returns (param count, per-task test loss every eval_every steps)."""
+        n_tasks = subsets.shape[0]
+        model = ParityMLP(n_tasks + n_bits, width, nnx.Rngs(seed))
+        graphdef, params = nnx.split(model, nnx.Param)
+        n_params = sum(p.size for p in jax.tree.leaves(params))
+        opt = optax.adam(learning_rate)
+        opt_state = opt.init(params)
+
+        def ce(params, x, y):
+            return optax.softmax_cross_entropy_with_integer_labels(nnx.merge(graphdef, params)(x), y)
+
+        def sgd_step(carry, key):
+            params, opt_state = carry
+            x, y, _ = sample_parity_batch(key, subsets, probs, batch_size, n_bits)
+            loss, grads = jax.value_and_grad(lambda p: ce(p, x, y).mean())(params)
+            updates, opt_state = opt.update(grads, opt_state, params)
+            return (optax.apply_updates(params, updates), opt_state), loss
+
+        # Fixed test set with an equal number of samples from every task, so rare tasks are measured too
+        eval_ids = jnp.repeat(jnp.arange(n_tasks), n_eval_per_task)
+        x_eval, y_eval, _ = sample_parity_batch(jax.random.PRNGKey(10_000 + seed), subsets, probs,
+                                                eval_ids.shape[0], n_bits, task_ids=eval_ids)
+
+        def per_task_loss(params):
+            return jax.ops.segment_sum(ce(params, x_eval, y_eval), eval_ids, n_tasks) / n_eval_per_task
+
+        def block(carry, key):
+            carry, _ = jax.lax.scan(sgd_step, carry, jax.random.split(key, eval_every))
+            return carry, per_task_loss(carry[0])
+
+        run = jax.jit(lambda c, k: jax.lax.scan(block, c, jax.random.split(k, n_steps // eval_every)))
+        _, curves = run((params, opt_state), jax.random.PRNGKey(seed + 1))
+        return n_params, curves  # curves: (n_steps // eval_every, n_tasks)
+
+    return (train_parity,)
+
+
+@app.cell
+def _(mo):
+    run_parity = mo.ui.run_button(label="Run width sweep (a few minutes on CPU)")
+    run_parity
+    return (run_parity,)
+
+
+@app.cell
+def _(jax, make_parity_tasks, mo, np, run_parity, train_parity, zipf_probs):
+    mo.stop(not run_parity.value, mo.md("*Press the button to train the sweep.*"))
+
+    n_tasks, n_bits, k_sparse, zipf_alpha = 100, 50, 3, 0.4
+    widths = [16, 32, 64, 128]
+    n_train_steps, eval_every = 10_000, 500
+
+    subsets = make_parity_tasks(jax.random.PRNGKey(0), n_tasks, n_bits, k_sparse)
+    task_probs = np.asarray(zipf_probs(n_tasks, zipf_alpha))
+
+    sweep = []
+    for _w in mo.status.progress_bar(widths, title="Training widths"):
+        _n_params, _curves = train_parity(_w, n_train_steps, subsets, task_probs, n_bits, eval_every=eval_every)
+        _curves = np.asarray(_curves)
+        sweep.append(dict(
+            width=_w,
+            n_params=_n_params,
+            curves=_curves,
+            # Expected loss on the training distribution = Zipf-weighted average of per-task losses
+            mean_loss=float(_curves[-1] @ task_probs),
+            n_learned=int((_curves[-1] < 0.1).sum()),
+        ))
+    return eval_every, n_tasks, sweep, zipf_alpha
+
+
+@app.cell
+def _(eval_every, n_tasks, np, plt, sweep, zipf_alpha):
+    _fig, (_ax1, _ax2, _ax3) = plt.subplots(1, 3, figsize=(16, 4.5))
+
+    # 1. Scaling: Zipf-weighted test loss vs parameter count
+    _N = np.array([r["n_params"] for r in sweep])
+    _L = np.array([r["mean_loss"] for r in sweep])
+    _slope, _icpt = np.polyfit(np.log(_N), np.log(_L), 1)
+    _ax1.loglog(_N, _L, "o-", label="MLP width sweep")
+    _ax1.loglog(_N, np.exp(_icpt) * _N ** _slope, "k--", alpha=0.6,
+                label=f"fit: $L \\propto N^{{{_slope:.2f}}}$")
+    _ax1.set(xlabel="parameters $N$", ylabel="mean test loss", title=f"Loss vs $N$ (Zipf $\\alpha$={zipf_alpha})")
+    _ax1.legend()
+
+    # 2. Quanta: final loss on each subtask, ordered by frequency
+    for _r in sweep:
+        _ax2.plot(np.arange(1, n_tasks + 1), _r["curves"][-1], label=f"width {_r['width']} ({_r['n_learned']} learned)")
+    _ax2.set(xscale="log", xlabel="subtask rank (1 = most frequent)", ylabel="final test loss",
+             title="Which subtasks each width has learned")
+    _ax2.axhline(np.log(2), color="gray", ls=":", label="chance (ln 2)")
+    _ax2.legend(fontsize=8)
+
+    # 3. Learning curves for the widest model: each subtask drops suddenly, in frequency order
+    _r = sweep[-1]
+    _steps = eval_every * np.arange(1, _r["curves"].shape[0] + 1)
+    _cmap = plt.get_cmap("viridis")
+    for _i in range(12):
+        _ax3.plot(_steps, _r["curves"][:, _i], color=_cmap(_i / 12), label=f"task {_i + 1}" if _i % 3 == 0 else None)
+    _ax3.set(xlabel="training step", ylabel="test loss", title=f"Per-subtask learning curves (width {_r['width']})")
+    _ax3.legend(fontsize=8)
+
+    plt.tight_layout()
+    _fig
     return
 
 
@@ -358,6 +519,18 @@ def _():
 def _(mo):
     mo.md(r"""
     ##
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Scaling Width of models Versus Depth
+
+    - Kaplan et al finds that the shape of a model doesn't seem to impact performance all too much. Is that true of just transformers or is that true in general?
+
+    - We find that
     """)
     return
 
