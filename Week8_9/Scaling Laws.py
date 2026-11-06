@@ -1,3 +1,16 @@
+# /// script
+# requires-python = ">=3.13"
+# dependencies = [
+#     "flax>=0.12.12",
+#     "jax>=0.12.0.1",
+#     "marimo>=0.23.3",
+#     "matplotlib>=3.11.2",
+#     "numpy>=2.5.4",
+#     "optax>=0.2.8",
+#     "scikit-learn>=1.9.1",
+# ]
+# ///
+
 import marimo
 
 __generated_with = "0.25.2"
@@ -165,7 +178,7 @@ def _(X, history, np, ols_acc, ols_b, ols_w, plt, step, y):
     _fig, (_ax1, _ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
 
     _ax1.scatter(X[:, 0], X[:, 1], c=y, cmap="coolwarm", edgecolor="k", s=25)
-    _boundary(_ax1, _w, _b, color="white", lw=2,
+    _boundary(_ax1, _w, _b, color="black", lw=2,
               label=f"SGD logistic, step {step.value} (acc {_acc:.3f})")
     _boundary(_ax1, ols_w, ols_b, color="green", ls="--", lw=1.5,
               label=f"OLS closed form (acc {ols_acc:.3f})")
@@ -177,7 +190,7 @@ def _(X, history, np, ols_acc, ols_b, ols_w, plt, step, y):
 
     _train = np.array([h[2] for h in history])
     _test = np.array([h[4] for h in history])
-    _ax2.plot(_train, color="white", label="train $\\hat R$")
+    _ax2.plot(_train, color="black", label="train $\\hat R$")
     _ax2.plot(_test, color="tab:blue", label="test $\\approx R$")
     _ax2.set_yscale("log")
     _ax2.set_xlabel("SGD step"); _ax2.set_ylabel("log-loss (log scale)")
@@ -203,20 +216,6 @@ def _(mo):
 
     ---
     1. [A Survey on Universal Approximation Theorems](https://arxiv.org/html/2407.12895#S4)
-    """)
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    If we're attempting to solve the dynamics of learning with neural networks,
-
-    Training with neural networks is a funny thing. Generally speaking, we know how neural networks learn. The science of gradient descent is well documented and specified. But we don't know *why* they learn. If we define learning as the process of generalization, the process of interpolating to data some agent or model has not seen, the factors determining this process have not been fully defined. **Come back here, this is kinda gross.**
-
-    There have been a few papers that have surfaced detailing that our training performance is almost seperable from our generalization$^{\text{1, 2}}$, where the training performance is a demonstration of knowing how we learn, and generalization is typically measured by test performance.
-
-    In other words, generalization is at this moment an observed quantity, rather than a derived one. Through our observations, we can make various conclusions about how generalization might come into effect, for example, through large enough models and with large enough datasets. Empirical analysis of these features within learning may assist us in our search for a larger theory.
     """)
     return
 
@@ -340,7 +339,7 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md("### The Quantization Model of Neural Scaling (Michaud et al. 2023)"),
-    mo.image(src="Week8_9/public/Multitask Sparce Parity .png", width=500),
+    mo.image(src="Week8_9/public/Multitask_Sparce_Parity.png", width=500),
     return
 
 
@@ -528,9 +527,23 @@ def _(mo):
     mo.md(r"""
     ## Scaling Width of models Versus Depth
 
-    - Kaplan et al finds that the shape of a model doesn't seem to impact performance all too much. Is that true of just transformers or is that true in general?
+    - From the result above, we know that neural networks are universal function approximators. Kaplan et al finds that the shape of a model doesn't seem to impact performance all too much. Is that true of just transformers or is that true in general? It might be the case that we see tangible benefits from wide models compared to deep models, or the other way around?
 
-    - We find that
+    - We can consider "The Power of Depth for Feedforward Neural Networks", Eldan and Shamir 2016.
+
+    -
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Batchsize scaling
+
+    - Prose on batch size, does it matter or is it superficial?
+
+    -
     """)
     return
 
