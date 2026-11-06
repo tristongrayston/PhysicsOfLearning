@@ -457,8 +457,8 @@ def _(jax, make_parity_tasks, mo, np, run_parity, train_parity, zipf_probs):
     mo.stop(not run_parity.value, mo.md("*Press the button to train the sweep.*"))
 
     n_tasks, n_bits, k_sparse, zipf_alpha = 100, 50, 3, 0.4
-    widths = [16, 32, 64, 128]
-    n_train_steps, eval_every = 10_000, 500
+    widths = [16, 32, 64, 128, 256]
+    n_train_steps, eval_every = 20_000, 500
 
     subsets = make_parity_tasks(jax.random.PRNGKey(0), n_tasks, n_bits, k_sparse)
     task_probs = np.asarray(zipf_probs(n_tasks, zipf_alpha))
@@ -475,11 +475,11 @@ def _(jax, make_parity_tasks, mo, np, run_parity, train_parity, zipf_probs):
             mean_loss=float(_curves[-1] @ task_probs),
             n_learned=int((_curves[-1] < 0.1).sum()),
         ))
-    return eval_every, n_tasks, sweep, zipf_alpha
+    return eval_every, sweep, zipf_alpha
 
 
 @app.cell
-def _(eval_every, n_tasks, np, plt, sweep, zipf_alpha):
+def _(eval_every, np, plt, sweep, zipf_alpha):
     _fig, (_ax1, _ax2, _ax3) = plt.subplots(1, 3, figsize=(16, 4.5))
 
     # 1. Scaling: Zipf-weighted test loss vs parameter count
@@ -494,8 +494,8 @@ def _(eval_every, n_tasks, np, plt, sweep, zipf_alpha):
 
     # 2. Quanta: final loss on each subtask, ordered by frequency
     for _r in sweep:
-        _ax2.plot(np.arange(1, n_tasks + 1), _r["curves"][-1], label=f"width {_r['width']} ({_r['n_learned']} learned)")
-    _ax2.set(xscale="log", xlabel="subtask rank (1 = most frequent)", ylabel="final test loss",
+        _ax2.bar(np.arange(1, 15), _r["curves"][-1][0:14], label=f"width {_r['width']} ({_r['n_learned']} learned)")
+    _ax2.set(xlabel="subtask rank (1 = most frequent)", ylabel="final test loss",
              title="Which subtasks each width has learned")
     _ax2.axhline(np.log(2), color="gray", ls=":", label="chance (ln 2)")
     _ax2.legend(fontsize=8)
@@ -504,7 +504,7 @@ def _(eval_every, n_tasks, np, plt, sweep, zipf_alpha):
     _r = sweep[-1]
     _steps = eval_every * np.arange(1, _r["curves"].shape[0] + 1)
     _cmap = plt.get_cmap("viridis")
-    for _i in range(12):
+    for _i in range(15):
         _ax3.plot(_steps, _r["curves"][:, _i], color=_cmap(_i / 12), label=f"task {_i + 1}" if _i % 3 == 0 else None)
     _ax3.set(xlabel="training step", ylabel="test loss", title=f"Per-subtask learning curves (width {_r['width']})")
     _ax3.legend(fontsize=8)
@@ -531,7 +531,9 @@ def _(mo):
 
     - We can consider "The Power of Depth for Feedforward Neural Networks", Eldan and Shamir 2016.
 
-    -
+    - They consider the question: "Suppose we have a total number of parameters N for two neural networks, one with $l$ layers and one with 2 layers. Are there functions that the nn with $l$ layers express that other cannot, even if we allow the shallow network to have more than N params?"
+
+    - In short, they cover that there are functions that are expressable with three layers of width d that are not with two, unless the width of the 2 layers is exponential in d.
     """)
     return
 
@@ -539,11 +541,163 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Batchsize scaling
+    ### Experiment: one deep net vs. many wide shallow nets
 
-    - Prose on batch size, does it matter or is it superficial?
+    Eldan and Shamir's hard functions are *radial*: $f(x) = g(\lVert x \rVert)$ for an oscillating $g$. A 3-layer network has an easy route to this. Its first hidden layer can approximate $\lVert x \rVert^2 = \sum_i x_i^2$ (a few ReLUs per coordinate), and its second hidden layer then only has to fit a 1D function of the radius. A 2-layer network has no second stage. It has to build the radial oscillation out of hyperplane ReLUs $\max(0, w^\top x + b)$, and in $d$ dimensions that takes a number of units exponential in $d$.
 
-    -
+    **Setup**
+    - Input $x \in \mathbb{R}^d$: a uniformly random direction scaled to radius $r \sim U[0, \sqrt{d}]$.
+    - Target $y = \sin(2\pi \cdot \text{freq} \cdot r / \sqrt{d})$, so the target oscillates `freq` times from the centre to the edge.
+    - **3-layer** (2 hidden ReLU layers): widths $(32, 32)$ and $(64, 64)$.
+    - **2-layer** (1 hidden ReLU layer): widths $64, 256, 1024, 4096$.
+    - All models: Adam, MSE, fresh samples each step (so no overfitting, test loss $\approx$ population risk), test MSE tracked every 250 steps.
+
+    Hidden biases start at $U[-1, 1]$ rather than the default 0. With zero biases every ReLU kink passes through the origin. The network is then positively homogeneous ($f(cx) = c f(x)$), so at init it cannot vary with radius at all, and the 2-layer nets fail even in $d = 2$ for that reason alone.
+
+    Set $d = 2$ first: width is enough, and the widest 2-layer net matches or beats the deep ones. Then raise $d$. The 3-layer nets barely change, while the 2-layer nets fall behind even with 50× more parameters.
+    """)
+    return
+
+
+@app.cell
+def _(jax, jnp, nnx, optax):
+    def _spread_bias(key, shape, dtype=jnp.float32):
+        return jax.random.uniform(key, shape, dtype, -1.0, 1.0)
+
+    class DeepMLP(nnx.Module):
+        """ReLU MLP with scalar output. hidden=(w,) is 2-layer, hidden=(w, w) is 3-layer."""
+        def __init__(self, d_in, hidden, rngs):
+            _dims = [d_in, *hidden]
+            self.n_hidden = len(hidden)
+            for _i, (_a, _b) in enumerate(zip(_dims[:-1], _dims[1:])):
+                setattr(self, f"h{_i}", nnx.Linear(_a, _b, rngs=rngs, bias_init=_spread_bias))
+            self.out = nnx.Linear(_dims[-1], 1, rngs=rngs)
+
+        def __call__(self, x):
+            for _i in range(self.n_hidden):
+                x = nnx.relu(getattr(self, f"h{_i}")(x))
+            return self.out(x)[..., 0]
+
+    def sample_radial(key, n, d, freq):
+        # Uniform direction, radius ~ U[0, sqrt(d)], so each coordinate stays O(1) for any d
+        _k_dir, _k_r = jax.random.split(key)
+        _u = jax.random.normal(_k_dir, (n, d))
+        _u = _u / jnp.linalg.norm(_u, axis=1, keepdims=True)
+        _r = jax.random.uniform(_k_r, (n,)) * jnp.sqrt(d)
+        return _u * _r[:, None], jnp.sin(2 * jnp.pi * freq * _r / jnp.sqrt(d)), _r
+
+    def train_radial(hidden, d, freq, n_steps=5000, batch_size=1024, learning_rate=1e-3,
+                     seed=0, eval_every=250, n_test=8192):
+        """Returns (param count, test MSE every eval_every steps, (test radii, final test predictions))."""
+        _model = DeepMLP(d, hidden, nnx.Rngs(seed))
+        _graphdef, _params = nnx.split(_model, nnx.Param)
+        _n_params = sum(p.size for p in jax.tree.leaves(_params))
+        _opt = optax.adam(learning_rate)
+        x_te, y_te, r_te = sample_radial(jax.random.PRNGKey(10_000), n_test, d, freq)
+
+        def predict(p, x):
+            return nnx.merge(_graphdef, p)(x)
+
+        def mse(p, x, y):
+            return ((predict(p, x) - y) ** 2).mean()
+
+        def step(carry, key):
+            p, s = carry
+            x, y, _ = sample_radial(key, batch_size, d, freq)
+            g = jax.grad(mse)(p, x, y)
+            u, s = _opt.update(g, s, p)
+            return (optax.apply_updates(p, u), s), None
+
+        def block(carry, key):
+            carry, _ = jax.lax.scan(step, carry, jax.random.split(key, eval_every))
+            return carry, mse(carry[0], x_te, y_te)
+
+        run = jax.jit(lambda c, k: jax.lax.scan(block, c, jax.random.split(k, n_steps // eval_every)))
+        (_p, _), curve = run((_params, _opt.init(_params)), jax.random.PRNGKey(seed + 1))
+        return _n_params, curve, (r_te, predict(_p, x_te))
+
+    return (train_radial,)
+
+
+@app.cell
+def _(mo):
+    depth_d = mo.ui.dropdown(options={"2": 2, "4": 4, "8": 8, "16": 16}, value="16", label="input dim $d$")
+    depth_freq = mo.ui.dropdown(options={"1": 1.0, "2": 2.0, "3": 3.0}, value="2", label="oscillations")
+    run_depth = mo.ui.run_button(label="Run depth vs width (~1.5 min on CPU)")
+    mo.hstack([depth_d, depth_freq, run_depth], justify="start")
+    return depth_d, depth_freq, run_depth
+
+
+@app.cell
+def _(depth_d, depth_freq, mo, np, run_depth, train_radial):
+    mo.stop(not run_depth.value, mo.md("*Pick $d$ and press the button to train.*"))
+
+    depth_eval_every = 250
+
+
+    _configs = [("3-layer", (32, 32)), ("3-layer", (64, 64))] + \
+               [("2-layer", (_w,)) for _w in (64, 256, 1024, 2048)]
+
+    depth_sweep = []
+    for _kind, _hidden in mo.status.progress_bar(_configs, title="Training models"):
+        _n, _curve, (_r, _pred) = train_radial(_hidden, depth_d.value, depth_freq.value,
+                                               eval_every=depth_eval_every)
+        depth_sweep.append(dict(kind=_kind, hidden=_hidden, n_params=_n, curve=np.asarray(_curve),
+                                r=np.asarray(_r), pred=np.asarray(_pred)))
+    return depth_eval_every, depth_sweep
+
+
+@app.cell
+def _(depth_d, depth_eval_every, depth_freq, depth_sweep, np, plt):
+    _fig, (_ax1, _ax2, _ax3) = plt.subplots(1, 3, figsize=(16, 4.5))
+    _deep = [r for r in depth_sweep if r["kind"] == "3-layer"]
+    _shallow = [r for r in depth_sweep if r["kind"] == "2-layer"]
+    _blues = plt.get_cmap("Blues")(np.linspace(0.35, 0.95, len(_shallow)))
+    _reds = ["tab:red", "darkred"]
+    _baseline = 0.5  # Var(sin) for a uniform phase; predicting 0 scores about this
+
+    def _label(r):
+        return f"{r['kind']} {'x'.join(map(str, r['hidden']))} (N={r['n_params']:,})"
+
+    # 1. Test MSE over training for every model
+    _steps = depth_eval_every * np.arange(1, depth_sweep[0]["curve"].shape[0] + 1)
+    for _r, _c in zip(_shallow, _blues):
+        _ax1.plot(_steps, _r["curve"], color=_c, label=_label(_r))
+    for _r, _c in zip(_deep, _reds):
+        _ax1.plot(_steps, _r["curve"], color=_c, lw=2.5, label=_label(_r))
+    _ax1.axhline(_baseline, color="gray", ls=":", label="predict 0")
+    _ax1.set(yscale="log", xlabel="training step", ylabel="test MSE", title="Test loss during training")
+    _ax1.legend(fontsize=7)
+
+    # 2. Final test MSE vs parameter count
+    _ax2.loglog([r["n_params"] for r in _shallow], [r["curve"][-1] for r in _shallow],
+                "o-", color="tab:blue", label="2-layer, width sweep")
+    _ax2.loglog([r["n_params"] for r in _deep], [r["curve"][-1] for r in _deep],
+                "*-", color="tab:red", ms=14, label="3-layer")
+    _ax2.axhline(_baseline, color="gray", ls=":")
+    _ax2.set(xlabel="parameters $N$", ylabel="final test MSE", title="Final loss vs parameters")
+    _ax2.legend()
+
+    # 3. What each model learned as a function of radius
+    _grid = np.linspace(0, np.sqrt(depth_d.value), 400)
+    _ax3.plot(_grid, np.sin(2 * np.pi * depth_freq.value * _grid / np.sqrt(depth_d.value)),
+              "k", lw=2, label="target $g(r)$")
+    _sub = slice(0, 1500)
+    for _r, _c in ((_deep[0], "tab:red"), (_shallow[-1], "tab:blue")):
+        _ax3.scatter(_r["r"][_sub], _r["pred"][_sub], s=3, alpha=0.4, color=_c, label=_label(_r))
+    _ax3.set(xlabel="radius $\\|x\\|$", ylabel="prediction", title="Learned function vs radius")
+    _ax3.legend(fontsize=7, markerscale=4)
+
+    _fig.suptitle(f"Depth vs width on a radial target, $d$ = {depth_d.value}")
+    plt.tight_layout()
+    _fig
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+ 
     """)
     return
 
@@ -551,11 +705,32 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    Resources:
+    ## Resources
 
-    1. [Understanding deep learning requires rethinking generalization](https://arxiv.org/pdf/1611.03530)
-    2. [A Closer Look at Memorization in Deep Networks](https://arxiv.org/pdf/1706.05394)
-    3. [Neural Mechanics, Symmetry and Broken Conservation Laws in Deep Learning Dynamics](https://arxiv.org/pdf/2012.04728)
+    **Generalization and expressivity**
+
+    1. Zhang et al. 2017, [Understanding deep learning requires rethinking generalization](https://arxiv.org/abs/1611.03530)
+    2. Arpit et al. 2017, [A Closer Look at Memorization in Deep Networks](https://arxiv.org/abs/1706.05394)
+    3. Augustine 2024, [A Survey on Universal Approximation Theorems](https://arxiv.org/abs/2407.12895)
+
+    **Scaling laws**
+
+    4. Kaplan et al. 2020, [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)
+    5. Hoffmann et al. 2022, [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)
+
+    **The quantization model**
+
+    6. Michaud et al. 2023, [The Quantization Model of Neural Scaling](https://arxiv.org/abs/2303.13506)
+    7. Saxe, McClelland and Ganguli 2014, [Exact solutions to the nonlinear dynamics of learning in deep linear neural networks](https://arxiv.org/abs/1312.6120)
+    8. Shalev-Shwartz, Shamir and Shammah 2017, [Failures of Gradient-Based Deep Learning](https://arxiv.org/abs/1703.07950)
+
+    **Depth vs. width**
+
+    9. Eldan and Shamir 2016, [The Power of Depth for Feedforward Neural Networks](https://arxiv.org/abs/1512.03965)
+
+    **Training dynamics**
+
+    10. Kunin et al. 2021, [Neural Mechanics: Symmetry and Broken Conservation Laws in Deep Learning Dynamics](https://arxiv.org/abs/2012.04728)
     """)
     return
 
