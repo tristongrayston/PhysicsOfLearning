@@ -225,9 +225,9 @@ def _(mo):
     mo.md(r"""
     ## Effects on Transformer Generalization via Scaling Model Size and Datasize
 
-    [Brief one sentence prose on language being a good domain for this].
+    Language makes a good test domain for scaling. Text is effectively unlimited, next-token cross-entropy gives one loss that can be measured the same way at every scale, and the task is rich enough that even very large models don't saturate it.
 
-    [State these results are primarily from kaplan et al, linked at the bottom.]
+    The results in this section come mainly from Kaplan et al. (2020), *Scaling Laws for Neural Language Models* (Resources, 4). They trained decoder-only Transformers with 768 to 1.5 billion non-embedding parameters on WebText2.
     """)
     return
 
@@ -260,7 +260,7 @@ def _(mo):
     ---
 
     1. The difference between embedding parameters and non embedding parameters is mostly a convenience that the authors have to highlight the power law present. It's reasonable to do as the scale of embedding parameters is not strongly related to performance and can be scaled up or down to some degree without meaningfully impacting test loss.
-    2. Early stopping is used because...
+    2. Early stopping is set as we would rather not scale the model to train into the range where we experience diminishing returns. Because the models are modelled with power laws, if we have a limited amount of compute it makes less sense to use this compute to squeeze the last little bit out of learning rather than make stronger / larger models
     3. The pure power law implies $L \to 0$ as $N \to \infty$, which is impossible because natural language has nonzero entropy. The trend must eventually flatten
     """)
     return
@@ -270,7 +270,7 @@ def _(mo):
 def _(mo):
     mo.vstack([
         mo.md("### Loss vs. $N$ and $D$ (Kaplan et al. 2020)"),
-        mo.image(src="Week8_9/public/Scaling_n_d.png", width=400),
+        mo.image(src="public/Scaling_n_d.png", width=800),
     ])
     return
 
@@ -339,7 +339,7 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md("### The Quantization Model of Neural Scaling (Michaud et al. 2023)"),
-    mo.image(src="Week8_9/public/Multitask_Sparce_Parity.png", width=500),
+    mo.image(src="public/Multitask_Sparce_Parity .png", width=1000),
     return
 
 
@@ -697,7 +697,17 @@ def _(depth_d, depth_eval_every, depth_freq, depth_sweep, np, plt):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
- 
+    More work has to be done to explain how this scales beyond three layers.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## What does this all mean?
+
+    This notebook has highlighted three findings/insights within scaling laws, the first two empirical and the third analytical. These provide some insight for those interested in a theory of deep learning, as each of these findings pinpoint phenomena that further narrow our search over the domain of all possible theories that could explain deep learning.
     """)
     return
 
@@ -707,30 +717,15 @@ def _(mo):
     mo.md(r"""
     ## Resources
 
-    **Generalization and expressivity**
-
-    1. Zhang et al. 2017, [Understanding deep learning requires rethinking generalization](https://arxiv.org/abs/1611.03530)
-    2. Arpit et al. 2017, [A Closer Look at Memorization in Deep Networks](https://arxiv.org/abs/1706.05394)
-    3. Augustine 2024, [A Survey on Universal Approximation Theorems](https://arxiv.org/abs/2407.12895)
-
-    **Scaling laws**
-
-    4. Kaplan et al. 2020, [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)
-    5. Hoffmann et al. 2022, [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)
-
-    **The quantization model**
-
-    6. Michaud et al. 2023, [The Quantization Model of Neural Scaling](https://arxiv.org/abs/2303.13506)
-    7. Saxe, McClelland and Ganguli 2014, [Exact solutions to the nonlinear dynamics of learning in deep linear neural networks](https://arxiv.org/abs/1312.6120)
-    8. Shalev-Shwartz, Shamir and Shammah 2017, [Failures of Gradient-Based Deep Learning](https://arxiv.org/abs/1703.07950)
-
-    **Depth vs. width**
-
-    9. Eldan and Shamir 2016, [The Power of Depth for Feedforward Neural Networks](https://arxiv.org/abs/1512.03965)
-
-    **Training dynamics**
-
-    10. Kunin et al. 2021, [Neural Mechanics: Symmetry and Broken Conservation Laws in Deep Learning Dynamics](https://arxiv.org/abs/2012.04728)
+    1. Arpit et al. 2017, [A Closer Look at Memorization in Deep Networks](https://arxiv.org/abs/1706.05394)
+    2. Augustine 2024, [A Survey on Universal Approximation Theorems](https://arxiv.org/abs/2407.12895)
+    3. Kaplan et al. 2020, [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)
+    4. Hoffmann et al. 2022, [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)
+    5. Michaud et al. 2023, [The Quantization Model of Neural Scaling](https://arxiv.org/abs/2303.13506)
+    6. Saxe, McClelland and Ganguli 2014, [Exact solutions to the nonlinear dynamics of learning in deep linear neural networks](https://arxiv.org/abs/1312.6120)
+    7. Shalev-Shwartz, Shamir and Shammah 2017, [Failures of Gradient-Based Deep Learning](https://arxiv.org/abs/1703.07950)
+    8. Eldan and Shamir 2016, [The Power of Depth for Feedforward Neural Networks](https://arxiv.org/abs/1512.03965)
+    9. Kunin et al. 2021, [Neural Mechanics: Symmetry and Broken Conservation Laws in Deep Learning Dynamics](https://arxiv.org/abs/2012.04728)
     """)
     return
 
