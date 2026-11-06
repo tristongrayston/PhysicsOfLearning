@@ -315,20 +315,29 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.md(r"""
+    mo.vstack([mo.md(r"""
     ## Power laws
 
     [Briefly explain the math/the fitting of power laws here in simple language.]
 
     - The authors consider some kind of neural network structure
-    - On the multi-task parity problem (explain what that is)
+    - On the *multi-task sparse parity* problem. Each input is a binary string made of two parts:
+        - **Control bits** ($n_{\text{tasks}}$ of them): exactly one is set to 1, a one-hot code that says which task to solve.
+        - **Task bits** ($n$ of them): uniformly random bits. Each task $i$ has its own fixed subset $S_i$ of $k$ task bits, and the label is the parity (XOR) of those bits: $y = \sum_{j \in S_i} x_j \bmod 2$.
 
-    - Photo of the multi task parity problem
+        So the network has to read the control bits to work out which subtask is active, then compute the parity of that subtask's $k$ bits. Each subtask is a separate skill (a "quantum") that the network either has or doesn't.
 
+        The active control bit is drawn from a **Zipfian (power-law) distribution**, $P(\text{task } i) \propto i^{-(\alpha+1)}$. A few tasks show up very often and most are rare. This is what produces power-law scaling: the network learns the common tasks first, and each extra unit of data or parameters buys a rarer, less frequent task.
+
+    """),
+        mo.md("### The Quantization Model of Neural Scaling (Michaud et al. 2023)"),
+        mo.image(src="Week8_9/public/Multitask Sparce Parity .png", width=500),
+        mo.md(r"""
     - They argue that performance is directly proportional to the quanta learned.
 
     - They then use performance as a scaling metric and vary N (though in this case it's just width), number of steps, and D.
-    """)
+    """),
+    ])
     return
 
 
