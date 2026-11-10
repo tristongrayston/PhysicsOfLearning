@@ -1,17 +1,53 @@
 import marimo
 
+__generated_with = "0.25.2"
 app = marimo.App()
 
 
 @app.cell
 def _():
     import marimo as mo
+
     return (mo,)
 
 
 @app.cell
 def _(mo):
-    mo.md("# Hyperparameter Disentanglement")
+    mo.md("""
+    # Hyperparameter Disentanglement
+
+    [Are hyperparameters a concern primarily for engineers of learning systems or the scientists?]
+
+    [Can you roughly divorce hyperparameters from the science of how these systems learn and generalize?]
+
+    [Intuitively, you might assume that hyperparameters account for a small factor of performance deviations.]
+
+    [After all, would you pick a model sensitive to hyperparameters?]
+
+    [While the range of hyperparameters is probably more of a specific engineering practice, what happens to models during the optimization process can be illuminated by certain sources of hyperparameter tuning]
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Edge of Stability
+
+    [What it is?]
+
+    [Why is it important?]
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Examples of models performing at the Edge of Stability
+
+    ### Modellable trajectory
+    """)
     return
 
 
