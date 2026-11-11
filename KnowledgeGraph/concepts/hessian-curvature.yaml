@@ -1,0 +1,19 @@
+id: hessian-curvature
+title: Hessian & Curvature
+summary: The Hessian of the loss measures curvature; its top eigenvalue (sharpness) sets the largest stable learning rate, $2/\eta$.
+tags: [optimization, math]
+prerequisites:
+  - id: multivariable-calculus
+    type: hard
+    reason: The Hessian is the matrix of second derivatives.
+  - id: eigendecomposition-svd
+    type: hard
+    reason: Sharpness is the top Hessian eigenvalue.
+  - id: gradient-descent
+    type: hard
+    reason: Stability is a property of the gradient descent iteration.
+content:
+  markdown: content/hessian-curvature.md
+goals:
+  - Show gradient descent on a quadratic diverges when $\eta \lambda_{\max} > 2$
+resources: []

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generalization</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=generalization">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="generalization">Generalization</h1>
+<p>Data $D = \{(x_i, y_i)\}_{i=1}^N$ is drawn from an unknown distribution $P$. For a predictor $f$ and loss $\ell$:</p>
+<ul>
+<li><strong>Empirical risk:</strong> $\hat R(f) = \frac1N \sum_{i=1}^N \ell(f(x_i), y_i)$</li>
+<li><strong>Population risk:</strong> $R(f) = \mathbb{E}_{(x,y)\sim P}\,[\ell(f(x), y)]$</li>
+</ul>
+<p>The <strong>generalization gap</strong> is $R(f) - \hat R(f)$. Classical theory says gaps grow with model capacity, yet very large neural networks that can fit random labels still generalize well — one of the puzzles motivating scaling-law research.</p>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

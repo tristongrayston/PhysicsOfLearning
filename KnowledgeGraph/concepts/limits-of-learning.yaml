@@ -1,0 +1,25 @@
+id: limits-of-learning
+title: Limits of Learning — Rich vs Lazy Training
+summary: Depending on scale and initialization, networks either barely move their features (lazy/NTK regime) or learn them (rich/mean-field regime).
+tags: [course, learning-dynamics]
+prerequisites:
+  - id: neural-network-basics
+    type: hard
+    reason: Studies how network parameters move during training.
+  - id: gradient-descent
+    type: hard
+    reason: Lazy training is linearized gradient descent.
+  - id: mean-field-theory
+    type: soft
+    reason: The rich regime is the mean-field limit of wide networks.
+  - id: semantic-development
+    type: soft
+    reason: Deep linear networks give a solvable example of rich dynamics.
+content:
+  notebook: ../Week6_7/Limits_of_Learning.py
+  export: static
+goals:
+  - Explain how the scale factor $\alpha$ controls lazy vs rich training
+resources:
+  - title: Chizat, Oyallon & Bach (2019) — On Lazy Training in Differentiable Programming
+    url: https://arxiv.org/abs/1812.07956

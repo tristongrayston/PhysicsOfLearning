@@ -1,0 +1,17 @@
+id: generalization
+title: Generalization
+summary: The gap between empirical risk on training data and population risk on fresh draws from the same distribution.
+tags: [ml]
+prerequisites:
+  - id: probability-basics
+    type: hard
+    reason: Population risk is an expectation over the data distribution.
+  - id: neural-network-basics
+    type: soft
+    reason: The interesting puzzles involve overparameterized networks.
+content:
+  markdown: content/generalization.md
+goals:
+  - Define empirical risk $\hat R(f)$ and population risk $R(f)$
+  - Explain the generalization gap $R(f) - \hat R(f)$
+resources: []

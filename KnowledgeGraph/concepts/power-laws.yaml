@@ -1,0 +1,14 @@
+id: power-laws
+title: Power Laws
+summary: Relationships of the form $y \propto x^{-\alpha}$; straight lines on log–log plots. Zipf-distributed data produces power-law loss curves.
+tags: [math]
+prerequisites:
+  - id: probability-basics
+    type: hard
+    reason: Zipf's law is a power-law probability distribution.
+content:
+  markdown: content/power-laws.md
+goals:
+  - Read an exponent off a log–log plot
+  - Explain why a Zipfian mixture of tasks gives a power-law loss
+resources: []

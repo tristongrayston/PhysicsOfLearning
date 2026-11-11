@@ -1,0 +1,11 @@
+id: probability-basics
+title: Probability Basics
+summary: Random variables, expectations, and distributions — needed for risk, generalization, and statistical mechanics.
+tags: [math]
+prerequisites: []
+content:
+  markdown: content/probability-basics.md
+goals:
+  - Compute expectations and use $\mathbb{E}[\mathbb{E}[X\mid Y]] = \mathbb{E}[X]$
+  - Distinguish a sample average from a population expectation
+resources: []

@@ -16,7 +16,7 @@ def _(mo):
     mo.md("""
     # Hyperparameter Disentanglement
 
-    [Are hyperparameters a concern primarily for engineers of learning systems or the scientists?]
+    [Are optimization hyperparameters a concern primarily for engineers of learning systems or the scientists?]
 
     [Can you roughly divorce hyperparameters from the science of how these systems learn and generalize?]
 

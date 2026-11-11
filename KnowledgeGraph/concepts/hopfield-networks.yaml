@@ -1,0 +1,23 @@
+id: hopfield-networks
+title: Hopfield Networks
+summary: A recurrent network of binary neurons with symmetric Hebbian weights that stores patterns as energy minima and retrieves them as associative memory.
+tags: [course, memory, physics]
+prerequisites:
+  - id: energy-based-models
+    type: hard
+    reason: Retrieval is descent on the Hopfield energy.
+  - id: linear-algebra
+    type: hard
+    reason: Hebbian storage is a sum of outer products.
+  - id: statistical-mechanics-basics
+    type: soft
+    reason: Capacity analysis borrows from spin-glass physics.
+content:
+  notebook: ../Week2_3/Hopfield_Networks.py
+  export: wasm
+goals:
+  - Derive the Hebbian storage rule $W = \frac1N\sum_\mu \xi^\mu {\xi^\mu}^\top$
+  - Explain why stored patterns are stable fixed points
+resources:
+  - title: Hopfield (1982) — Neural networks and physical systems with emergent collective computational abilities
+    url: https://doi.org/10.1073/pnas.79.8.2554

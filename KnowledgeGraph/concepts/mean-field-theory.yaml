@@ -1,0 +1,18 @@
+id: mean-field-theory
+title: Mean-Field Theory
+summary: Replace each unit's interactions with all others by its interaction with the average field — from the Ising model and Weiss theory to Landau theory.
+tags: [course, physics]
+prerequisites:
+  - id: statistical-mechanics-basics
+    type: hard
+    reason: Built on the Boltzmann distribution and the Ising model.
+  - id: probability-basics
+    type: hard
+    reason: Uses conditional expectations and averaging.
+content:
+  notebook: ../Mean_field.py
+  export: wasm
+goals:
+  - Derive the Weiss self-consistency equation $m = \tanh(\beta J z m)$
+  - State the Gibbs–Bogoliubov–Feynman inequality
+resources: []

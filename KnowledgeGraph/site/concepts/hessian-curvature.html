@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hessian &amp; Curvature</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=hessian-curvature">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="hessian-curvature">Hessian &amp; Curvature</h1>
+<p>The Hessian $H(\theta) = \nabla^2 L(\theta)$ is the matrix of second derivatives of the loss. Its eigenvalues measure curvature along each eigen-direction; the top eigenvalue $\lambda_{\max}$ is called the <strong>sharpness</strong>.</p>
+<h2 id="stability-of-gradient-descent-on-a-quadratic">Stability of gradient descent on a quadratic</h2>
+<p>Take $L(\theta) = \tfrac12 \lambda \theta^2$. Gradient descent gives</p>
+<p>$$\theta_{t+1} = (1 - \eta\lambda)\, \theta_t.$$</p>
+<p>This converges iff $|1 - \eta\lambda| &lt; 1$, i.e. $\lambda &lt; 2/\eta$. For a general quadratic, every Hessian eigenvalue must satisfy this, so the condition is</p>
+<p>$$\lambda_{\max} &lt; \frac{2}{\eta}.$$</p>
+<h2 id="edge-of-stability">Edge of stability</h2>
+<p>Cohen et al. observed that during full-batch training of neural networks, sharpness rises until it reaches $2/\eta$ and then hovers there while the loss still (non-monotonically) decreases.</p>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

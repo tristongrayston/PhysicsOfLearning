@@ -1,0 +1,16 @@
+id: energy-based-models
+title: Energy-Based Models
+summary: Models defined by an energy function over states, where low energy = likely/stable. Dynamics that descend the energy converge to attractors.
+tags: [physics, ml]
+prerequisites:
+  - id: statistical-mechanics-basics
+    type: soft
+    reason: Energies map to probabilities via the Boltzmann distribution.
+  - id: linear-algebra
+    type: hard
+    reason: Quadratic energies $-\tfrac12 s^\top W s$ are written with matrices.
+content:
+  markdown: content/energy-based-models.md
+goals:
+  - Explain why a symmetric-weight update can only lower a quadratic energy
+resources: []

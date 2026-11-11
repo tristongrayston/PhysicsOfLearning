@@ -1,0 +1,16 @@
+id: eigendecomposition-svd
+title: Eigendecomposition & SVD
+summary: Decomposing a matrix into modes. The SVD of the input–output correlation matrix drives deep linear network learning dynamics.
+tags: [math]
+prerequisites:
+  - id: linear-algebra
+    type: hard
+    reason: Eigenvectors and singular vectors are defined in terms of matrix–vector products.
+content:
+  markdown: content/eigendecomposition-svd.md
+goals:
+  - Write a symmetric matrix as $Q \Lambda Q^\top$
+  - Compute and interpret $A = U S V^\top$
+resources:
+  - title: Strang — Linear Algebra and Learning from Data
+    url: https://math.mit.edu/~gs/learningfromdata/

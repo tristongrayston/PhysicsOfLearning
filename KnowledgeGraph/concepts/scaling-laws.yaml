@@ -1,0 +1,25 @@
+id: scaling-laws
+title: Scaling Laws
+summary: Test loss falls as a power law in model size, data and compute. The quantization model explains this via a Zipfian distribution of discrete skills.
+tags: [course, scaling]
+prerequisites:
+  - id: generalization
+    type: hard
+    reason: Scaling laws describe how population loss improves.
+  - id: power-laws
+    type: hard
+    reason: The laws themselves are power laws.
+  - id: neural-network-basics
+    type: hard
+    reason: Experiments train neural networks of varying size.
+content:
+  notebook: ../Week8_9/Scaling Laws.py
+  export: static
+goals:
+  - Fit a scaling exponent from a loss-vs-parameters sweep
+  - Explain the quantization model of neural scaling
+resources:
+  - title: Kaplan et al. (2020) — Scaling Laws for Neural Language Models
+    url: https://arxiv.org/abs/2001.08361
+  - title: Michaud et al. (2023) — The Quantization Model of Neural Scaling
+    url: https://arxiv.org/abs/2303.13506

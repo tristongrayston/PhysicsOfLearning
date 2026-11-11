@@ -1,0 +1,14 @@
+id: statistical-mechanics-basics
+title: Statistical Mechanics Basics
+summary: Microstates, energy, temperature, the Boltzmann distribution, partition functions and free energy.
+tags: [physics]
+prerequisites:
+  - id: probability-basics
+    type: hard
+    reason: The Boltzmann distribution is a probability distribution over microstates.
+content:
+  markdown: content/statistical-mechanics-basics.md
+goals:
+  - Write $p(s) = e^{-\beta H(s)}/Z$ and explain the role of $\beta$
+  - Relate the partition function to the free energy $F = -\beta^{-1}\log Z$
+resources: []

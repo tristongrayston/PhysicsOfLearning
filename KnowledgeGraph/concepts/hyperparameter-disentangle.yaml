@@ -1,0 +1,22 @@
+id: hyperparameter-disentangle
+title: Hyperparameter Disentanglement & Edge of Stability
+summary: Full-batch gradient descent drives sharpness up to $2/\eta$ and then hovers there — the edge of stability — coupling the learning rate to the loss geometry.
+tags: [course, optimization]
+prerequisites:
+  - id: hessian-curvature
+    type: hard
+    reason: Edge of stability is defined via the top Hessian eigenvalue.
+  - id: gradient-descent
+    type: hard
+    reason: Concerns the learning rate of gradient descent.
+  - id: limits-of-learning
+    type: soft
+    reason: Both study how hyperparameters change the training regime.
+content:
+  notebook: ../Week10_11/Hyperparameter_Disentangle.py
+  export: wasm
+goals:
+  - Describe progressive sharpening and the edge of stability
+resources:
+  - title: Cohen et al. (2021) — Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability
+    url: https://arxiv.org/abs/2103.00065

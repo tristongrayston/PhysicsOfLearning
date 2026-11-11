@@ -1,0 +1,519 @@
+{
+  "nodes": [
+    {
+      "id": "eigendecomposition-svd",
+      "title": "Eigendecomposition & SVD",
+      "summary": "Decomposing a matrix into modes. The SVD of the input\u2013output correlation matrix drives deep linear network learning dynamics.",
+      "tags": [
+        "math"
+      ],
+      "goals": [
+        "Write a symmetric matrix as $Q \\Lambda Q^\\top$",
+        "Compute and interpret $A = U S V^\\top$"
+      ],
+      "resources": [
+        {
+          "title": "Strang \u2014 Linear Algebra and Learning from Data",
+          "url": "https://math.mit.edu/~gs/learningfromdata/"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/eigendecomposition-svd.html",
+      "source": null
+    },
+    {
+      "id": "energy-based-models",
+      "title": "Energy-Based Models",
+      "summary": "Models defined by an energy function over states, where low energy = likely/stable. Dynamics that descend the energy converge to attractors.",
+      "tags": [
+        "physics",
+        "ml"
+      ],
+      "goals": [
+        "Explain why a symmetric-weight update can only lower a quadratic energy"
+      ],
+      "resources": [],
+      "kind": "markdown",
+      "href": "concepts/energy-based-models.html",
+      "source": null
+    },
+    {
+      "id": "generalization",
+      "title": "Generalization",
+      "summary": "The gap between empirical risk on training data and population risk on fresh draws from the same distribution.",
+      "tags": [
+        "ml"
+      ],
+      "goals": [
+        "Define empirical risk $\\hat R(f)$ and population risk $R(f)$",
+        "Explain the generalization gap $R(f) - \\hat R(f)$"
+      ],
+      "resources": [],
+      "kind": "markdown",
+      "href": "concepts/generalization.html",
+      "source": null
+    },
+    {
+      "id": "gradient-descent",
+      "title": "Gradient Descent",
+      "summary": "Iteratively stepping against the gradient of a loss. Its continuous-time limit (gradient flow) is the object studied in most learning-dynamics papers.",
+      "tags": [
+        "optimization"
+      ],
+      "goals": [
+        "Write the update $\\theta_{t+1} = \\theta_t - \\eta \\nabla L(\\theta_t)$",
+        "Explain the gradient-flow (small learning rate) limit"
+      ],
+      "resources": [],
+      "kind": "markdown",
+      "href": "concepts/gradient-descent.html",
+      "source": null
+    },
+    {
+      "id": "hessian-curvature",
+      "title": "Hessian & Curvature",
+      "summary": "The Hessian of the loss measures curvature; its top eigenvalue (sharpness) sets the largest stable learning rate, $2/\\eta$.",
+      "tags": [
+        "optimization",
+        "math"
+      ],
+      "goals": [
+        "Show gradient descent on a quadratic diverges when $\\eta \\lambda_{\\max} > 2$"
+      ],
+      "resources": [],
+      "kind": "markdown",
+      "href": "concepts/hessian-curvature.html",
+      "source": null
+    },
+    {
+      "id": "hopfield-networks",
+      "title": "Hopfield Networks",
+      "summary": "A recurrent network of binary neurons with symmetric Hebbian weights that stores patterns as energy minima and retrieves them as associative memory.",
+      "tags": [
+        "course",
+        "memory",
+        "physics"
+      ],
+      "goals": [
+        "Derive the Hebbian storage rule $W = \\frac1N\\sum_\\mu \\xi^\\mu {\\xi^\\mu}^\\top$",
+        "Explain why stored patterns are stable fixed points"
+      ],
+      "resources": [
+        {
+          "title": "Hopfield (1982) \u2014 Neural networks and physical systems with emergent collective computational abilities",
+          "url": "https://doi.org/10.1073/pnas.79.8.2554"
+        }
+      ],
+      "kind": "notebook",
+      "href": "notebooks/hopfield-networks/index.html",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week2_3/Hopfield_Networks.py"
+    },
+    {
+      "id": "hyperparameter-disentangle",
+      "title": "Hyperparameter Disentanglement & Edge of Stability",
+      "summary": "Full-batch gradient descent drives sharpness up to $2/\\eta$ and then hovers there \u2014 the edge of stability \u2014 coupling the learning rate to the loss geometry.",
+      "tags": [
+        "course",
+        "optimization"
+      ],
+      "goals": [
+        "Describe progressive sharpening and the edge of stability"
+      ],
+      "resources": [
+        {
+          "title": "Cohen et al. (2021) \u2014 Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability",
+          "url": "https://arxiv.org/abs/2103.00065"
+        }
+      ],
+      "kind": "notebook",
+      "href": "notebooks/hyperparameter-disentangle/index.html",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week10_11/Hyperparameter_Disentangle.py"
+    },
+    {
+      "id": "limits-of-learning",
+      "title": "Limits of Learning \u2014 Rich vs Lazy Training",
+      "summary": "Depending on scale and initialization, networks either barely move their features (lazy/NTK regime) or learn them (rich/mean-field regime).",
+      "tags": [
+        "course",
+        "learning-dynamics"
+      ],
+      "goals": [
+        "Explain how the scale factor $\\alpha$ controls lazy vs rich training"
+      ],
+      "resources": [
+        {
+          "title": "Chizat, Oyallon & Bach (2019) \u2014 On Lazy Training in Differentiable Programming",
+          "url": "https://arxiv.org/abs/1812.07956"
+        }
+      ],
+      "kind": "notebook",
+      "href": "notebooks/limits-of-learning/index.html",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week6_7/Limits_of_Learning.py"
+    },
+    {
+      "id": "linear-algebra",
+      "title": "Linear Algebra Basics",
+      "summary": "Vectors, matrices, matrix products, inner products and norms \u2014 the language every model in this course is written in.",
+      "tags": [
+        "math"
+      ],
+      "goals": [
+        "Multiply matrices and interpret a matrix as a linear map",
+        "Compute inner products, norms, and outer products"
+      ],
+      "resources": [
+        {
+          "title": "3Blue1Brown \u2014 Essence of Linear Algebra",
+          "url": "https://www.3blue1brown.com/topics/linear-algebra"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/linear-algebra.html",
+      "source": null
+    },
+    {
+      "id": "mean-field-theory",
+      "title": "Mean-Field Theory",
+      "summary": "Replace each unit's interactions with all others by its interaction with the average field \u2014 from the Ising model and Weiss theory to Landau theory.",
+      "tags": [
+        "course",
+        "physics"
+      ],
+      "goals": [
+        "Derive the Weiss self-consistency equation $m = \\tanh(\\beta J z m)$",
+        "State the Gibbs\u2013Bogoliubov\u2013Feynman inequality"
+      ],
+      "resources": [],
+      "kind": "notebook",
+      "href": "notebooks/mean-field-theory/index.html",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Mean_field.py"
+    },
+    {
+      "id": "multivariable-calculus",
+      "title": "Multivariable Calculus",
+      "summary": "Gradients, the chain rule, and Taylor expansions in many variables \u2014 the machinery behind backpropagation and stability analysis.",
+      "tags": [
+        "math"
+      ],
+      "goals": [
+        "Compute $\\nabla f$ and apply the multivariable chain rule",
+        "Write a second-order Taylor expansion of a loss"
+      ],
+      "resources": [],
+      "kind": "markdown",
+      "href": "concepts/multivariable-calculus.html",
+      "source": null
+    },
+    {
+      "id": "neural-network-basics",
+      "title": "Neural Network Basics",
+      "summary": "Layers, activations, losses and backpropagation \u2014 the models whose learning behaviour this course tries to explain.",
+      "tags": [
+        "ml"
+      ],
+      "goals": [
+        "Write a two-layer network $f(x) = W_2\\,\\sigma(W_1 x)$",
+        "Explain what backpropagation computes"
+      ],
+      "resources": [
+        {
+          "title": "Nielsen \u2014 Neural Networks and Deep Learning",
+          "url": "http://neuralnetworksanddeeplearning.com/"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/neural-network-basics.html",
+      "source": null
+    },
+    {
+      "id": "power-laws",
+      "title": "Power Laws",
+      "summary": "Relationships of the form $y \\propto x^{-\\alpha}$; straight lines on log\u2013log plots. Zipf-distributed data produces power-law loss curves.",
+      "tags": [
+        "math"
+      ],
+      "goals": [
+        "Read an exponent off a log\u2013log plot",
+        "Explain why a Zipfian mixture of tasks gives a power-law loss"
+      ],
+      "resources": [],
+      "kind": "markdown",
+      "href": "concepts/power-laws.html",
+      "source": null
+    },
+    {
+      "id": "probability-basics",
+      "title": "Probability Basics",
+      "summary": "Random variables, expectations, and distributions \u2014 needed for risk, generalization, and statistical mechanics.",
+      "tags": [
+        "math"
+      ],
+      "goals": [
+        "Compute expectations and use $\\mathbb{E}[\\mathbb{E}[X\\mid Y]] = \\mathbb{E}[X]$",
+        "Distinguish a sample average from a population expectation"
+      ],
+      "resources": [],
+      "kind": "markdown",
+      "href": "concepts/probability-basics.html",
+      "source": null
+    },
+    {
+      "id": "scaling-laws",
+      "title": "Scaling Laws",
+      "summary": "Test loss falls as a power law in model size, data and compute. The quantization model explains this via a Zipfian distribution of discrete skills.",
+      "tags": [
+        "course",
+        "scaling"
+      ],
+      "goals": [
+        "Fit a scaling exponent from a loss-vs-parameters sweep",
+        "Explain the quantization model of neural scaling"
+      ],
+      "resources": [
+        {
+          "title": "Kaplan et al. (2020) \u2014 Scaling Laws for Neural Language Models",
+          "url": "https://arxiv.org/abs/2001.08361"
+        },
+        {
+          "title": "Michaud et al. (2023) \u2014 The Quantization Model of Neural Scaling",
+          "url": "https://arxiv.org/abs/2303.13506"
+        }
+      ],
+      "kind": "notebook",
+      "href": "notebooks/scaling-laws/index.html",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week8_9/Scaling%20Laws.py"
+    },
+    {
+      "id": "semantic-development",
+      "title": "Mathematical Theory of Semantic Development",
+      "summary": "Exact learning dynamics of deep linear networks \u2014 modes of the input\u2013output correlation SVD are learned one at a time, in order of singular value.",
+      "tags": [
+        "course",
+        "learning-dynamics"
+      ],
+      "goals": [
+        "Derive the per-mode sigmoidal learning curves",
+        "Explain stage-like (coarse-to-fine) semantic learning"
+      ],
+      "resources": [
+        {
+          "title": "Saxe, McClelland & Ganguli (2019) \u2014 A mathematical theory of semantic development in deep neural networks",
+          "url": "https://doi.org/10.1073/pnas.1820226116"
+        }
+      ],
+      "kind": "notebook",
+      "href": "notebooks/semantic-development/index.html",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week4_5/Mathematical%20Theory%20of%20Semantic%20Development.py"
+    },
+    {
+      "id": "statistical-mechanics-basics",
+      "title": "Statistical Mechanics Basics",
+      "summary": "Microstates, energy, temperature, the Boltzmann distribution, partition functions and free energy.",
+      "tags": [
+        "physics"
+      ],
+      "goals": [
+        "Write $p(s) = e^{-\\beta H(s)}/Z$ and explain the role of $\\beta$",
+        "Relate the partition function to the free energy $F = -\\beta^{-1}\\log Z$"
+      ],
+      "resources": [],
+      "kind": "markdown",
+      "href": "concepts/statistical-mechanics-basics.html",
+      "source": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "linear-algebra",
+      "target": "eigendecomposition-svd",
+      "type": "hard",
+      "reason": "Eigenvectors and singular vectors are defined in terms of matrix\u2013vector products."
+    },
+    {
+      "source": "statistical-mechanics-basics",
+      "target": "energy-based-models",
+      "type": "soft",
+      "reason": "Energies map to probabilities via the Boltzmann distribution."
+    },
+    {
+      "source": "linear-algebra",
+      "target": "energy-based-models",
+      "type": "hard",
+      "reason": "Quadratic energies $-\\tfrac12 s^\\top W s$ are written with matrices."
+    },
+    {
+      "source": "probability-basics",
+      "target": "generalization",
+      "type": "hard",
+      "reason": "Population risk is an expectation over the data distribution."
+    },
+    {
+      "source": "neural-network-basics",
+      "target": "generalization",
+      "type": "soft",
+      "reason": "The interesting puzzles involve overparameterized networks."
+    },
+    {
+      "source": "multivariable-calculus",
+      "target": "gradient-descent",
+      "type": "hard",
+      "reason": "The update rule is defined by the gradient."
+    },
+    {
+      "source": "multivariable-calculus",
+      "target": "hessian-curvature",
+      "type": "hard",
+      "reason": "The Hessian is the matrix of second derivatives."
+    },
+    {
+      "source": "eigendecomposition-svd",
+      "target": "hessian-curvature",
+      "type": "hard",
+      "reason": "Sharpness is the top Hessian eigenvalue."
+    },
+    {
+      "source": "gradient-descent",
+      "target": "hessian-curvature",
+      "type": "hard",
+      "reason": "Stability is a property of the gradient descent iteration."
+    },
+    {
+      "source": "energy-based-models",
+      "target": "hopfield-networks",
+      "type": "hard",
+      "reason": "Retrieval is descent on the Hopfield energy."
+    },
+    {
+      "source": "linear-algebra",
+      "target": "hopfield-networks",
+      "type": "hard",
+      "reason": "Hebbian storage is a sum of outer products."
+    },
+    {
+      "source": "statistical-mechanics-basics",
+      "target": "hopfield-networks",
+      "type": "soft",
+      "reason": "Capacity analysis borrows from spin-glass physics."
+    },
+    {
+      "source": "hessian-curvature",
+      "target": "hyperparameter-disentangle",
+      "type": "hard",
+      "reason": "Edge of stability is defined via the top Hessian eigenvalue."
+    },
+    {
+      "source": "gradient-descent",
+      "target": "hyperparameter-disentangle",
+      "type": "hard",
+      "reason": "Concerns the learning rate of gradient descent."
+    },
+    {
+      "source": "limits-of-learning",
+      "target": "hyperparameter-disentangle",
+      "type": "soft",
+      "reason": "Both study how hyperparameters change the training regime."
+    },
+    {
+      "source": "neural-network-basics",
+      "target": "limits-of-learning",
+      "type": "hard",
+      "reason": "Studies how network parameters move during training."
+    },
+    {
+      "source": "gradient-descent",
+      "target": "limits-of-learning",
+      "type": "hard",
+      "reason": "Lazy training is linearized gradient descent."
+    },
+    {
+      "source": "mean-field-theory",
+      "target": "limits-of-learning",
+      "type": "soft",
+      "reason": "The rich regime is the mean-field limit of wide networks."
+    },
+    {
+      "source": "semantic-development",
+      "target": "limits-of-learning",
+      "type": "soft",
+      "reason": "Deep linear networks give a solvable example of rich dynamics."
+    },
+    {
+      "source": "statistical-mechanics-basics",
+      "target": "mean-field-theory",
+      "type": "hard",
+      "reason": "Built on the Boltzmann distribution and the Ising model."
+    },
+    {
+      "source": "probability-basics",
+      "target": "mean-field-theory",
+      "type": "hard",
+      "reason": "Uses conditional expectations and averaging."
+    },
+    {
+      "source": "linear-algebra",
+      "target": "multivariable-calculus",
+      "type": "soft",
+      "reason": "Gradients and Jacobians are vectors and matrices."
+    },
+    {
+      "source": "linear-algebra",
+      "target": "neural-network-basics",
+      "type": "hard",
+      "reason": "Each layer is an affine map."
+    },
+    {
+      "source": "gradient-descent",
+      "target": "neural-network-basics",
+      "type": "hard",
+      "reason": "Networks are trained by gradient-based optimization."
+    },
+    {
+      "source": "probability-basics",
+      "target": "power-laws",
+      "type": "hard",
+      "reason": "Zipf's law is a power-law probability distribution."
+    },
+    {
+      "source": "generalization",
+      "target": "scaling-laws",
+      "type": "hard",
+      "reason": "Scaling laws describe how population loss improves."
+    },
+    {
+      "source": "power-laws",
+      "target": "scaling-laws",
+      "type": "hard",
+      "reason": "The laws themselves are power laws."
+    },
+    {
+      "source": "neural-network-basics",
+      "target": "scaling-laws",
+      "type": "hard",
+      "reason": "Experiments train neural networks of varying size."
+    },
+    {
+      "source": "eigendecomposition-svd",
+      "target": "semantic-development",
+      "type": "hard",
+      "reason": "Learning decouples along the singular modes of $\\Sigma^{yx}$."
+    },
+    {
+      "source": "gradient-descent",
+      "target": "semantic-development",
+      "type": "hard",
+      "reason": "The analysis is of the gradient-flow (continuum) limit."
+    },
+    {
+      "source": "neural-network-basics",
+      "target": "semantic-development",
+      "type": "hard",
+      "reason": "The model is a two-layer linear network."
+    },
+    {
+      "source": "probability-basics",
+      "target": "statistical-mechanics-basics",
+      "type": "hard",
+      "reason": "The Boltzmann distribution is a probability distribution over microstates."
+    }
+  ]
+}

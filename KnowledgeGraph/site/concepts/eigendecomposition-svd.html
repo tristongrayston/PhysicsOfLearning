@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eigendecomposition &amp; SVD</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=eigendecomposition-svd">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="eigendecomposition-svd">Eigendecomposition &amp; SVD</h1>
+<h2 id="eigendecomposition">Eigendecomposition</h2>
+<p>For a symmetric matrix $A$, there is an orthonormal basis of eigenvectors $q_i$ with real eigenvalues $\lambda_i$:</p>
+<p>$$A = Q \Lambda Q^\top, \qquad A q_i = \lambda_i q_i.$$</p>
+<p>In that basis the map $A$ just scales each coordinate independently.</p>
+<h2 id="singular-value-decomposition">Singular value decomposition</h2>
+<p>Any matrix $A \in \mathbb{R}^{m\times n}$ (not necessarily square) factors as</p>
+<p>$$A = U S V^\top = \sum_\alpha s_\alpha\, u_\alpha v_\alpha^\top,$$</p>
+<p>with orthonormal $U, V$ and non-negative singular values $s_1 \ge s_2 \ge \dots$.
+Each term is a <strong>mode</strong>: input direction $v_\alpha$ maps to output direction $u_\alpha$ with strength $s_\alpha$.</p>
+<h2 id="why-it-matters-here">Why it matters here</h2>
+<p>In Saxe et al.'s theory of semantic development, the input–output correlation matrix $\Sigma^{yx} = \mathbb{E}[y x^\top]$ is decomposed by SVD. Gradient descent learns each mode separately, and stronger modes (larger $s_\alpha$) are learned first. The Hessian's top eigenvalue likewise controls stability of gradient descent.</p>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

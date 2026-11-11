@@ -1,0 +1,14 @@
+id: gradient-descent
+title: Gradient Descent
+summary: Iteratively stepping against the gradient of a loss. Its continuous-time limit (gradient flow) is the object studied in most learning-dynamics papers.
+tags: [optimization]
+prerequisites:
+  - id: multivariable-calculus
+    type: hard
+    reason: The update rule is defined by the gradient.
+content:
+  markdown: content/gradient-descent.md
+goals:
+  - Write the update $\theta_{t+1} = \theta_t - \eta \nabla L(\theta_t)$
+  - Explain the gradient-flow (small learning rate) limit
+resources: []

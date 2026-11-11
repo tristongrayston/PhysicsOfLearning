@@ -1,0 +1,13 @@
+id: linear-algebra
+title: Linear Algebra Basics
+summary: Vectors, matrices, matrix products, inner products and norms — the language every model in this course is written in.
+tags: [math]
+prerequisites: []
+content:
+  markdown: content/linear-algebra.md
+goals:
+  - Multiply matrices and interpret a matrix as a linear map
+  - Compute inner products, norms, and outer products
+resources:
+  - title: 3Blue1Brown — Essence of Linear Algebra
+    url: https://www.3blue1brown.com/topics/linear-algebra

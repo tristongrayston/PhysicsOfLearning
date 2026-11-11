@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multivariable Calculus</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=multivariable-calculus">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="multivariable-calculus">Multivariable Calculus</h1>
+<h2 id="gradient">Gradient</h2>
+<p>For $f : \mathbb{R}^n \to \mathbb{R}$, the gradient $\nabla f(x) = \left(\frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n}\right)$ points in the direction of steepest increase.</p>
+<h2 id="chain-rule">Chain rule</h2>
+<p>If $f(x) = g(h(x))$ then $\nabla f(x) = J_h(x)^\top \nabla g(h(x))$, where $J_h$ is the Jacobian of $h$. Backpropagation is repeated application of this rule.</p>
+<h2 id="taylor-expansion">Taylor expansion</h2>
+<p>Near a point $\theta$,</p>
+<p>$$L(\theta + \delta) \approx L(\theta) + \nabla L(\theta)^\top \delta + \tfrac12 \delta^\top H(\theta)\, \delta,$$</p>
+<p>where $H$ is the Hessian. The first-order term motivates gradient descent; the second-order term governs its stability.</p>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

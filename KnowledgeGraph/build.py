@@ -1,0 +1,372 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = [
+#     "pyyaml>=6.0",
+#     "markdown>=3.5",
+# ]
+# ///
+"""Build the PhysicsofLearning knowledge graph into a static site.
+
+Usage:
+    python KnowledgeGraph/build.py            # validate + build into KnowledgeGraph/site
+    python KnowledgeGraph/build.py --check    # validate only
+    python KnowledgeGraph/build.py --serve    # build, then serve site/ on localhost:8000
+
+Each concept lives in concepts/<id>.yaml. Its content is either a Markdown file
+(rendered to HTML) or a marimo notebook (exported with `marimo export`).
+"""
+
+from __future__ import annotations
+
+import argparse
+import functools
+import html
+import http.server
+import importlib.util
+import json
+import os
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import urllib.parse
+from graphlib import CycleError, TopologicalSorter
+from pathlib import Path
+
+import markdown
+import yaml
+
+ROOT = Path(__file__).resolve().parent  # KnowledgeGraph/
+REPO = ROOT.parent
+CONCEPTS_DIR = ROOT / "concepts"
+TEMPLATE_DIR = ROOT / "site_template"
+DEFAULT_OUT = ROOT / "site"
+
+EDGE_TYPES = {"hard", "soft"}
+EXPORT_MODES = {"wasm", "static"}
+ALLOWED_KEYS = {"id", "title", "summary", "tags", "prerequisites", "content", "goals", "resources"}
+
+
+class BuildError(Exception):
+    pass
+
+
+# --------------------------------------------------------------------------- #
+# Loading & validation
+# --------------------------------------------------------------------------- #
+def load_concepts() -> dict[str, dict]:
+    errors: list[str] = []
+    concepts: dict[str, dict] = {}
+
+    for path in sorted(CONCEPTS_DIR.glob("*.yaml")):
+        try:
+            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        except yaml.YAMLError as e:
+            errors.append(f"{path.name}: invalid YAML: {e}")
+            continue
+
+        cid = data.get("id")
+        if cid != path.stem:
+            errors.append(f"{path.name}: id '{cid}' must match filename '{path.stem}'")
+            continue
+        unknown = set(data) - ALLOWED_KEYS
+        if unknown:
+            errors.append(f"{cid}: unknown keys {sorted(unknown)}")
+        if not data.get("title"):
+            errors.append(f"{cid}: missing 'title'")
+
+        data.setdefault("summary", "")
+        data["tags"] = data.get("tags") or []
+        data["prerequisites"] = data.get("prerequisites") or []
+        data["goals"] = data.get("goals") or []
+        data["resources"] = data.get("resources") or []
+        data["content"] = data.get("content") or {}
+
+        for p in data["prerequisites"]:
+            if not isinstance(p, dict) or "id" not in p:
+                errors.append(f"{cid}: each prerequisite needs an 'id'")
+                continue
+            p.setdefault("type", "hard")
+            p.setdefault("reason", "")
+            if p["type"] not in EDGE_TYPES:
+                errors.append(f"{cid}: prerequisite '{p['id']}' has type '{p['type']}', expected hard|soft")
+
+        content = data["content"]
+        kinds = [k for k in ("markdown", "notebook") if k in content]
+        if len(kinds) > 1:
+            errors.append(f"{cid}: content must have only one of 'markdown' or 'notebook'")
+        for k in kinds:
+            target = (ROOT / content[k]).resolve()
+            if not target.is_file():
+                errors.append(f"{cid}: content.{k} file not found: {content[k]}")
+        if "export" in content and content["export"] not in EXPORT_MODES:
+            errors.append(f"{cid}: content.export must be one of {sorted(EXPORT_MODES)}")
+
+        concepts[cid] = data
+
+    for cid, c in concepts.items():
+        seen = set()
+        for p in c["prerequisites"]:
+            pid = p.get("id")
+            if pid not in concepts:
+                errors.append(f"{cid}: prerequisite '{pid}' does not exist")
+            if pid == cid:
+                errors.append(f"{cid}: lists itself as a prerequisite")
+            if pid in seen:
+                errors.append(f"{cid}: prerequisite '{pid}' listed twice")
+            seen.add(pid)
+
+    if errors:
+        raise BuildError("\n".join(errors))
+
+    graph = {cid: [p["id"] for p in c["prerequisites"]] for cid, c in concepts.items()}
+    try:
+        tuple(TopologicalSorter(graph).static_order())
+    except CycleError as e:
+        cycle = " -> ".join(e.args[1])
+        raise BuildError(f"prerequisite cycle: {cycle}") from None
+
+    return concepts
+
+
+# --------------------------------------------------------------------------- #
+# Markdown rendering (math-safe)
+# --------------------------------------------------------------------------- #
+_MATH_RE = re.compile(r"(\$\$.+?\$\$|\$[^$\n]+?\$)", re.DOTALL)
+
+
+def render_markdown(text: str) -> str:
+    """Render Markdown, shielding $...$ / $$...$$ so KaTeX sees the raw TeX."""
+    stash: list[str] = []
+
+    def _stash(m: re.Match) -> str:
+        stash.append(m.group(0))
+        return f"KGMATH{len(stash) - 1}KGMATH"
+
+    shielded = _MATH_RE.sub(_stash, text)
+    out = markdown.markdown(shielded, extensions=["fenced_code", "tables", "toc"])
+    return re.sub(r"KGMATH(\d+)KGMATH", lambda m: html.escape(stash[int(m.group(1))], quote=False), out)
+
+
+PAGE_TEMPLATE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept={id}">&larr; Back to graph</a></nav>
+<article class="doc-body">
+{body}
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {{
+  delimiters: [
+    {{left: "$$", right: "$$", display: true}},
+    {{left: "$", right: "$", display: false}}
+  ],
+  throwOnError: false
+}});
+</script>
+</body>
+</html>
+"""
+
+PLACEHOLDER_TEMPLATE = """<h1>{title}</h1>
+<p>This concept is covered by the marimo notebook <code>{rel}</code>, but it has not been exported into this site yet.</p>
+<p>{source_link}</p>
+<p>To include it, install marimo and rebuild:</p>
+<pre><code>python KnowledgeGraph/build.py   # or: --marimo-cmd "uvx marimo"</code></pre>
+<p>Or run it locally: <code>marimo edit "{rel}"</code></p>
+"""
+
+
+# --------------------------------------------------------------------------- #
+# Notebook export
+# --------------------------------------------------------------------------- #
+def detect_marimo(cmd: str | None) -> list[str] | None:
+    if cmd:
+        return shlex.split(cmd)
+    if shutil.which("marimo"):
+        return ["marimo"]
+    if importlib.util.find_spec("marimo"):
+        return [sys.executable, "-m", "marimo"]
+    if shutil.which("uvx"):
+        return ["uvx", "marimo"]
+    return None
+
+
+def github_blob_base() -> str | None:
+    try:
+        url = subprocess.run(
+            ["git", "-C", str(REPO), "remote", "get-url", "origin"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    m = re.match(r"(?:https://github\.com/|git@github\.com:)(.+?)(?:\.git)?$", url)
+    return f"https://github.com/{m.group(1)}/blob/main/" if m else None
+
+
+def export_notebook(nb: Path, out_dir: Path, mode: str, marimo: list[str], sandbox: bool) -> bool:
+    # Start clean so a failed export never leaves a half-written directory behind.
+    shutil.rmtree(out_dir, ignore_errors=True)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if mode == "wasm":
+        cmd = [*marimo, "export", "html-wasm", str(nb), "-o", str(out_dir), "--mode", "run", "--force"]
+    else:
+        cmd = [*marimo, "export", "html", str(nb), "-o", str(out_dir / "index.html"), "--force"]
+        if sandbox:
+            cmd.append("--sandbox")
+    print("  $", " ".join(shlex.quote(c) for c in cmd))
+    result = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0 or not (out_dir / "index.html").exists():
+        err = result.stderr.strip()
+        print(f"  ! export failed ({result.returncode}):\n{err[-1500:]}", file=sys.stderr)
+        if "uv must be installed" in err:
+            print("  hint: html-wasm export needs uv on PATH (pip install uv)", file=sys.stderr)
+        elif "ModuleNotFoundError" in err:
+            print("  hint: static export runs the notebook; install its deps or pass --sandbox", file=sys.stderr)
+        shutil.rmtree(out_dir, ignore_errors=True)
+        return False
+    (out_dir / "CLAUDE.md").unlink(missing_ok=True)  # marimo's AI-assistant file; not site content
+    return True
+
+
+# --------------------------------------------------------------------------- #
+# Build
+# --------------------------------------------------------------------------- #
+def build(concepts: dict[str, dict], out: Path, args: argparse.Namespace) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    for item in TEMPLATE_DIR.iterdir():
+        if item.is_file():
+            shutil.copy2(item, out / item.name)
+
+    marimo = None if args.skip_notebooks else detect_marimo(args.marimo_cmd)
+    if not args.skip_notebooks and marimo is None:
+        print("! marimo not found; notebook concepts will get placeholder pages "
+              "(use --marimo-cmd to point at it)", file=sys.stderr)
+    gh_base = github_blob_base()
+
+    nodes, edges = [], []
+    for cid, c in concepts.items():
+        content = c["content"]
+        href, kind, source = None, None, None
+
+        if "markdown" in content:
+            kind = "markdown"
+            md_path = (ROOT / content["markdown"]).resolve()
+            page = out / "concepts" / f"{cid}.html"
+            page.parent.mkdir(parents=True, exist_ok=True)
+            page.write_text(
+                PAGE_TEMPLATE.format(title=html.escape(c["title"]), id=cid,
+                                     body=render_markdown(md_path.read_text(encoding="utf-8"))),
+                encoding="utf-8",
+            )
+            href = f"concepts/{cid}.html"
+
+        elif "notebook" in content:
+            kind = "notebook"
+            nb = (ROOT / content["notebook"]).resolve()
+            rel = nb.relative_to(REPO).as_posix()
+            if gh_base:
+                source = gh_base + urllib.parse.quote(rel)
+            mode = "static" if args.static_notebooks else content.get("export", "wasm")
+            nb_dir = out / "notebooks" / cid
+            index = nb_dir / "index.html"
+            href = f"notebooks/{cid}/index.html"
+
+            fresh = (index.exists() and index.stat().st_mtime >= nb.stat().st_mtime
+                     and not (nb_dir / ".placeholder").exists())
+            if fresh and not args.force:
+                print(f"- {cid}: notebook up to date")
+            elif marimo is not None:
+                print(f"- {cid}: exporting {rel} ({mode})")
+                ok = export_notebook(nb, nb_dir, mode, marimo, args.sandbox)
+                if ok:
+                    (nb_dir / ".placeholder").unlink(missing_ok=True)
+                else:
+                    write_placeholder(nb_dir, c, cid, rel, source)
+            elif not index.exists() or (nb_dir / ".placeholder").exists():
+                write_placeholder(nb_dir, c, cid, rel, source)
+
+        nodes.append({
+            "id": cid,
+            "title": c["title"],
+            "summary": c["summary"],
+            "tags": c["tags"],
+            "goals": c["goals"],
+            "resources": c["resources"],
+            "kind": kind,
+            "href": href,
+            "source": source,
+        })
+        for p in c["prerequisites"]:
+            edges.append({"source": p["id"], "target": cid, "type": p["type"], "reason": p["reason"]})
+
+    graph = {"nodes": nodes, "edges": edges}
+    (out / "graph.json").write_text(json.dumps(graph, indent=2), encoding="utf-8")
+    # Also as a script so index.html works when opened via file:// (no fetch needed).
+    (out / "graph.js").write_text("window.KG_DATA = " + json.dumps(graph) + ";\n", encoding="utf-8")
+    print(f"Built {len(nodes)} concepts, {len(edges)} edges -> {out}")
+
+
+def write_placeholder(nb_dir: Path, c: dict, cid: str, rel: str, source: str | None) -> None:
+    nb_dir.mkdir(parents=True, exist_ok=True)
+    link = f'<a href="{html.escape(source)}">View the notebook source on GitHub</a>' if source else ""
+    body = PLACEHOLDER_TEMPLATE.format(title=html.escape(c["title"]), rel=html.escape(rel), source_link=link)
+    page = PAGE_TEMPLATE.format(title=html.escape(c["title"]), id=cid, body=body)
+    # Notebook pages live one level deeper than concept pages.
+    page = page.replace('href="../', 'href="../../')
+    (nb_dir / "index.html").write_text(page, encoding="utf-8")
+    (nb_dir / ".placeholder").touch()
+    print(f"- {cid}: wrote placeholder page")
+
+
+def serve(out: Path, port: int) -> None:
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
+    with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
+        print(f"Serving {out} at http://localhost:{port}  (Ctrl+C to stop)")
+        try:
+            httpd.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output directory (default: KnowledgeGraph/site)")
+    ap.add_argument("--check", action="store_true", help="validate concepts only, don't build")
+    ap.add_argument("--serve", action="store_true", help="serve the site after building")
+    ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--force", action="store_true", help="re-export notebooks even if up to date")
+    ap.add_argument("--skip-notebooks", action="store_true", help="don't export notebooks (placeholders only)")
+    ap.add_argument("--static-notebooks", action="store_true", help="export every notebook as static HTML")
+    ap.add_argument("--sandbox", action="store_true",
+                    help="pass --sandbox to static exports (uses each notebook's PEP 723 deps via uv)")
+    ap.add_argument("--marimo-cmd", help='command used to run marimo, e.g. "uvx marimo"')
+    args = ap.parse_args()
+
+    try:
+        concepts = load_concepts()
+    except BuildError as e:
+        print(f"Knowledge graph is invalid:\n{e}", file=sys.stderr)
+        sys.exit(1)
+    print(f"OK: {len(concepts)} concepts, acyclic")
+    if args.check:
+        return
+
+    out = args.out.resolve()
+    build(concepts, out, args)
+    if args.serve:
+        serve(out, args.port)
+
+
+if __name__ == "__main__":
+    main()

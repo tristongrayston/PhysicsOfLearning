@@ -1,0 +1,19 @@
+id: neural-network-basics
+title: Neural Network Basics
+summary: Layers, activations, losses and backpropagation — the models whose learning behaviour this course tries to explain.
+tags: [ml]
+prerequisites:
+  - id: linear-algebra
+    type: hard
+    reason: Each layer is an affine map.
+  - id: gradient-descent
+    type: hard
+    reason: Networks are trained by gradient-based optimization.
+content:
+  markdown: content/neural-network-basics.md
+goals:
+  - Write a two-layer network $f(x) = W_2\,\sigma(W_1 x)$
+  - Explain what backpropagation computes
+resources:
+  - title: Nielsen — Neural Networks and Deep Learning
+    url: http://neuralnetworksanddeeplearning.com/

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient Descent</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=gradient-descent">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="gradient-descent">Gradient Descent</h1>
+<p>Given a loss $L(\theta)$, gradient descent iterates</p>
+<p>$$\theta_{t+1} = \theta_t - \eta\, \nabla L(\theta_t),$$</p>
+<p>where $\eta &gt; 0$ is the learning rate.</p>
+<h2 id="gradient-flow">Gradient flow</h2>
+<p>As $\eta \to 0$ with time $t\eta$ held fixed, the iteration becomes an ODE:</p>
+<p>$$\frac{d\theta}{dt} = -\nabla L(\theta).$$</p>
+<p>Most analytic results about learning dynamics (deep linear networks, lazy training) are stated for gradient flow, because ODEs are easier to solve than discrete maps.</p>
+<h2 id="variants">Variants</h2>
+<ul>
+<li><strong>Stochastic gradient descent</strong> uses a minibatch estimate of $\nabla L$.</li>
+<li><strong>Full-batch</strong> gradient descent uses the exact gradient; it is the setting of the edge-of-stability phenomenon.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>
