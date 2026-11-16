@@ -76,6 +76,38 @@ def _(learning_rate):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
+    ## Experiment Idea:
+
+    Is there a relationship between the modes learned and the sharpness?
+    """)
+    return
+
+
+@app.cell
+def _():
+    # Imports
+
+    return
+
+
+@app.cell
+def _():
+    # Data creation, identical to Mathematical Theory of Semantic Dev
+
+    return
+
+
+app._unparsable_cell(
+    r"""
+    Jax model, identical to Math Theory of Semantic Dev
+    """,
+    name="_"
+)
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     ## Batch Size
 
     [What does batch size actually control? Two budgets you can spend: optimizer steps $S$ and training samples $E = B \cdot S$]
@@ -121,6 +153,14 @@ def _(mo):
     ### Experiment idea
 
     [Sweep $B$, record steps-to-target-loss and samples-to-target-loss, fit the hyperbola, read off $B_{\text{crit}}$]
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+ 
     """)
     return
 
