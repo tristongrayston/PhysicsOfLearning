@@ -86,23 +86,110 @@ def _(mo):
 @app.cell
 def _():
     # Imports
+    import jax
+    import jax.numpy as jnp
+    import numpy as np
+    import matplotlib.pyplot as plt
+    from flax import nnx
+    import optax
+    from jax.flatten_util import ravel_pytree
+
+    return jax, jnp, nnx, optax
+
+
+app._unparsable_cell(
+    r"""
+    # Data creation, identical to Mathematical Theory of Semantic Dev
+    depth = 3
+    n_nodes = 2**(depth + 1) - 1                 # 15
+    leaves = list(range(2**depth - 1, n_nodes))  # [7, ..., 14]
+
+    X = jnp.eye(len(leaves))                     # 8 one-hot samples
+
+    F = np.zeros((len(leaves), n_nodes))         # each leaf's root-to-leaf path
+    for i, leaf in enumerate(leaves):
+        node = leaf
+        while True:
+            F[i, node] = 1.0
+            if node == 0: break
+            node = (node - 1) // 2
+
+    Y = jnp.asarray(F)                           # 8 x 15 features
+    return X, Y
+    """,
+    name="_"
+)
+
+
+@app.cell
+def _(jax, jnp, nnx):
+    # Jax model, identical to Math Theory of Semantic Dev
+
+    class nn(nnx.Module):
+        def __init__(self, input_dims, h_dims, out_dims, rngs: nnx.Rngs, init_std=1e-4):
+            init = jax.nn.initializers.normal(init_std)
+            self.layer1 = nnx.Linear(input_dims, h_dims, use_bias=False, kernel_init=init, rngs=rngs)
+            self.layer2 = nnx.Linear(h_dims, out_dims, use_bias=False, kernel_init=init, rngs=rngs)
+
+        def __call__(self, x):
+            return self.layer2(self.layer1(x))
+
+
+    @nnx.jit
+    def train_step(model, optimizer, X, Y):
+        def loss_fn(m):
+            return 0.5 * jnp.mean(jnp.sum((Y - m(X)) **2, axis=-1))
+
+        loss, grads = nnx.value_and_grad(loss_fn)(model)
+        optimizer.update(model, grads)
+        return loss, grads 
+
+
+
+    return nn, train_step
+
+
+@app.cell
+def _(X, Y, jax, jnp, nn, nnx, optax, train_step):
+    # Training, identical to Math theory of semantic dev, SGD
+    losses = []
+    learned_alphas = []
+    delta_eigenvals = []
+
+    def obtained_alphas(model):
+        combined_layers = jnp.dot(model.layer1.kernel.get_value(), model.layer2.kernel.get_value())
+        app_U, app_S, app_Vh = jnp.linalg.svd(combined_layers, full_matrices=False)
+        learned_alphas.append(app_S)
+
+
+    # how do we obtain the eigenvalues of the loss? 
+    # loss landscape is just set of values conditioned on the set of training details
+    # so we can take the gradient vectors. 
+
+    def obtained_sharpnesses(grads):
+        v_grads, _ = jax.flatten_util.ravel_pytree(grads)
+        kernel_grads = jnp.dot(v_grads, v_grads.T)
+        sha_U, sha_S, sha_Vh = jnp.linalg.svd(kernel_grads, full_matrices=False)
+        delta_eigenvals.append(sha_S) 
+
+    hidden_layer = 8
+    model = nn(8, hidden_layer, 15, rngs=nnx.Rngs(0))
+    optimizer = nnx.Optimizer(model, optax.sgd(learning_rate = 0.2), wrt=nnx.Param) 
+
+    for step in range(500):
+        loss, grads = train_step(model, optimizer, X, Y)
+        obtained_sharpnesses(grads)
+        losses.append(loss)
+        obtained_alphas(model)
+
 
     return
 
 
 @app.cell
 def _():
-    # Data creation, identical to Mathematical Theory of Semantic Dev
-
+    #Figures
     return
-
-
-app._unparsable_cell(
-    r"""
-    Jax model, identical to Math Theory of Semantic Dev
-    """,
-    name="_"
-)
 
 
 @app.cell(hide_code=True)
