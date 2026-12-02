@@ -1,6 +1,21 @@
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#     "flax>=0.12.12",
+#     "jax>=0.12.1",
+#     "marimo>=0.23.3",
+#     "matplotlib>=3.11.2",
+#     "networkx>=3.7",
+#     "numpy>=2.5.5",
+#     "optax>=0.2.9",
+#     "pydot>=4.0.1",
+#     "scipy>=1.18.1",
+# ]
+# ///
+
 import marimo
 
-__generated_with = "0.24.2"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 

@@ -53,7 +53,7 @@ def _(mo):
 
     Generally the update regieme across neural networks is something like:
 
-    $$w_{t+1} = w_t + \eta \triangledown L(w_t)$$
+    $$w_{t+1} = w_t - \eta \triangledown L(w_t)$$
 
     where $\eta$ is the step size. In traditional learning this is a value between 0 and 1 and represents a scaling factor of the magnitude of our update step. Because it directly involves our updating policy, it might be reasonable to assume it plays some significant role in our learning dynamics. In fact, we see something quite interesting.
 
@@ -286,11 +286,6 @@ def _(mo):
 
 
 @app.cell
-def _():
-    return
-
-
-@app.cell
 def _(jnp, np):
     # Data creation, identical to Mathematical Theory of Semantic Dev
     depth = 3
@@ -488,51 +483,13 @@ def _(mo, mo_figs):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Batch Size
+    # Batch Size
 
-    [What does batch size actually control? Two budgets you can spend: optimizer steps $S$ and training samples $E = B \cdot S$]
+    The batch size of a training regime dictates how many samples are seen by a model before a gradient step is made. Why might we want to vary this? What is the difference between gradient steps at every input versus full visibility of the dataset before any gradients are backpropogated?
 
-    [Small batch: minimize samples seen. Every example pulls its weight, but you take many noisy steps]
+    To motivate the answer, consider the approximation of a distribution. You're given a set of samples and you're attempting approximate some probability law over the samples. What is the upper limit of the amount of samples you would need to see before you had perfect confidence in your approximation? You might respond with something effectively pointing towards the idea that more is better. Now flip the question. Suppose you aren't asked for perfect confidence, only enough confidence to decide which way to move next. The first few samples you see tell you a lot. By the hundredth sample, though, you're mostly being told what the ninety-ninth already told you. The uncertainty in your estimate shrinks with the square root of the number of samples you've seen, so to cut it in half you need four times as many. If every sample costs you something, there comes a point where you're paying full price for samples that barely change your mind. You'd be better off taking a step with what you have and letting the next handful of samples correct you if you were wrong.
 
-    [Large batch: minimize steps taken. Each step is a cleaner gradient estimate, but you burn through more data per unit of progress]
-
-    [You can't minimize both at once, so batch size picks a point on a tradeoff curve]
-
-    ### The steps / samples tradeoff
-
-    [McCandlish et al. (2018), *An Empirical Model of Large-Batch Training*: to reach a fixed loss,]
-
-    $$\left(\frac{S}{S_{\min}} - 1\right)\left(\frac{E}{E_{\min}} - 1\right) = 1$$
-
-    [$S_{\min}$: fewest steps possible (infinite batch limit). $E_{\min}$: fewest samples possible (batch size → 1 limit)]
-
-    [Hyperbola: pushing one toward its minimum blows up the other]
-
-    ### Critical batch size
-
-    [The knee of the curve: $B_{\text{crit}} \approx E_{\min} / S_{\min}$]
-
-    [$B \ll B_{\text{crit}}$: perfect scaling regime. Doubling $B$ halves steps at ~no extra data cost]
-
-    [$B \gg B_{\text{crit}}$: diminishing returns. Doubling $B$ ~doubles data cost, barely reduces steps]
-
-    [Predicted by the gradient noise scale: $B_{\text{noise}} = \frac{\operatorname{tr}(\Sigma)}{|G|^2}$ (noise in per-example gradients vs. signal in the true gradient)]
-
-    [$B_{\text{crit}}$ grows during training: as loss falls, signal $|G|$ shrinks relative to noise, so larger batches become useful later]
-
-    ### Batch size and learning rate are entangled
-
-    [SGD as noisy gradient descent: noise "temperature" scales like $\eta / B$]
-
-    [Linear scaling rule (Goyal et al., 2017): scale $\eta$ with $B$ to keep the dynamics roughly fixed... until it breaks above $B_{\text{crit}}$]
-
-    [Connection back to Edge of Stability: smaller batches / higher noise bias toward flatter regions; large-batch training sits closer to full-batch GD, where EoS is cleanest]
-
-    [Question: is batch size a "science" hyperparameter or just a compute/wall-clock knob? Within the perfect scaling regime, mostly the latter]
-
-    ### Experiment idea
-
-    [Sweep $B$, record steps-to-target-loss and samples-to-target-loss, fit the hyperbola, read off $B_{\text{crit}}$]
+    This points to the idea that to see how much deviation there is between an approximation and some function, it is better to have more samples from which to compare the two. But if you used the full set to form a step, you'd likely need to review each sample more often. So what is the tradeoff?
     """)
     return
 
@@ -540,8 +497,259 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
- 
+    ### The steps / samples tradeoff
+
+    McCandlish et al. (2018), in An Empirical Model of Large-Batch Training, make this tradeoff precise. Fix a target loss and ask two questions: how many optimizer steps $S$ does it take to get there, and how many training samples $E$ does it cost? Every batch size lands somewhere on the same curve.
+
+    We note that the number of training samples cost $E$ is exactly $BS$ where $B$ is batch size. Given that, we see:
+
+    $$\left(\frac{S}{S_{\min}} - 1\right)\left(\frac{E}{E_{\min}} - 1\right) = 1$$
+
+    Here $S_{\min}$ is the fewest steps you could ever take to reach that loss. You'd get it in the limit of an infinitely large batch, where every step uses the exact gradient. $E_{\min}$ is the fewest samples you could ever see. You'd get it with very small batches, where no sample is spent confirming what the batch already knows.
+
+    The relationship is a hyperbola. Push the number of steps toward its minimum and the number of samples you need blows up, and the same is true the other way around. You can't minimize both at once, so choosing a batch size is really choosing where on this curve you want to sit.
     """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Critical batch size
+
+    The hyperbola has a natural knee: the point where it stops hugging one asymptote and starts hugging the other. Using $E = BS$, we can solve it for each cost as a function of batch size:
+
+    $$S(B) = S_{\min}\left(1 + \frac{B_{\text{crit}}}{B}\right), \qquad E(B) = E_{\min}\left(1 + \frac{B}{B_{\text{crit}}}\right), \qquad B_{\text{crit}} = \frac{E_{\min}}{S_{\min}}$$
+
+    At $B = B_{\text{crit}}$ we pay exactly twice the minimum in both currencies: $S = 2S_{\min}$ and $E = 2E_{\min}$. That's the balanced point. On either side of it, one of the two costs takes over.
+
+    **$B \ll B_{\text{crit}}$: perfect scaling.** Here $S \approx E_{\min}/B$ and $E \approx E_{\min}$. Doubling the batch halves the number of steps, and the total number of samples barely moves. Every sample in the batch is still telling you something new, so it makes little difference whether you see them spread over many steps or bundled into a few. Bigger batches in this regime are close to free: the same data, half the sequential steps, and the work inside each step can run in parallel.
+
+    **$B \gg B_{\text{crit}}$: diminishing returns.** Here $S \approx S_{\min}$ and $E \approx E_{\min}\, B / B_{\text{crit}}$. You're already close to the fewest steps possible, so doubling the batch saves almost no steps and doubles the data bill. This is the situation from the sampling argument above, where the extra samples mostly confirm what the batch already knew.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(np, plt):
+    # The S-E tradeoff in units of S_min, E_min, with batch size measured in units of B_crit
+    _b = np.logspace(-2.5, 2.5, 400)            # B / B_crit
+    _s, _e = 1 + 1 / _b, 1 + _b                 # S / S_min, E / E_min
+    _marks = 2.0 ** np.arange(-6, 7, 2)         # batch sizes to mark on the curve
+    _ink, _muted, _grid = "#2b2b2b", "#6b6b6b", "#e4e3df"
+    _blue, _orange, _green = "#2a78d6", "#eb6834", "#1baf7a"
+
+    _fig, (_ax_h, _ax_b) = plt.subplots(1, 2, figsize=(13, 4.6))
+
+    _ax_h.plot(_e, _s, color=_ink, linewidth=2)
+    _ax_h.scatter(1 + _marks, 1 + 1 / _marks, color=_ink, s=22, zorder=3)
+    for _m in _marks:
+        if _m != 1:
+            _lab = f"{_m:g}" if _m > 1 else rf"\frac{{1}}{{{1 / _m:g}}}"
+            _ax_h.annotate(rf"$B = {_lab}\,B_{{crit}}$", (1 + _m, 1 + 1 / _m),
+                           textcoords="offset points", xytext=(6, 4), fontsize=8, color=_muted)
+    _ax_h.scatter([2], [2], color=_orange, s=60, zorder=4)
+    _ax_h.annotate(r"$B = B_{crit}$: $(2E_{\min},\, 2S_{\min})$", (2, 2),
+                   textcoords="offset points", xytext=(10, 8), fontsize=9, color=_orange)
+    _ax_h.axhline(1, color=_muted, linewidth=1, linestyle=(0, (4, 3)))
+    _ax_h.axvline(1, color=_muted, linewidth=1, linestyle=(0, (4, 3)))
+    _ax_h.set_xscale("log")
+    _ax_h.set_yscale("log")
+    _ax_h.set_xlim(0.9, 200)
+    _ax_h.set_ylim(0.9, 200)
+    _ax_h.set_xlabel(r"Samples $E / E_{\min}$")
+    _ax_h.set_ylabel(r"Steps $S / S_{\min}$")
+    _ax_h.set_title("Every batch size sits on the same hyperbola", loc="left", fontsize=11)
+
+    _ax_b.plot(_b, _s, color=_blue, linewidth=2, label=r"steps $S / S_{\min}$")
+    _ax_b.plot(_b, _e, color=_green, linewidth=2, label=r"samples $E / E_{\min}$")
+    _ax_b.axvline(1, color=_orange, linewidth=1.2, linestyle=(0, (4, 3)))
+    _ax_b.text(1.1, 6, r"$B_{crit}$", color=_orange, fontsize=9)
+    _ax_b.text(0.01, 1.25, "perfect scaling:\nsteps fall as 1/B,\nsamples flat",
+               fontsize=8, color=_muted, va="bottom")
+    _ax_b.text(30, 1.25, "diminishing returns:\nsteps flat,\nsamples grow as B",
+               fontsize=8, color=_muted, va="bottom")
+    _ax_b.set_xscale("log")
+    _ax_b.set_yscale("log")
+    _ax_b.set_ylim(0.9, 300)
+    _ax_b.set_xlabel(r"Batch size $B / B_{crit}$")
+    _ax_b.set_ylabel("Cost relative to its minimum")
+    _ax_b.set_title("Which cost you pay depends on which side of the knee you're on",
+                    loc="left", fontsize=11)
+    _ax_b.legend(fontsize=9, frameon=False, loc="upper center")
+
+    for _ax in (_ax_h, _ax_b):
+        _ax.grid(True, color=_grid, linewidth=0.8)
+        _ax.set_axisbelow(True)
+        for _side in ("top", "right"):
+            _ax.spines[_side].set_visible(False)
+        _ax.tick_params(colors=_muted, labelsize=9)
+    _fig.tight_layout()
+    _fig
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Predicting $B_{\text{crit}}$: the gradient noise scale
+
+    $S_{\min}$ and $E_{\min}$ can only be read off after the fact, by training at many batch sizes and fitting the hyperbola. The more useful result in McCandlish et al. is that you can predict $B_{\text{crit}}$ from a single point in training by measuring how noisy the gradient is.
+
+    Write the per-example gradients as $g_i$, with mean $G$ (the true, full-batch gradient) and covariance $\Sigma$. A batch gradient $g_B$ averages $B$ of them, so it points the right way on average and its error shrinks like $1/B$:
+
+    $$\mathbb{E}\,\lVert g_B - G \rVert^2 = \frac{\operatorname{tr}(\Sigma)}{B}$$
+
+    The batch gradient is mostly signal when this error is small compared with $\lVert G \rVert^2$, and mostly noise when it is large. The two are equal at
+
+    $$B_{\text{noise}} = \frac{\operatorname{tr}(\Sigma)}{\lVert G \rVert^2}$$
+
+    Below $B_{\text{noise}}$ each step is dominated by noise, so adding samples really does make the step better, and you get perfect scaling. Above it, the batch gradient is already close to $G$, and extra samples only refine an estimate that is already good enough. McCandlish et al. make this exact on a locally quadratic loss: with the best step size for each batch size, the loss improvement per step is $\Delta L(B) = \Delta L_{\max} / (1 + B_{\text{noise}}/B)$. That gives exactly the form of $S(B)$ above, so $B_{\text{crit}} \approx B_{\text{noise}}$. (Strictly, the quadratic analysis gives a curvature-weighted version, $\operatorname{tr}(H\Sigma) / G^\top H G$. The simple ratio equals it when the Hessian is a multiple of the identity, it's much cheaper to measure, and they find it is a good predictor in practice.)
+
+    ### $B_{\text{crit}}$ grows during training
+
+    The noise scale is not a fixed property of the problem. As the loss falls, the full-batch gradient $\lVert G \rVert$ shrinks toward zero. The per-example gradients don't shrink nearly as fast, because individual examples keep disagreeing with each other: label noise, examples the model can't fit, and directions that cancel out only on average. So $\operatorname{tr}(\Sigma)$ stays roughly put while $\lVert G \rVert^2$ collapses, and $B_{\text{noise}}$ climbs. Early in training a small batch is enough to find the downhill direction. Later, when the downhill signal is faint, you need many more samples to hear it over the noise, so larger batches only become worth their cost later in training. This is the reasoning behind batch-size ramps, which start small and grow the batch as training goes on.
+
+    We can measure all of this directly. We generate 1024 examples from a random linear teacher with label noise and train a two-layer linear student on them with full-batch gradient descent. We freeze the student at three points (at the start, and once 90% and 99% of the achievable loss drop is done), and at each one we compute every per-example gradient, so $G$ and $\operatorname{tr}(\Sigma)$ are known exactly. Then, for each batch size, we draw 400 random batches and measure how far $g_B$ lands from $G$. Batches are drawn without replacement from a finite dataset, so the theory line includes the correction factor $(N - B)/(N - 1)$, which matters once $B$ is a sizeable fraction of $N$.
+    """)
+    return
+
+
+@app.cell
+def _(jax, jnp, np):
+    # Teacher-student linear regression: how well does a batch of size B estimate the full-batch gradient?
+    bs_N, bs_d_in, bs_hidden, bs_d_out = 1024, 32, 32, 8
+    bs_label_noise = 0.5          # std of noise added to the teacher's labels
+    bs_eta, bs_train_steps = 0.05, 300
+
+    _k = jax.random.split(jax.random.PRNGKey(1), 5)
+    _X = jax.random.normal(_k[0], (bs_N, bs_d_in))
+    _W_teacher = jax.random.normal(_k[1], (bs_d_in, bs_d_out)) / jnp.sqrt(bs_d_in)
+    _Y = _X @ _W_teacher + bs_label_noise * jax.random.normal(_k[2], (bs_N, bs_d_out))
+
+    # student: two-layer linear network, parameters kept as one flat vector
+    _n1 = bs_d_in * bs_hidden
+
+    def _forward(p, x):
+        _W1 = p[:_n1].reshape(bs_d_in, bs_hidden)
+        _W2 = p[_n1:].reshape(bs_hidden, bs_d_out)
+        return x @ _W1 @ _W2
+
+    def _loss_one(p, x, y):                      # loss on a single example
+        return 0.5 * jnp.sum((y - _forward(p, x)) ** 2)
+
+    def _loss_full(p):                           # full-batch loss = mean over examples
+        return 0.5 * jnp.mean(jnp.sum((_Y - _forward(p, _X)) ** 2, axis=-1))
+
+    _per_example_grads = jax.jit(jax.vmap(jax.grad(_loss_one), in_axes=(None, 0, 0)))
+    _gd_step = jax.jit(lambda p: p - bs_eta * jax.grad(_loss_full)(p))
+    _loss_j = jax.jit(_loss_full)
+
+    _p = jnp.concatenate([
+        jax.random.normal(_k[3], (_n1,)) / jnp.sqrt(bs_d_in),
+        jax.random.normal(_k[4], (bs_hidden * bs_d_out,)) / jnp.sqrt(bs_hidden),
+    ])
+
+    # full-batch GD; keep the parameters so we can freeze the model at chosen points
+    bs_train_loss, _params = [], []
+    for _t in range(bs_train_steps):
+        bs_train_loss.append(float(_loss_j(_p)))
+        _params.append(_p)
+        _p = _gd_step(_p)
+    bs_train_loss = np.array(bs_train_loss)
+
+    # snapshots: start, and where 90% / 99% of the achievable loss drop is done
+    _excess = bs_train_loss - bs_train_loss[-1]
+    _snap = {"start": 0}
+    for _name, _frac in [("90% learned", 0.1), ("99% learned", 0.01)]:
+        _snap[_name] = int(np.argmax(_excess <= _frac * _excess[0]))
+
+    bs_batch_sizes = 2 ** np.arange(0, 10)        # 1 ... 512
+    _trials = 400
+    _rng = np.random.default_rng(0)
+
+    bs_results = []
+    for _name, _step in _snap.items():
+        _Gi = np.asarray(_per_example_grads(_params[_step], _X, _Y))   # (N, P): one gradient per example
+        _G = _Gi.mean(0)                                                # full-batch gradient (the "signal")
+        _G2 = _G @ _G
+        _trS = ((_Gi - _G) ** 2).sum(1).mean()                          # tr(Sigma): per-example gradient noise
+        _rel_err, _rel_pred, _cos = [], [], []
+        for _B in bs_batch_sizes:
+            # each row picks B distinct examples and averages their gradients
+            _M = np.zeros((_trials, bs_N))
+            for _r in range(_trials):
+                _M[_r, _rng.permutation(bs_N)[:_B]] = 1.0 / _B
+            _gB = _M @ _Gi
+            _rel_err.append(((_gB - _G) ** 2).sum(1).mean() / _G2)
+            _rel_pred.append(_trS / _B * (bs_N - _B) / (bs_N - 1) / _G2)   # sampling without replacement
+            _cos.append(np.mean(_gB @ _G / (np.linalg.norm(_gB, axis=1) * np.sqrt(_G2))))
+        bs_results.append(dict(
+            name=_name, step=_step, loss=bs_train_loss[_step],
+            B_noise=_trS / _G2,
+            rel_err=np.array(_rel_err), rel_pred=np.array(_rel_pred), cos=np.array(_cos),
+        ))
+    return bs_batch_sizes, bs_results, bs_train_loss
+
+
+@app.cell
+def _(bs_batch_sizes, bs_results, bs_train_loss, np, plt):
+    _series = ["#2a78d6", "#eb6834", "#1baf7a"]
+    _ink, _muted, _grid = "#2b2b2b", "#6b6b6b", "#e4e3df"
+
+    def _style(ax):
+        ax.grid(True, color=_grid, linewidth=0.8)
+        ax.set_axisbelow(True)
+        for _side in ("top", "right"):
+            ax.spines[_side].set_visible(False)
+        for _side in ("left", "bottom"):
+            ax.spines[_side].set_color(_muted)
+        ax.tick_params(colors=_muted, labelsize=9)
+
+    bs_fig, (_ax_loss, _ax_err, _ax_cos) = plt.subplots(1, 3, figsize=(15, 4.5))
+
+    # training loss, with the snapshot points marked
+    _ax_loss.plot(np.arange(len(bs_train_loss)), bs_train_loss, color=_ink, linewidth=2)
+    for _c, _r in zip(_series, bs_results):
+        _ax_loss.plot(_r["step"], _r["loss"], "o", color=_c, markersize=8,
+                      markeredgecolor="white", markeredgewidth=2, label=_r["name"])
+    _ax_loss.set_yscale("log")
+    _ax_loss.set_xlabel("Full-batch GD step")
+    _ax_loss.set_ylabel("Training loss")
+    _ax_loss.set_title("Snapshots of the student", loc="left", fontsize=11)
+    _ax_loss.legend(fontsize=8, frameon=False)
+    _style(_ax_loss)
+
+    # gradient noise relative to signal: measured (dots) vs theory (lines)
+    for _c, _r in zip(_series, bs_results):
+        _ax_err.plot(bs_batch_sizes, _r["rel_pred"], color=_c, linewidth=2)
+        _ax_err.plot(bs_batch_sizes, _r["rel_err"], "o", color=_c, markersize=7,
+                     markeredgecolor="white", markeredgewidth=1.5,
+                     label=rf"{_r['name']}: $B_{{noise}}$ = {_r['B_noise']:.0f}")
+    _ax_err.axhline(1.0, color=_muted, linewidth=1)
+    _ax_err.text(1.1, 1.15, "noise = signal", color=_muted, fontsize=8)
+    _ax_err.set_xscale("log", base=2)
+    _ax_err.set_yscale("log")
+    _ax_err.set_xlabel("Batch size $B$")
+    _ax_err.set_ylabel(r"$\mathbb{E}\|g_B - G\|^2 \,/\, \|G\|^2$")
+    _ax_err.set_title("Gradient noise vs. signal (dots measured, lines theory)", loc="left", fontsize=11)
+    _ax_err.legend(fontsize=8, frameon=False, loc="lower left")
+    _style(_ax_err)
+
+    # how well the batch gradient points in the full-batch direction
+    for _c, _r in zip(_series, bs_results):
+        _ax_cos.plot(bs_batch_sizes, _r["cos"], "o-", color=_c, linewidth=2, markersize=7,
+                     markeredgecolor="white", markeredgewidth=1.5, label=_r["name"])
+    _ax_cos.set_xscale("log", base=2)
+    _ax_cos.set_ylim(0, 1.02)
+    _ax_cos.set_xlabel("Batch size $B$")
+    _ax_cos.set_ylabel(r"cosine$(g_B, G)$")
+    _ax_cos.set_title("Direction agreement with the full gradient", loc="left", fontsize=11)
+    _ax_cos.legend(fontsize=8, frameon=False, loc="lower right")
+    _style(_ax_cos)
+
+    bs_fig.tight_layout()
+    bs_fig
     return
 
 

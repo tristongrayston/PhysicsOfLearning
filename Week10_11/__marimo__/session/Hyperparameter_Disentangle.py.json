@@ -45,7 +45,7 @@
       "console": []
     },
     {
-      "id": "56d45d40-8825-412c-a6e3-92ab3db8eec7",
+      "id": "bkHC",
       "code_hash": "e773585984c6ad99b569fd524e13f073",
       "outputs": [
         {
@@ -65,33 +65,33 @@
       ]
     },
     {
-      "id": "9a140406-0db5-4d59-ba70-6061e13b6d80",
-      "code_hash": "970ce4bf71116aeaa111690fed37383e",
+      "id": "lEQa",
+      "code_hash": "005762362b1e210ffa3a79b587d74856",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">This is an illustrative example as we can see the effect that step size has on generalization. In particular if it is too large, our model overcorrects and diverges. What's interesting here is that the step size is fixed, while in the typical neural network case our step size hyperparameter is a scalar and the magnitude is conditioned on the loss landscape.</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">This is an illustrative example as we can see the effect that step size has on generalization. In particular if it is too large, our model overcorrects and diverges. What's interesting here is that the step size is fixed, while in the typical neural network case our step size hyperparameter is a scalar and the magnitude is conditioned on the loss landscape.</span>\n<span class=\"paragraph\">For a given curvature <marimo-tex class=\"arithmatex\">||(\\lambda||)</marimo-tex>, every step size below <marimo-tex class=\"arithmatex\">||(2/\\lambda||)</marimo-tex> is in the stable regime, and every step size above it diverges. In a network there is a whole spectrum of curvatures, and the largest one, the sharpness, sets the limit. Classical optimization theory therefore says to pick <marimo-tex class=\"arithmatex\">||(\\eta||)</marimo-tex> small enough that the sharpness stays below <marimo-tex class=\"arithmatex\">||(2/\\eta||)</marimo-tex> throughout training.</span></span>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "2c36b667-ac81-48b3-afa5-feb6871beb1f",
-      "code_hash": "5e59c00a70138d99ecbc827d3e587c2b",
+      "id": "PKri",
+      "code_hash": "1f1c8fa9654b505f16a107b9f717953e",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"edge-of-stability\">Edge of Stability</h3>\n<span class=\"paragraph\">[]</span>\n<span class=\"paragraph\">[Why is it important?]</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"edge-of-stability\">Edge of Stability</h3>\n<span class=\"paragraph\">In practice, full-batch gradient descent does not stay safely inside this regime. Early in training the sharpness steadily rises, a phenomenon called progressive sharpening, until it reaches <marimo-tex class=\"arithmatex\">||(2/\\eta||)</marimo-tex>, and from then on it hovers right around that value (Cohen et al., 2021). In this phase the loss oscillates and is non-monotone from step to step, yet it still decreases over longer timescales.</span>\n<span class=\"paragraph\">This matters because the step size is doing more than setting the speed of training: it caps the sharpness of the regions the model is able to settle in. A different <marimo-tex class=\"arithmatex\">||(\\eta||)</marimo-tex> leads to a different trajectory and a different solution, so the hyperparameter cannot be fully separated from the science of what the model learns.</span></span>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "bkHC",
+      "id": "Xref",
       "code_hash": "4bc81f22467f77152fd83c770c0ba8ec",
       "outputs": [
         {
@@ -104,20 +104,20 @@
       "console": []
     },
     {
-      "id": "PKri",
-      "code_hash": "8789b60ffee84904883350e241160092",
+      "id": "SFPL",
+      "code_hash": "204dad70e9cb07b9e8cc05d62d9e337b",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">A small example is enough to see the whole phenomenon, including the force that holds the sharpness at <marimo-tex class=\"arithmatex\">||(2/\\eta||)</marimo-tex>. We fit <marimo-tex class=\"arithmatex\">||(\\sin(2x)||)</marimo-tex> at 20 points with a two-hidden-layer tanh network (width 16, 320 parameters), using full-batch gradient descent and mean squared error. We train the same initialization with three step sizes: <marimo-tex class=\"arithmatex\">||(\\eta = 0.05||)</marimo-tex> as a reference, where <marimo-tex class=\"arithmatex\">||(2/\\eta = 40||)</marimo-tex> is never reached, and <marimo-tex class=\"arithmatex\">||(\\eta = 0.1||)</marimo-tex> and <marimo-tex class=\"arithmatex\">||(0.15||)</marimo-tex>, where it is.</span>\n<span class=\"paragraph\">At the Edge of Stability, consecutive iterates bounce back and forth across a valley along the top Hessian eigenvector <marimo-tex class=\"arithmatex\">||(u||)</marimo-tex>. So we measure everything at the <em>centre</em> of that bounce, <marimo-tex class=\"arithmatex\">||(\\bar w_t = (w_t + w_{t+1})/2||)</marimo-tex>, and record the bounce amplitude <marimo-tex class=\"arithmatex\">||(x_t = u \\cdot (w_{t+1} - w_t)/2||)</marimo-tex>. Following Damian et al. (2023), the change in sharpness <marimo-tex class=\"arithmatex\">||(S||)</marimo-tex> per step then splits into two terms:</span>\n<marimo-tex class=\"arithmatex\">||[\\Delta S \\;\\approx\\; \\underbrace{-\\eta\\, \\nabla S \\cdot \\nabla L(\\bar w)}_{\\text{progressive sharpening}} \\;\\; \\underbrace{-\\; \\eta\\, \\tfrac{x^2}{2}\\, \\lVert \\nabla S \\rVert^2}_{\\text{self-stabilization}}||]</marimo-tex><span class=\"paragraph\">The first is what gradient flow would do to the sharpness. The second appears only when the iterates oscillate: the bounce along <marimo-tex class=\"arithmatex\">||(u||)</marimo-tex> feeds the third derivative of the loss, which adds <marimo-tex class=\"arithmatex\">||(\\tfrac{x^2}{2}\\nabla S||)</marimo-tex> to the gradient and so pushes the sharpness <em>down</em>.</span></span>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "lEQa",
+      "id": "BYtC",
       "code_hash": "dea8cf6846184395be27d452f1dcd419",
       "outputs": [
         {
@@ -130,7 +130,7 @@
       "console": []
     },
     {
-      "id": "BYtC",
+      "id": "RGSE",
       "code_hash": "d7b0d136fd14ccdae478732caf60443f",
       "outputs": [
         {
@@ -143,13 +143,20 @@
       "console": []
     },
     {
-      "id": "Xref",
-      "code_hash": "f8927d6251f40e8a7342b62133799a31",
-      "outputs": [],
+      "id": "Kclp",
+      "code_hash": "6fcb47d97016a4b6a45063419bb137c7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">All three runs show progressive sharpening, and for <marimo-tex class=\"arithmatex\">||(\\eta = 0.1||)</marimo-tex> the bottom two panels show why it stops. Until the sharpness reaches <marimo-tex class=\"arithmatex\">||(2/\\eta||)</marimo-tex> (around step 300) the bounce amplitude is tiny, so the self-stabilization term is zero and only sharpening acts. Once <marimo-tex class=\"arithmatex\">||(S &gt; 2/\\eta||)</marimo-tex>, the 1-D quadratic's instability takes over: the amplitude grows exponentially, by about five orders of magnitude in roughly 150 steps, and the loss spikes. Because the correction scales with <marimo-tex class=\"arithmatex\">||(x^2||)</marimo-tex>, it grows just as fast, overwhelms the sharpening term, and drives the sharpness back down. This overshoot-and-correct cycle repeats a few times with shrinking size, and then the two terms settle into balance: the amplitude stays at the level where self-stabilization exactly cancels sharpening, and the net change in sharpness is zero. The oscillation never fully dies out; it is what keeps the sharpness pinned at <marimo-tex class=\"arithmatex\">||(2/\\eta||)</marimo-tex> while the loss keeps decreasing.</span></span>"
+          }
+        }
+      ],
       "console": []
     },
     {
-      "id": "SFPL",
+      "id": "emfo",
       "code_hash": "3dcb3f9957062e737ce9059b30383dcd",
       "outputs": [
         {
@@ -162,13 +169,7 @@
       "console": []
     },
     {
-      "id": "9bb25763-5118-4cd5-bb17-37e7a3c43564",
-      "code_hash": null,
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "RGSE",
+      "id": "Hstk",
       "code_hash": "45b4565f22c16c8fe78335d936bf53b3",
       "outputs": [
         {
@@ -181,7 +182,7 @@
       "console": []
     },
     {
-      "id": "Kclp",
+      "id": "nWHF",
       "code_hash": "b083eb3a17377ddc1c5f9f738a68ea15",
       "outputs": [
         {
@@ -194,7 +195,7 @@
       "console": []
     },
     {
-      "id": "emfo",
+      "id": "iLit",
       "code_hash": "abdd2e3f1b890e967badaa871a828174",
       "outputs": [
         {
@@ -207,7 +208,7 @@
       "console": []
     },
     {
-      "id": "Hstk",
+      "id": "ZHCJ",
       "code_hash": "85c6244e225f8c265e00d0285a220f56",
       "outputs": [
         {
@@ -220,7 +221,7 @@
       "console": []
     },
     {
-      "id": "nWHF",
+      "id": "ROlb",
       "code_hash": "81d679f0d0e767036c3f31ed065dec23",
       "outputs": [
         {
@@ -233,29 +234,73 @@
       "console": []
     },
     {
-      "id": "iLit",
-      "code_hash": "3c55589815a0ffd9ab9532f29ac5767b",
+      "id": "qnkX",
+      "code_hash": "2e9d874de3a1f660c41fe82e86a9644e",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"batch-size\">Batch Size</h2>\n<span class=\"paragraph\">[What does batch size actually control? Two budgets you can spend: optimizer steps <marimo-tex class=\"arithmatex\">||(S||)</marimo-tex> and training samples <marimo-tex class=\"arithmatex\">||(E = B \\cdot S||)</marimo-tex>]</span>\n<span class=\"paragraph\">[Small batch: minimize samples seen. Every example pulls its weight, but you take many noisy steps]</span>\n<span class=\"paragraph\">[Large batch: minimize steps taken. Each step is a cleaner gradient estimate, but you burn through more data per unit of progress]</span>\n<span class=\"paragraph\">[You can't minimize both at once, so batch size picks a point on a tradeoff curve]</span>\n<h3 id=\"the-steps-samples-tradeoff\">The steps / samples tradeoff</h3>\n<span class=\"paragraph\">[McCandlish et al. (2018), <em>An Empirical Model of Large-Batch Training</em>: to reach a fixed loss,]</span>\n<marimo-tex class=\"arithmatex\">||[\\left(\\frac{S}{S_{\\min}} - 1\\right)\\left(\\frac{E}{E_{\\min}} - 1\\right) = 1||]</marimo-tex><span class=\"paragraph\">[<marimo-tex class=\"arithmatex\">||(S_{\\min}||)</marimo-tex>: fewest steps possible (infinite batch limit). <marimo-tex class=\"arithmatex\">||(E_{\\min}||)</marimo-tex>: fewest samples possible (batch size \u2192 1 limit)]</span>\n<span class=\"paragraph\">[Hyperbola: pushing one toward its minimum blows up the other]</span>\n<h3 id=\"critical-batch-size\">Critical batch size</h3>\n<span class=\"paragraph\">[The knee of the curve: <marimo-tex class=\"arithmatex\">||(B_{\\text{crit}} \\approx E_{\\min} / S_{\\min}||)</marimo-tex>]</span>\n<span class=\"paragraph\">[<marimo-tex class=\"arithmatex\">||(B \\ll B_{\\text{crit}}||)</marimo-tex>: perfect scaling regime. Doubling <marimo-tex class=\"arithmatex\">||(B||)</marimo-tex> halves steps at ~no extra data cost]</span>\n<span class=\"paragraph\">[<marimo-tex class=\"arithmatex\">||(B \\gg B_{\\text{crit}}||)</marimo-tex>: diminishing returns. Doubling <marimo-tex class=\"arithmatex\">||(B||)</marimo-tex> ~doubles data cost, barely reduces steps]</span>\n<span class=\"paragraph\">[Predicted by the gradient noise scale: <marimo-tex class=\"arithmatex\">||(B_{\\text{noise}} = \\frac{\\operatorname{tr}(\\Sigma)}{|G|^2}||)</marimo-tex> (noise in per-example gradients vs. signal in the true gradient)]</span>\n<span class=\"paragraph\">[<marimo-tex class=\"arithmatex\">||(B_{\\text{crit}}||)</marimo-tex> grows during training: as loss falls, signal <marimo-tex class=\"arithmatex\">||(|G|||)</marimo-tex> shrinks relative to noise, so larger batches become useful later]</span>\n<h3 id=\"batch-size-and-learning-rate-are-entangled\">Batch size and learning rate are entangled</h3>\n<span class=\"paragraph\">[SGD as noisy gradient descent: noise \"temperature\" scales like <marimo-tex class=\"arithmatex\">||(\\eta / B||)</marimo-tex>]</span>\n<span class=\"paragraph\">[Linear scaling rule (Goyal et al., 2017): scale <marimo-tex class=\"arithmatex\">||(\\eta||)</marimo-tex> with <marimo-tex class=\"arithmatex\">||(B||)</marimo-tex> to keep the dynamics roughly fixed... until it breaks above <marimo-tex class=\"arithmatex\">||(B_{\\text{crit}}||)</marimo-tex>]</span>\n<span class=\"paragraph\">[Connection back to Edge of Stability: smaller batches / higher noise bias toward flatter regions; large-batch training sits closer to full-batch GD, where EoS is cleanest]</span>\n<span class=\"paragraph\">[Question: is batch size a \"science\" hyperparameter or just a compute/wall-clock knob? Within the perfect scaling regime, mostly the latter]</span>\n<h3 id=\"experiment-idea\">Experiment idea</h3>\n<span class=\"paragraph\">[Sweep <marimo-tex class=\"arithmatex\">||(B||)</marimo-tex>, record steps-to-target-loss and samples-to-target-loss, fit the hyperbola, read off <marimo-tex class=\"arithmatex\">||(B_{\\text{crit}}||)</marimo-tex>]</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"batch-size\">Batch Size</h1>\n<span class=\"paragraph\">The batch size of a training regime dictates how many samples are seen by a model before a gradient step is made. Why might we want to vary this? What is the difference between gradient steps at every input versus full visibility of the dataset before any gradients are backpropogated?</span>\n<span class=\"paragraph\">To motivate the answer, consider the approximation of a distribution. You're given a set of samples and you're attempting approximate some probability law over the samples. What is the upper limit of the amount of samples you would need to see before you had perfect confidence in your approximation? You might respond with something effectively pointing towards the idea that more is better. Now flip the question. Suppose you aren't asked for perfect confidence, only enough confidence to decide which way to move next. The first few samples you see tell you a lot. By the hundredth sample, though, you're mostly being told what the ninety-ninth already told you. The uncertainty in your estimate shrinks with the square root of the number of samples you've seen, so to cut it in half you need four times as many. If every sample costs you something, there comes a point where you're paying full price for samples that barely change your mind. You'd be better off taking a step with what you have and letting the next handful of samples correct you if you were wrong.</span>\n<span class=\"paragraph\">This points to the idea that to see how much deviation there is between an approximation and some function, it is better to have more samples from which to compare the two. But if you used the full set to form a step, you'd likely need to review each sample more often. So what is the tradeoff?</span></span>"
           }
         }
       ],
       "console": []
     },
     {
-      "id": "ZHCJ",
-      "code_hash": "8789b60ffee84904883350e241160092",
+      "id": "TqIu",
+      "code_hash": "d1939337ea7646dd67871cbcae9d922a",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"the-steps-samples-tradeoff\">The steps / samples tradeoff</h3>\n<span class=\"paragraph\">McCandlish et al. (2018), in An Empirical Model of Large-Batch Training, make this tradeoff precise. Fix a target loss and ask two questions: how many optimizer steps <marimo-tex class=\"arithmatex\">||(S||)</marimo-tex> does it take to get there, and how many training samples <marimo-tex class=\"arithmatex\">||(E||)</marimo-tex> does it cost? Every batch size lands somewhere on the same curve.</span>\n<span class=\"paragraph\">We note that the number of training samples cost <marimo-tex class=\"arithmatex\">||(E||)</marimo-tex> is exactly <marimo-tex class=\"arithmatex\">||(BS||)</marimo-tex> where <marimo-tex class=\"arithmatex\">||(B||)</marimo-tex> is batch size. Given that, we see:</span>\n<marimo-tex class=\"arithmatex\">||[\\left(\\frac{S}{S_{\\min}} - 1\\right)\\left(\\frac{E}{E_{\\min}} - 1\\right) = 1||]</marimo-tex><span class=\"paragraph\">Here <marimo-tex class=\"arithmatex\">||(S_{\\min}||)</marimo-tex> is the fewest steps you could ever take to reach that loss. You'd get it in the limit of an infinitely large batch, where every step uses the exact gradient. <marimo-tex class=\"arithmatex\">||(E_{\\min}||)</marimo-tex> is the fewest samples you could ever see. You'd get it with very small batches, where no sample is spent confirming what the batch already knows.</span>\n<span class=\"paragraph\">The relationship is a hyperbola. Push the number of steps toward its minimum and the number of samples you need blows up, and the same is true the other way around. You can't minimize both at once, so choosing a batch size is really choosing where on this curve you want to sit.</span></span>"
           }
         }
       ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "22e01a93bb8fb363efcb40bbaff09546",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"critical-batch-size\">Critical batch size</h3>\n<span class=\"paragraph\">The hyperbola has a natural knee: the point where it stops hugging one asymptote and starts hugging the other. Using <marimo-tex class=\"arithmatex\">||(E = BS||)</marimo-tex>, we can solve it for each cost as a function of batch size:</span>\n<marimo-tex class=\"arithmatex\">||[S(B) = S_{\\min}\\left(1 + \\frac{B_{\\text{crit}}}{B}\\right), \\qquad E(B) = E_{\\min}\\left(1 + \\frac{B}{B_{\\text{crit}}}\\right), \\qquad B_{\\text{crit}} = \\frac{E_{\\min}}{S_{\\min}}||]</marimo-tex><span class=\"paragraph\">At <marimo-tex class=\"arithmatex\">||(B = B_{\\text{crit}}||)</marimo-tex> we pay exactly twice the minimum in both currencies: <marimo-tex class=\"arithmatex\">||(S = 2S_{\\min}||)</marimo-tex> and <marimo-tex class=\"arithmatex\">||(E = 2E_{\\min}||)</marimo-tex>. That's the balanced point. On either side of it, one of the two costs takes over.</span>\n<span class=\"paragraph\"><strong><marimo-tex class=\"arithmatex\">||(B \\ll B_{\\text{crit}}||)</marimo-tex>: perfect scaling.</strong> Here <marimo-tex class=\"arithmatex\">||(S \\approx E_{\\min}/B||)</marimo-tex> and <marimo-tex class=\"arithmatex\">||(E \\approx E_{\\min}||)</marimo-tex>. Doubling the batch halves the number of steps, and the total number of samples barely moves. Every sample in the batch is still telling you something new, so it makes little difference whether you see them spread over many steps or bundled into a few. Bigger batches in this regime are close to free: the same data, half the sequential steps, and the work inside each step can run in parallel.</span>\n<span class=\"paragraph\"><strong><marimo-tex class=\"arithmatex\">||(B \\gg B_{\\text{crit}}||)</marimo-tex>: diminishing returns.</strong> Here <marimo-tex class=\"arithmatex\">||(S \\approx S_{\\min}||)</marimo-tex> and <marimo-tex class=\"arithmatex\">||(E \\approx E_{\\min}\\, B / B_{\\text{crit}}||)</marimo-tex>. You're already close to the fewest steps possible, so doubling the batch saves almost no steps and doubles the data bill. This is the situation from the sampling argument above, where the extra samples mostly confirm what the batch already knew.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "1875529a1a1e2584b67d1aa07cbf0c48",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "40f7eb9a72aa11fa80c001cf49442a11",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"predicting-b_textcrit-the-gradient-noise-scale\">Predicting <marimo-tex class=\"arithmatex\">||(B_{\\text{crit}}||)</marimo-tex>: the gradient noise scale</h3>\n<span class=\"paragraph\"><marimo-tex class=\"arithmatex\">||(S_{\\min}||)</marimo-tex> and <marimo-tex class=\"arithmatex\">||(E_{\\min}||)</marimo-tex> can only be read off after the fact, by training at many batch sizes and fitting the hyperbola. The more useful result in McCandlish et al. is that you can predict <marimo-tex class=\"arithmatex\">||(B_{\\text{crit}}||)</marimo-tex> from a single point in training by measuring how noisy the gradient is.</span>\n<span class=\"paragraph\">Write the per-example gradients as <marimo-tex class=\"arithmatex\">||(g_i||)</marimo-tex>, with mean <marimo-tex class=\"arithmatex\">||(G||)</marimo-tex> (the true, full-batch gradient) and covariance <marimo-tex class=\"arithmatex\">||(\\Sigma||)</marimo-tex>. A batch gradient <marimo-tex class=\"arithmatex\">||(g_B||)</marimo-tex> averages <marimo-tex class=\"arithmatex\">||(B||)</marimo-tex> of them, so it points the right way on average and its error shrinks like <marimo-tex class=\"arithmatex\">||(1/B||)</marimo-tex>:</span>\n<marimo-tex class=\"arithmatex\">||[\\mathbb{E}\\,\\lVert g_B - G \\rVert^2 = \\frac{\\operatorname{tr}(\\Sigma)}{B}||]</marimo-tex><span class=\"paragraph\">The batch gradient is mostly signal when this error is small compared with <marimo-tex class=\"arithmatex\">||(\\lVert G \\rVert^2||)</marimo-tex>, and mostly noise when it is large. The two are equal at</span>\n<marimo-tex class=\"arithmatex\">||[B_{\\text{noise}} = \\frac{\\operatorname{tr}(\\Sigma)}{\\lVert G \\rVert^2}||]</marimo-tex><span class=\"paragraph\">Below <marimo-tex class=\"arithmatex\">||(B_{\\text{noise}}||)</marimo-tex> each step is dominated by noise, so adding samples really does make the step better, and you get perfect scaling. Above it, the batch gradient is already close to <marimo-tex class=\"arithmatex\">||(G||)</marimo-tex>, and extra samples only refine an estimate that is already good enough. McCandlish et al. make this exact on a locally quadratic loss: with the best step size for each batch size, the loss improvement per step is <marimo-tex class=\"arithmatex\">||(\\Delta L(B) = \\Delta L_{\\max} / (1 + B_{\\text{noise}}/B)||)</marimo-tex>. That gives exactly the form of <marimo-tex class=\"arithmatex\">||(S(B)||)</marimo-tex> above, so <marimo-tex class=\"arithmatex\">||(B_{\\text{crit}} \\approx B_{\\text{noise}}||)</marimo-tex>. (Strictly, the quadratic analysis gives a curvature-weighted version, <marimo-tex class=\"arithmatex\">||(\\operatorname{tr}(H\\Sigma) / G^\\top H G||)</marimo-tex>. The simple ratio equals it when the Hessian is a multiple of the identity, it's much cheaper to measure, and they find it is a good predictor in practice.)</span>\n<h3 id=\"b_textcrit-grows-during-training\"><marimo-tex class=\"arithmatex\">||(B_{\\text{crit}}||)</marimo-tex> grows during training</h3>\n<span class=\"paragraph\">The noise scale is not a fixed property of the problem. As the loss falls, the full-batch gradient <marimo-tex class=\"arithmatex\">||(\\lVert G \\rVert||)</marimo-tex> shrinks toward zero. The per-example gradients don't shrink nearly as fast, because individual examples keep disagreeing with each other: label noise, examples the model can't fit, and directions that cancel out only on average. So <marimo-tex class=\"arithmatex\">||(\\operatorname{tr}(\\Sigma)||)</marimo-tex> stays roughly put while <marimo-tex class=\"arithmatex\">||(\\lVert G \\rVert^2||)</marimo-tex> collapses, and <marimo-tex class=\"arithmatex\">||(B_{\\text{noise}}||)</marimo-tex> climbs. Early in training a small batch is enough to find the downhill direction. Later, when the downhill signal is faint, you need many more samples to hear it over the noise, so larger batches only become worth their cost later in training. This is the reasoning behind batch-size ramps, which start small and grow the batch as training goes on.</span>\n<span class=\"paragraph\">We can measure all of this directly. We generate 1024 examples from a random linear teacher with label noise and train a two-layer linear student on them with full-batch gradient descent. We freeze the student at three points (at the start, and once 90% and 99% of the achievable loss drop is done), and at each one we compute every per-example gradient, so <marimo-tex class=\"arithmatex\">||(G||)</marimo-tex> and <marimo-tex class=\"arithmatex\">||(\\operatorname{tr}(\\Sigma)||)</marimo-tex> are known exactly. Then, for each batch size, we draw 400 random batches and measure how far <marimo-tex class=\"arithmatex\">||(g_B||)</marimo-tex> lands from <marimo-tex class=\"arithmatex\">||(G||)</marimo-tex>. Batches are drawn without replacement from a finite dataset, so the theory line includes the correction factor <marimo-tex class=\"arithmatex\">||((N - B)/(N - 1)||)</marimo-tex>, which matters once <marimo-tex class=\"arithmatex\">||(B||)</marimo-tex> is a sizeable fraction of <marimo-tex class=\"arithmatex\">||(N||)</marimo-tex>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "20722a02107c3f3769beccc3a0535d3e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "a2154535ef88b77b2214aa9e3c33ea5f",
+      "outputs": [],
       "console": []
     }
   ]
