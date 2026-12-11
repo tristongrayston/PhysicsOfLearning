@@ -1,0 +1,438 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.1",
+    "script_metadata_hash": "fcee529db8449734eb2b30aee31ec31d"
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "6ee08538a423de52edba0136a09e59e7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "1dcc5636629ba5114d9a05141c73df17",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"neural-networks-learn-more-granular-concepts-sooner\">Neural Networks Learn more Granular Concepts Sooner</h2>\n<span class=\"paragraph\">In our attempt to uncover a theory for learning mechanics, one particularly useful avenue might be to gather insight from solved solutions in simpler but adjacent examples. We might look at smaller networks and ask the question like: \"When a simple model generalizes to perform well at a specific task, what specifically does it learn to garner insight for its solution?\" Another way to ask this is, precicely how does a simple model understand the information that it's been given? And ajointly, how does that compare to the patterns we can analytically discover about a given data system?</span>\n<span class=\"paragraph\">There's something important to note, the usage of neural networks traditionally is to approximate functions that you <em>can't</em> describe in closed form. In this case, we will be specifically deriving our data from a structure that has some determined form. Why is this okay? Because our interest in this topic isn't defined by our ability to model the input output map, but rather understanding the process of that modelling. Given that we are learning something that has a distinct solution, we now have the ability to compare our approximated model directly to the answer. In this case, we formulate the interesting result that our approximate solution is exact in the limit. That the statistics of the data is learned exactly, and the time to learn those statistics can be modelled exactly as well.</span>\n<span class=\"paragraph\">{Modify this so it fits more cleanly into our idea}</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "fe0383e0f340ca1680ea2b6123a32775",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"data-statistics\">Data Statistics</h1>\n<span class=\"paragraph\">The statistics of an arbitrary data system isn't easy to parse, so instead we opt for a more specific structure.</span>\n<span class=\"paragraph\">The following is a binary tree.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "45f3175fdaeaf6633ea896fe84b7c03c",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "[Errno 2] \"dot\" not found in path.",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-68f5f63a9d75eb4d/lib64/python3.15/site-packages/pydot/core.py\"</span>, line <span class=\"m\">1824</span>, in <span class=\"n\">create</span>\n<span class=\"w\">    </span><span class=\"n\">stdout_data</span><span class=\"p\">,</span> <span class=\"n\">stderr_data</span><span class=\"p\">,</span> <span class=\"n\">process</span> <span class=\"o\">=</span> <span class=\"n\">call_graphviz</span><span class=\"p\">(</span>\n<span class=\"w\">                                        </span><span class=\"pm\">~~~~~~~~~~~~~^</span>\n<span class=\"w\">    </span>    <span class=\"n\">program</span><span class=\"o\">=</span><span class=\"n\">prog</span><span class=\"p\">,</span>\n<span class=\"w\">        </span><span class=\"pm\">^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span>    <span class=\"n\">arguments</span><span class=\"o\">=</span><span class=\"n\">arguments</span><span class=\"p\">,</span>\n<span class=\"w\">        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span>    <span class=\"n\">working_dir</span><span class=\"o\">=</span><span class=\"n\">tmp_dir</span><span class=\"p\">,</span>\n<span class=\"w\">        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span><span class=\"p\">)</span>\n<span class=\"w\">    </span><span class=\"pm\">^</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-68f5f63a9d75eb4d/lib64/python3.15/site-packages/pydot/core.py\"</span>, line <span class=\"m\">249</span>, in <span class=\"n\">call_graphviz</span>\n<span class=\"w\">    </span><span class=\"n\">process</span> <span class=\"o\">=</span> <span class=\"n\">subprocess</span><span class=\"o\">.</span><span class=\"n\">Popen</span><span class=\"p\">(</span>\n<span class=\"w\">    </span>    <span class=\"n\">program_with_args</span><span class=\"p\">,</span>\n<span class=\"w\">    </span><span class=\"o\">...&lt;</span><span class=\"mi\">5</span> <span class=\"n\">lines</span><span class=\"o\">&gt;...</span>\n<span class=\"w\">    </span>    <span class=\"o\">**</span><span class=\"n\">kwargs</span><span class=\"p\">,</span>\n<span class=\"w\">    </span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/usr/lib64/python3.15/subprocess.py\"</span>, line <span class=\"m\">1213</span>, in <span class=\"n\">__init__</span>\n<span class=\"w\">    </span><span class=\"bp\">self</span><span class=\"o\">.</span><span class=\"n\">_execute_child</span><span class=\"p\">(</span><span class=\"n\">args</span><span class=\"p\">,</span> <span class=\"n\">executable</span><span class=\"p\">,</span> <span class=\"n\">preexec_fn</span><span class=\"p\">,</span> <span class=\"n\">close_fds</span><span class=\"p\">,</span>\n<span class=\"w\">    </span><span class=\"pm\">~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span>                    <span class=\"n\">pass_fds</span><span class=\"p\">,</span> <span class=\"n\">cwd</span><span class=\"p\">,</span> <span class=\"n\">env</span><span class=\"p\">,</span>\n<span class=\"w\">                        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span><span class=\"o\">...&lt;</span><span class=\"mi\">5</span> <span class=\"n\">lines</span><span class=\"o\">&gt;...</span>\n<span class=\"w\">    </span>                    <span class=\"n\">gid</span><span class=\"p\">,</span> <span class=\"n\">gids</span><span class=\"p\">,</span> <span class=\"n\">uid</span><span class=\"p\">,</span> <span class=\"n\">umask</span><span class=\"p\">,</span>\n<span class=\"w\">                        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span>                    <span class=\"n\">start_new_session</span><span class=\"p\">,</span> <span class=\"n\">process_group</span><span class=\"p\">)</span>\n<span class=\"w\">                        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n  File <span class=\"nb\">\"/usr/lib64/python3.15/subprocess.py\"</span>, line <span class=\"m\">2156</span>, in <span class=\"n\">_execute_child</span>\n<span class=\"w\">    </span><span class=\"k\">raise</span> <span class=\"n\">child_exception_type</span><span class=\"p\">(</span><span class=\"n\">errno_num</span><span class=\"p\">,</span> <span class=\"n\">err_msg</span><span class=\"p\">,</span> <span class=\"n\">err_filename</span><span class=\"p\">)</span>\n<span class=\"gr\">FileNotFoundError</span>: <span class=\"n\">[Errno 2] No such file or directory: 'dot'</span>\n\n<span class=\"gt\">During handling of the above exception, another exception occurred:</span>\n\n<span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_27174/__marimo__cell_bkHC_.py\"</span>, line <span class=\"m\">18</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">pos</span> <span class=\"o\">=</span> <span class=\"n\">nx</span><span class=\"o\">.</span><span class=\"n\">nx_pydot</span><span class=\"o\">.</span><span class=\"n\">graphviz_layout</span><span class=\"p\">(</span><span class=\"n\">G</span><span class=\"p\">,</span> <span class=\"n\">prog</span><span class=\"o\">=</span><span class=\"s2\">\"dot\"</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-68f5f63a9d75eb4d/lib64/python3.15/site-packages/networkx/drawing/nx_pydot.py\"</span>, line <span class=\"m\">280</span>, in <span class=\"n\">graphviz_layout</span>\n<span class=\"w\">    </span><span class=\"k\">return</span> <span class=\"n\">pydot_layout</span><span class=\"p\">(</span><span class=\"n\">G</span><span class=\"o\">=</span><span class=\"n\">G</span><span class=\"p\">,</span> <span class=\"n\">prog</span><span class=\"o\">=</span><span class=\"n\">prog</span><span class=\"p\">,</span> <span class=\"n\">root</span><span class=\"o\">=</span><span class=\"n\">root</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-68f5f63a9d75eb4d/lib64/python3.15/site-packages/networkx/drawing/nx_pydot.py\"</span>, line <span class=\"m\">329</span>, in <span class=\"n\">pydot_layout</span>\n<span class=\"w\">    </span><span class=\"n\">D_bytes</span> <span class=\"o\">=</span> <span class=\"n\">P</span><span class=\"o\">.</span><span class=\"n\">create_dot</span><span class=\"p\">(</span><span class=\"n\">prog</span><span class=\"o\">=</span><span class=\"n\">prog</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-68f5f63a9d75eb4d/lib64/python3.15/site-packages/pydot/core.py\"</span>, line <span class=\"m\">181</span>, in <span class=\"n\">__create_method</span>\n<span class=\"w\">    </span><span class=\"k\">return</span> <span class=\"bp\">self</span><span class=\"o\">.</span><span class=\"n\">create</span><span class=\"p\">(</span><span class=\"nb\">format</span><span class=\"o\">=</span><span class=\"n\">f</span><span class=\"p\">,</span> <span class=\"n\">prog</span><span class=\"o\">=</span><span class=\"n\">prog</span><span class=\"p\">,</span> <span class=\"n\">encoding</span><span class=\"o\">=</span><span class=\"n\">encoding</span><span class=\"p\">)</span>\n<span class=\"w\">           </span><span class=\"pm\">~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-68f5f63a9d75eb4d/lib64/python3.15/site-packages/pydot/core.py\"</span>, line <span class=\"m\">1833</span>, in <span class=\"n\">create</span>\n<span class=\"w\">    </span><span class=\"k\">raise</span> <span class=\"ne\">OSError</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"n\">args</span><span class=\"p\">)</span>\n<span class=\"gr\">FileNotFoundError</span>: <span class=\"n\">[Errno 2] \"dot\" not found in path.</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.\n",
+          "mimetype": "text/plain"
+        },
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-68f5f63a9d75eb4d/lib64/python3.15/site-packages/pydot/core.py\"</span>, line <span class=\"m\">1824</span>, in <span class=\"n\">create</span>\n<span class=\"w\">    </span><span class=\"n\">stdout_data</span><span class=\"p\">,</span> <span class=\"n\">stderr_data</span><span class=\"p\">,</span> <span class=\"n\">process</span> <span class=\"o\">=</span> <span class=\"n\">call_graphviz</span><span class=\"p\">(</span>\n<span class=\"w\">                                        </span><span class=\"pm\">~~~~~~~~~~~~~^</span>\n<span class=\"w\">    </span>    <span class=\"n\">program</span><span class=\"o\">=</span><span class=\"n\">prog</span><span class=\"p\">,</span>\n<span class=\"w\">        </span><span class=\"pm\">^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span>    <span class=\"n\">arguments</span><span class=\"o\">=</span><span class=\"n\">arguments</span><span class=\"p\">,</span>\n<span class=\"w\">        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span>    <span class=\"n\">working_dir</span><span class=\"o\">=</span><span class=\"n\">tmp_dir</span><span class=\"p\">,</span>\n<span class=\"w\">        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span><span class=\"p\">)</span>\n<span class=\"w\">    </span><span class=\"pm\">^</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-68f5f63a9d75eb4d/lib64/python3.15/site-packages/pydot/core.py\"</span>, line <span class=\"m\">249</span>, in <span class=\"n\">call_graphviz</span>\n<span class=\"w\">    </span><span class=\"n\">process</span> <span class=\"o\">=</span> <span class=\"n\">subprocess</span><span class=\"o\">.</span><span class=\"n\">Popen</span><span class=\"p\">(</span>\n<span class=\"w\">    </span>    <span class=\"n\">program_with_args</span><span class=\"p\">,</span>\n<span class=\"w\">    </span><span class=\"o\">...&lt;</span><span class=\"mi\">5</span> <span class=\"n\">lines</span><span class=\"o\">&gt;...</span>\n<span class=\"w\">    </span>    <span class=\"o\">**</span><span class=\"n\">kwargs</span><span class=\"p\">,</span>\n<span class=\"w\">    </span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/usr/lib64/python3.15/subprocess.py\"</span>, line <span class=\"m\">1213</span>, in <span class=\"n\">__init__</span>\n<span class=\"w\">    </span><span class=\"bp\">self</span><span class=\"o\">.</span><span class=\"n\">_execute_child</span><span class=\"p\">(</span><span class=\"n\">args</span><span class=\"p\">,</span> <span class=\"n\">executable</span><span class=\"p\">,</span> <span class=\"n\">preexec_fn</span><span class=\"p\">,</span> <span class=\"n\">close_fds</span><span class=\"p\">,</span>\n<span class=\"w\">    </span><span class=\"pm\">~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span>                    <span class=\"n\">pass_fds</span><span class=\"p\">,</span> <span class=\"n\">cwd</span><span class=\"p\">,</span> <span class=\"n\">env</span><span class=\"p\">,</span>\n<span class=\"w\">                        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span><span class=\"o\">...&lt;</span><span class=\"mi\">5</span> <span class=\"n\">lines</span><span class=\"o\">&gt;...</span>\n<span class=\"w\">    </span>                    <span class=\"n\">gid</span><span class=\"p\">,</span> <span class=\"n\">gids</span><span class=\"p\">,</span> <span class=\"n\">uid</span><span class=\"p\">,</span> <span class=\"n\">umask</span><span class=\"p\">,</span>\n<span class=\"w\">                        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span>                    <span class=\"n\">start_new_session</span><span class=\"p\">,</span> <span class=\"n\">process_group</span><span class=\"p\">)</span>\n<span class=\"w\">                        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n  File <span class=\"nb\">\"/usr/lib64/python3.15/subprocess.py\"</span>, line <span class=\"m\">2156</span>, in <span class=\"n\">_execute_child</span>\n<span class=\"w\">    </span><span class=\"k\">raise</span> <span class=\"n\">child_exception_type</span><span class=\"p\">(</span><span class=\"n\">errno_num</span><span class=\"p\">,</span> <span class=\"n\">err_msg</span><span class=\"p\">,</span> <span class=\"n\">err_filename</span><span class=\"p\">)</span>\n<span class=\"gr\">FileNotFoundError</span>: <span class=\"n\">[Errno 2] No such file or directory: 'dot'</span>\n\n<span class=\"gt\">During handling of the above exception, another exception occurred:</span>\n\n<span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_27174/__marimo__cell_bkHC_.py\"</span>, line <span class=\"m\">18</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">pos</span> <span class=\"o\">=</span> <span class=\"n\">nx</span><span class=\"o\">.</span><span class=\"n\">nx_pydot</span><span class=\"o\">.</span><span class=\"n\">graphviz_layout</span><span class=\"p\">(</span><span class=\"n\">G</span><span class=\"p\">,</span> <span class=\"n\">prog</span><span class=\"o\">=</span><span class=\"s2\">\"dot\"</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-68f5f63a9d75eb4d/lib64/python3.15/site-packages/networkx/drawing/nx_pydot.py\"</span>, line <span class=\"m\">280</span>, in <span class=\"n\">graphviz_layout</span>\n<span class=\"w\">    </span><span class=\"k\">return</span> <span class=\"n\">pydot_layout</span><span class=\"p\">(</span><span class=\"n\">G</span><span class=\"o\">=</span><span class=\"n\">G</span><span class=\"p\">,</span> <span class=\"n\">prog</span><span class=\"o\">=</span><span class=\"n\">prog</span><span class=\"p\">,</span> <span class=\"n\">root</span><span class=\"o\">=</span><span class=\"n\">root</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-68f5f63a9d75eb4d/lib64/python3.15/site-packages/networkx/drawing/nx_pydot.py\"</span>, line <span class=\"m\">329</span>, in <span class=\"n\">pydot_layout</span>\n<span class=\"w\">    </span><span class=\"n\">D_bytes</span> <span class=\"o\">=</span> <span class=\"n\">P</span><span class=\"o\">.</span><span class=\"n\">create_dot</span><span class=\"p\">(</span><span class=\"n\">prog</span><span class=\"o\">=</span><span class=\"n\">prog</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-68f5f63a9d75eb4d/lib64/python3.15/site-packages/pydot/core.py\"</span>, line <span class=\"m\">181</span>, in <span class=\"n\">__create_method</span>\n<span class=\"w\">    </span><span class=\"k\">return</span> <span class=\"bp\">self</span><span class=\"o\">.</span><span class=\"n\">create</span><span class=\"p\">(</span><span class=\"nb\">format</span><span class=\"o\">=</span><span class=\"n\">f</span><span class=\"p\">,</span> <span class=\"n\">prog</span><span class=\"o\">=</span><span class=\"n\">prog</span><span class=\"p\">,</span> <span class=\"n\">encoding</span><span class=\"o\">=</span><span class=\"n\">encoding</span><span class=\"p\">)</span>\n<span class=\"w\">           </span><span class=\"pm\">~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-68f5f63a9d75eb4d/lib64/python3.15/site-packages/pydot/core.py\"</span>, line <span class=\"m\">1833</span>, in <span class=\"n\">create</span>\n<span class=\"w\">    </span><span class=\"k\">raise</span> <span class=\"ne\">OSError</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"n\">args</span><span class=\"p\">)</span>\n<span class=\"gr\">FileNotFoundError</span>: <span class=\"n\">[Errno 2] \"dot\" not found in path.</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "c6f959e69d2d247ee5566ac47a8f8755",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">This binary tree can provide a simple structure to how we generate data. Consider the following flowchart:</span>\n<span class=\"paragraph\">In the case of the photo, we have a distinction between the vertex's and leafs that are exactly that the leafs are categorizations, and the vertices are qualifying questions. In our case, you can imagine the population of the graph in a way that provides a similar chart. The top vertex akin to the question: \"Is it an animal or a plant? Go right if yes, go left if no.\" We continue like that until we get to the leafs, which effectively states the feature similar to \"You are an australian magpie.\"</span>\n<span class=\"paragraph\">How do we get data from this? Notice that we have 15 features (one for each vertex) and 8 paths from the root node to the leafs. Each path contains a set of features, each vertex in that path. From this structure, we can effectively obtain 8 samples and 15 features per sample.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "99490602edc9a1afff6fb14b6ccb1762",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "f1d510a0bcb3addba4b5d05220efb6f8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Now that we've obtained our data (and optionally ascribed some semantic meaning to each sample and feature), we might consider obtaining artifacts about the data. Are there correlations between the samples or features that we can describe?</span>\n<span class=\"paragraph\">Specifically, the input-input correlation (denoted <marimo-tex class=\"arithmatex\">||(\\sum^{xx}||)</marimo-tex>) is easy to compute as the inputs are defined by an identity matrix, thus no correlation. The input-output correlation (denoted <marimo-tex class=\"arithmatex\">||(\\sum^{yx}||)</marimo-tex>) is also easy to compute, again because X is the identity matrix.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "057254f0b6d22181ff244a5c72156ff0",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "5cba9fd3ef22525953880e14d9b9caf6",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "797f65c75065750234446e5a3937ff37",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "8789b60ffee84904883350e241160092",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "d8ece8bf23edc4301595b8c1b3adef45",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "c56f1688cb516754e85039d1c26d465b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "9fb6c999674d5aefcca3910a5907524c",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "d9e3bd8d14592c74cfea5064e17792ea",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "1a4ac753e8df9d46fa352a8218977491",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "ee9539f4cd3a7921a33913ec1d9e95e9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: space-between;align-items: center;flex-wrap: nowrap;gap: 0.5rem'><div style='flex: 0'><marimo-ui-element object-id='ulZA-0' random-id='71e0fddc-97ba-2103-563a-eb7d73c0bb5d'><marimo-switch data-initial-value='false' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003ePlay&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-disabled='false'></marimo-switch></marimo-ui-element></div><div style='flex: 1'><marimo-ui-element object-id='ulZA-2' random-id='af6a7418-0c75-8f0d-e1c3-a55b25f6d2e4'><marimo-slider data-initial-value='1' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eTraining step&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='1' data-stop='1000' data-steps='&#91;&#93;' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='false' data-include-input='false' data-full-width='true'></marimo-slider></marimo-ui-element></div><div style='flex: 0'><marimo-ui-element object-id='ulZA-1' random-id='2e89309b-4035-68ad-8e18-7352662be681'><marimo-refresh data-initial-value='&quot;&quot;' data-label='null' data-options='&#91;&quot;0.1s&quot;&#93;' data-default-interval='&quot;0.1s&quot;'></marimo-refresh></marimo-ui-element></div></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "50c84b14bb1eddf2a76a87b5443c367a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "e2d2f994bbecc34b2d445c3f9bf98f76",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "dc043f1843c220489036728ccbb5861e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "72f643bb569699a460a9c1a6824af402",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: space-between;align-items: center;flex-wrap: nowrap;gap: 0.5rem'><div style='flex: 0'><marimo-ui-element object-id='aLJB-0' random-id='de761a60-a523-2f91-9c2b-447c0fecb09d'><marimo-switch data-initial-value='false' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003ePlay&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-disabled='false'></marimo-switch></marimo-ui-element></div><div style='flex: 1'><marimo-ui-element object-id='aLJB-2' random-id='e904816f-d2bd-81a7-90a5-71a6ae746342'><marimo-slider data-initial-value='1' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eTraining step&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='1' data-stop='1000' data-steps='&#91;&#93;' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='false' data-include-input='false' data-full-width='true'></marimo-slider></marimo-ui-element></div><div style='flex: 0'><marimo-ui-element object-id='aLJB-1' random-id='0dae418d-3d90-60d8-927a-de7829f3dd56'><marimo-refresh data-initial-value='&quot;&quot;' data-label='null' data-options='&#91;&quot;0.1s&quot;&#93;' data-default-interval='&quot;0.1s&quot;'></marimo-refresh></marimo-ui-element></div></div>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "7e509a2eccd0c60b00c6edec9b751b56",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "d6c19f826dbe6c1b5bb3a8ab456806cd",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "cb02f61cd7e402e9e5a8a31a28ff62d4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">how would you define that error?</span>\n<span class=\"paragraph\">Because marimo runs automatically, if you redefine the model above, the corresponding cells from below it will run automatically. Is that a bug? Or just something I'm not particularly used to... Probably the latter.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "fa57590d95cc6de3757cdc7621fdacf2",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "c6417e110683623def9dca9b26cef51d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"both-matrices\">Both matrices</h1>\n<span class=\"paragraph\">We've shown above that in this example, learning to epoch 140 with sgd gives us a partially optimized singular value for <marimo-tex class=\"arithmatex\">||(\\alpha_0||)</marimo-tex>. So what happens when we freeze the weights here?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "5d148e8aa7ee1684cd2d4634a7fb2fbc",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TXez",
+      "code_hash": "a0e73eb37857ee0894cf78c169752146",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dNNg",
+      "code_hash": "258614edada7848e89c5202068403c33",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "yCnT",
+      "code_hash": "4f3504c870a3bd822de4419c7ff38692",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wlCL",
+      "code_hash": "9cbdf17a682bc4d02c271db92666ab7f",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "kqZH",
+      "code_hash": null,
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

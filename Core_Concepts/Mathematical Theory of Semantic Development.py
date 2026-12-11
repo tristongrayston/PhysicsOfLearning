@@ -3,7 +3,7 @@
 # dependencies = [
 #     "flax>=0.12.12",
 #     "jax>=0.12.1",
-#     "marimo>=0.23.3",
+#     "marimo>=0.23.11",
 #     "matplotlib>=3.11.2",
 #     "networkx>=3.7",
 #     "numpy>=2.5.5",
@@ -31,15 +31,14 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # Introduction
+    ## Neural Networks Learn more Granular Concepts Sooner
 
     In our attempt to uncover a theory for learning mechanics, one particularly useful avenue might be to gather insight from solved solutions in simpler but adjacent examples. We might look at smaller networks and ask the question like: "When a simple model generalizes to perform well at a specific task, what specifically does it learn to garner insight for its solution?" Another way to ask this is, precicely how does a simple model understand the information that it's been given? And ajointly, how does that compare to the patterns we can analytically discover about a given data system?
 
 
     There's something important to note, the usage of neural networks traditionally is to approximate functions that you *can't* describe in closed form. In this case, we will be specifically deriving our data from a structure that has some determined form. Why is this okay? Because our interest in this topic isn't defined by our ability to model the input output map, but rather understanding the process of that modelling. Given that we are learning something that has a distinct solution, we now have the ability to compare our approximated model directly to the answer. In this case, we formulate the interesting result that our approximate solution is exact in the limit. That the statistics of the data is learned exactly, and the time to learn those statistics can be modelled exactly as well.
 
-    ## What does this mean for future learning?
-    The paper showcases exact solutions for a simplified problem, a problem we can describe analytically.
+    {Modify this so it fits more cleanly into our idea}
     """)
     return
 
@@ -90,8 +89,6 @@ def _(jnp):
 def _(mo):
     mo.md(r"""
     This binary tree can provide a simple structure to how we generate data. Consider the following flowchart:
-
-     insert image here
 
     In the case of the photo, we have a distinction between the vertex's and leafs that are exactly that the leafs are categorizations, and the vertices are qualifying questions. In our case, you can imagine the population of the graph in a way that provides a similar chart. The top vertex akin to the question: "Is it an animal or a plant? Go right if yes, go left if no." We continue like that until we get to the leafs, which effectively states the feature similar to "You are an australian magpie."
 
@@ -177,261 +174,6 @@ def _(S, Vh, adj_mat_Y, fig, jnp, plt):
 def _(mo):
     mo.md(r"""
  
-    """)
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    # Model and Training
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    Given that we have various statistics on the data, what does the model learn exactly?
-
-    We claim that the model ($y = W_2W_1x$) learns exactly the singular value decomposition of the input-output kernel we've calculated above.
-
-    First off, we assume that the model has no bias weights, so in the traditional linear setting we let $b=0$, and $y = Wx$. We define two weight matrices, $W_1 = N_2 \times N_1$ and $W_2 = N_3 \times N_2$. We define the error of our neural network as standard L2 loss:
-
-    $$error = \mathcal{L}(W_1, W_2) = ||y^i - \hat{y}^i||^2$$
-
-    How do our weights change w.r.t. loss? We consider:
-
-    $$
-    \triangle W_2 = W_2 - \lambda \mathcal{L}(W_1, W_2) \quad \triangle W_1 = W_1 - \lambda \mathcal{L}(W_1, W_2)
-    $$
-
-
-    Each time batch $i$ is presented, gradient descent with learning rate $\lambda$ updates the weights as
-
-    $$
-    W_1^{(k+1)} = W_1^{(k)} - \lambda \frac{\partial \mathcal{L}^i}{\partial W_1}, \qquad
-    W_2^{(k+1)} = W_2^{(k)} - \lambda \frac{\partial \mathcal{L}^i}{\partial W_2},
-    $$
-
-    ## Per-example updates (Eq. 1)
-
-    $$
-    \Delta W_1 = \lambda\, W_2^\top \left(y^i - \hat{y}^i\right)(x^i)^\top, \qquad
-    \Delta W_2 = \lambda \left(y^i - \hat{y}^i\right)(h^i)^\top, \qquad h^i = W_1 x^i
-    $$
-
-    ## Epoch update for $W_2$ (Eq. 3)
-
-    Define $\Delta W_2^{(t)} = W_2^{(t+1)} - W_2^{(t)}$. Assuming gradual learning ($\lambda \ll 1$), the weights are approximately constant within epoch $t$, so $W_j^{[i]} \approx W_j^{(t)}$:
-
-    $$
-    \begin{aligned}
-    \Delta W_2^{(t)}
-    &\approx \lambda \sum_{i=1}^{P} \left(y^i - \hat{y}^i\right)\left(W_1^{(t)} x^i\right)^\top
-    = \lambda \sum_{i=1}^{P} \left(y^i - \hat{y}^i\right)(x^i)^\top W_1^{(t)\top} \\[4pt]
-    &= \lambda \sum_{i=1}^{P} \left[\, y^i (x^i)^\top W_1^{(t)\top} - W_2^{(t)} W_1^{(t)} x^i (x^i)^\top W_1^{(t)\top} \right] \\[4pt]
-    &= \lambda \left( P \left[\frac{1}{P}\sum_{i=1}^{P} y^i (x^i)^\top\right] - W_2^{(t)} W_1^{(t)}\, P \left[\frac{1}{P}\sum_{i=1}^{P} x^i (x^i)^\top\right] \right) W_1^{(t)\top} \\[4pt]
-    &= \lambda P \left( \Sigma^{yx} - W_2^{(t)} W_1^{(t)} \Sigma^{xx} \right) W_1^{(t)\top}
-    \end{aligned}
-    $$
-
-    ## Epoch update for $W_1$ (Eq. 2)
-
-    $$
-    \begin{aligned}
-    \Delta W_1^{(t)}
-    &\approx \lambda \sum_{i=1}^{P} W_2^{(t)\top} \left(y^i - \hat{y}^i\right)(x^i)^\top \\[4pt]
-    &= \lambda\, W_2^{(t)\top} \sum_{i=1}^{P} \left[\, y^i (x^i)^\top - W_2^{(t)} W_1^{(t)} x^i (x^i)^\top \right] \\[4pt]
-    &= \lambda\, W_2^{(t)\top} \left( P \left[\frac{1}{P}\sum_{i=1}^{P} y^i (x^i)^\top\right] - W_2^{(t)} W_1^{(t)}\, P \left[\frac{1}{P}\sum_{i=1}^{P} x^i (x^i)^\top\right] \right) \\[4pt]
-    &= \lambda P\, W_2^{(t)\top} \left( \Sigma^{yx} - W_2^{(t)} W_1^{(t)} \Sigma^{xx} \right)
-    \end{aligned}
-    $$
-
-    where
-
-    $$
-    \Sigma^{yx} = \frac{1}{P}\sum_{i=1}^{P} y^i (x^i)^\top = \mathbb{E}[yx^\top], \qquad
-    \Sigma^{xx} = \frac{1}{P}\sum_{i=1}^{P} x^i (x^i)^\top = \mathbb{E}[xx^\top].
-    $$
-
-    ## Continuum limit
-
-    Let $t$ count epochs and set $\tau = \frac{1}{P\lambda}$. For small $\lambda$, $\Delta W^{(t)} \approx \frac{d}{dt}W$, which gives
-
-    $$
-    \tau \frac{d}{dt} W_1 = W_2^\top \left( \Sigma^{yx} - W_2 W_1 \Sigma^{xx} \right), \tag{2}
-    $$
-
-    $$
-    \tau \frac{d}{dt} W_2 = \left( \Sigma^{yx} - W_2 W_1 \Sigma^{xx} \right) W_1^\top. \tag{3}
-    $$
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    So where does this leave us? Note that the input-input kernel $\sum^{xx}$ is just $I$. Intuitively, this is because all of our inputs are one-hot encoded, so there is no similarity between our inputs whatsoever. With $W_1, W_2$ being constant (or more specifically determined before the current update step **better way to verbalize this?** ) our loss depends entirely on our input-output kernel. Through this, we can see broadly that we reach critical points when $\sum^{yx} = W_2W_1$. But we can go one step further.
-
-    We produce a SVD on our input-output kernel. $\Sigma^{yx} = USV^\top$
-
-    Note that both U and V are orthogonal, so $U^\top U = I$ and $V^\top V = I$, and let $R$ be an arbitrary orthogonal matrix ($R^\top R = I$). We then reparametrize our weight matrices in the following way:
-
-    $$
-    \bar{W}_1(t) = R^\top W_1(t)\, V, \qquad \bar{W}_2(t) = U^\top W_2(t)\, R,
-    $$
-
-    so that
-
-    $$
-    W_1(t) = R\, \bar{W}_1(t)\, V^\top, \qquad W_2(t) = U\, \bar{W}_2(t)\, R^\top,
-    $$
-
-    and the input-output map is $W_2W_1 = U\bar{W}_2 R^\top R\, \bar{W}_1 V^\top = U\bar{W}_2\bar{W}_1V^\top$.
-
-    Substituting into Eq. 2, and using $W_2^\top = R\,\bar{W}_2^\top U^\top$:
-
-    $$
-    \begin{aligned}
-    \tau \frac{d}{dt}\left(R\,\bar{W}_1 V^\top\right) &= \left(R\,\bar{W}_2^\top U^\top\right)\left(\Sigma^{yx} - U\bar{W}_2\bar{W}_1V^\top \Sigma^{xx}\right) \\[4pt]
-    \tau \frac{d}{dt}\bar{W}_1 &= \bar{W}_2^\top U^\top\left(USV^\top - U\bar{W}_2\bar{W}_1V^\top\right)V
-    \qquad \left(\text{multiply by } R^\top \text{ on the left, } V \text{ on the right}\right) \\[4pt]
-    &= \bar{W}_2^\top\left(S - \bar{W}_2\bar{W}_1\right).
-    \end{aligned}
-    $$
-
-    Substituting into Eq. 3, and using $W_1^\top = V\,\bar{W}_1^\top R^\top$:
-
-    $$
-    \begin{aligned}
-    \tau \frac{d}{dt}\left(U\bar{W}_2R^\top\right) &= \left(\Sigma^{yx} - U\bar{W}_2\bar{W}_1V^\top\Sigma^{xx}\right)V\,\bar{W}_1^\top R^\top \\[4pt]
-    \tau \frac{d}{dt}\bar{W}_2 &= U^\top\left(USV^\top - U\bar{W}_2\bar{W}_1V^\top\right)V\,\bar{W}_1^\top
-    \qquad \left(\text{multiply by } U^\top \text{ on the left, } R \text{ on the right}\right) \\[4pt]
-    &= \left(S - \bar{W}_2\bar{W}_1\right)\bar{W}_1^\top.
-    \end{aligned}
-    $$
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    Since $S$ is diagonal, if $\bar{W}_1$ and $\bar{W}_2$ are also diagonal then the modes decouple. Let
-
-    $$
-    c_\alpha = \left(\bar{W}_1\right)_{\alpha\alpha}, \qquad d_\alpha = \left(\bar{W}_2\right)_{\alpha\alpha}, \qquad \alpha = 1, \dots, N_1 .
-    $$
-
-    Then
-
-    $$
-    \tau \frac{d}{dt}c_\alpha = d_\alpha\left(s_\alpha - d_\alpha c_\alpha\right), \qquad
-    \tau \frac{d}{dt}d_\alpha = c_\alpha\left(s_\alpha - d_\alpha c_\alpha\right).
-    $$
-
-    The assumption that $\bar{W}_1$ and $\bar{W}_2$ are diagonal restricts the solution to a subset of initial conditions. It turns out this assumption is not as strong as it may sound, we'll come back here.
-
-    For small initial weights the two layers are approximately balanced, $c_\alpha \approx d_\alpha$. Define the mode strength $a_\alpha = c_\alpha d_\alpha$. By the product rule,
-
-    $$
-    \begin{aligned}
-    \tau \frac{d}{dt}a_\alpha &= c_\alpha\left(\tau\frac{d}{dt}d_\alpha\right) + \left(\tau\frac{d}{dt}c_\alpha\right)d_\alpha \\[4pt]
-    &= c_\alpha\, c_\alpha\left(s_\alpha - d_\alpha c_\alpha\right) + d_\alpha\, d_\alpha\left(s_\alpha - d_\alpha c_\alpha\right) \\[4pt]
-    &= \left(c_\alpha^2 + d_\alpha^2\right)\left(s_\alpha - a_\alpha\right) \\[4pt]
-    &= 2a_\alpha\left(s_\alpha - a_\alpha\right) \qquad \left(c_\alpha = d_\alpha \Rightarrow c_\alpha^2 = d_\alpha^2 = a_\alpha\right).
-    \end{aligned}
-    $$
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    A separable differential equation has the form $\frac{dy}{dx} = g(x)\,h(y)$, which rearranges to $\frac{dy}{h(y)} = g(x)\,dx$. Dropping the index $\alpha$:
-
-    $$
-    \tau\frac{da}{dt} = 2a(s - a)
-    \quad\Longrightarrow\quad
-    \frac{da}{a(s - a)} = \frac{2}{\tau}\,dt
-    \quad\Longrightarrow\quad
-    \int_{a^0}^{a^f}\frac{da}{a(s - a)} = \frac{2}{\tau}\,t .
-    $$
-
-    A quick reminder of partial fractions:
-
-    $$
-    \frac{1}{a(s - a)} = \frac{A}{a} + \frac{B}{s - a}
-    \quad\Longrightarrow\quad
-    1 = A(s - a) + Ba .
-    $$
-
-    At $a = 0$: $1 = As$, so $A = \tfrac{1}{s}$. At $a = s$: $1 = Bs$, so $B = \tfrac{1}{s}$.
-
-    $$
-    \int_{a^0}^{a^f}\left(\frac{1}{s\,a} + \frac{1}{s(s - a)}\right)da
-    = \frac{1}{s}\Big[\ln a - \ln(s - a)\Big]_{a^0}^{a^f}
-    = \frac{1}{s}\left[\ln\frac{a}{s - a}\right]_{a^0}^{a^f}
-    = \frac{1}{s}\ln\frac{a^f\left(s - a^0\right)}{a^0\left(s - a^f\right)} .
-    $$
-
-    Setting this equal to $\frac{2}{\tau}t$ gives the time to travel from $a^0$ to $a^f$:
-
-    $$
-    t = \frac{\tau}{2s}\ln\frac{a^f\left(s - a^0\right)}{a^0\left(s - a^f\right)} .
-    $$
-
-    Now we can solve for our final learned values $\alpha^f$
-
-    Solving for $a^f$:
-
-    $$
-    \begin{aligned}
-    e^{2st/\tau} &= \frac{a^f\left(s - a^0\right)}{a^0\left(s - a^f\right)} \\[4pt]
-    a^0 s\, e^{2st/\tau} - a^0 a^f e^{2st/\tau} &= a^f\left(s - a^0\right) \\[4pt]
-    a^0 s\, e^{2st/\tau} &= a^f\left(s - a^0 + a^0 e^{2st/\tau}\right) \\[4pt]
-    a^f &= \frac{a^0 s\, e^{2st/\tau}}{s - a^0 + a^0 e^{2st/\tau}} .
-    \end{aligned}
-    $$
-
-    Dividing numerator and denominator by $a^0$ and restoring the index:
-
-    $$
-    a_\alpha(t) = \frac{s_\alpha\, e^{2s_\alpha t/\tau}}{e^{2s_\alpha t/\tau} - 1 + s_\alpha/a_\alpha^0} .
-    $$
-
-    Then we note that as $t \to \infty$ the exponential terms dominate and more or less cancel, so $\lim_{t \to \inf} a_\alpha(t) = s_\alpha$.
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    We group our learned mode strengths into the diagonal matrix $A(t)$ with $A_{\alpha\alpha} = a_\alpha(t)$, so that $A(t) = \bar{W}_2\bar{W}_1$. Then
-
-    $$
-    W_2(t)W_1(t) = U\bar{W}_2R^\top R\,\bar{W}_1V^\top = U A(t)\, V^\top .
-    $$
-
-    The network shares the singular vectors of $\Sigma^{yx}$, and its effective singular values $a_\alpha(t)$ rise sigmoidally to $s_\alpha$.
-
-    ## Assumptions
-
-    1. $\lambda \ll 1$ .
-    2. $\Sigma^{xx} = I$.
-    3. $\bar{W}_1(0)$ and $\bar{W}_2(0)$ diagonal.
-    4. $c_\alpha = d_\alpha$.
-
-    Assumptions 3 and 4 are primarily for mathematical convenience, but it turns out these restrictions aren't as strong as they may seem. In practice, we can say $\bar{W}_1(0) \sim \mathcal{N}(0, \sigma^2)$ and $\bar{W}_2(0) \sim \mathcal{N}(0, \tau^2)$ where $\sigma^2, \tau^2 \ll 1$. This works because the off-diagonal elements are approximately 0 and the diagonal elements are approximately equal.
-
-    The calculation above for $s_\alpha$ corresponds to exact values learned in the limit, but will we be able to guess we'll be close within some finite time? To make things easier, we can calculate $|a_\alpha - s_\alpha| < a_0$. Remember $a_0 = c_0b_0$, so $a_0$ should be some very small value. Then we see that:
-
-    $$t(s) = \frac{\tau}{2s}\ln\frac{a^f\left(s - a^0\right)}{a^0\left(s - a^f\right)} = \frac{\tau}{2s}\ln\frac{\left(s - a^0\right)\left(s - a^0\right)}{a^0\left(s - \left(s - a^0\right)\right)}$$
-    $$= \frac{\tau}{2s}\ln\frac{(s - a^0)^2}{(a^0)^2} = \frac{\tau}{s}\ln\frac{(s - a^0)}{a^0}$$
     """)
     return
 
