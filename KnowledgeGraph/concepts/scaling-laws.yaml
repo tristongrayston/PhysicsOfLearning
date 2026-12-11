@@ -14,7 +14,6 @@ prerequisites:
     reason: Experiments train neural networks of varying size.
 content:
   notebook: ../Week8_9/Scaling Laws.py
-  export: static
 goals:
   - Fit a scaling exponent from a loss-vs-parameters sweep
   - Explain the quantization model of neural scaling

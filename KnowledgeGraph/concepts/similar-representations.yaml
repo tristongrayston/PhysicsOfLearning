@@ -1,0 +1,27 @@
+id: similar-representations
+title: Similar Representations Across Networks
+summary: Do independently trained networks converge to the same internal representation? Tests the platonic representation hypothesis by comparing hidden layers with CKA and linear maps, starting from networks that memorize random labels.
+tags: [course, representations]
+prerequisites:
+  - id: neural-network-basics
+    type: hard
+    reason: The experiments train and compare one-hidden-layer networks.
+  - id: linear-algebra
+    type: hard
+    reason: CKA and linear maps between hidden layers are linear-algebraic comparisons.
+  - id: generalization
+    type: soft
+    reason: Starts from networks that memorize random labels (Zhang et al.).
+content:
+  notebook: ../Week12_13/Similar_Representations.py
+goals:
+  - State the platonic representation hypothesis
+  - Compare two networks' representations with linear CKA and a fitted linear map
+  - Explain why networks that fit the same data can still represent it differently
+resources:
+  - title: Huh et al. (2024) — The Platonic Representation Hypothesis
+    url: https://arxiv.org/abs/2405.07987
+  - title: Kornblith et al. (2019) — Similarity of Neural Network Representations Revisited
+    url: https://arxiv.org/abs/1905.00414
+  - title: Zhang et al. (2017) — Understanding Deep Learning Requires Rethinking Generalization
+    url: https://arxiv.org/abs/1611.03530

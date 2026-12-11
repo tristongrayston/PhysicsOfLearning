@@ -93,11 +93,12 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
   background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px;
 }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
-.sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.sw { width: 16px; height: 10px; border-radius: 5px; display: inline-block; }
 .sw-course { background: var(--c-course); }
 .sw-math { background: var(--c-math); }
 .sw-physics { background: var(--c-physics); }
 .sw-ml { background: var(--c-ml); }
+.sw-nb { background: var(--c-course); box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--c-course); margin: 0 2px; }
 .ln { width: 20px; height: 0; display: inline-block; border-top: 2px solid var(--edge); }
 .ln-soft { border-top-style: dashed; }
 

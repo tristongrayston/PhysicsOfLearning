@@ -17,7 +17,6 @@ prerequisites:
     reason: Deep linear networks give a solvable example of rich dynamics.
 content:
   notebook: ../Week6_7/Limits_of_Learning.py
-  export: static
 goals:
   - Explain how the scale factor $\alpha$ controls lazy vs rich training
 resources:

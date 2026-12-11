@@ -95,27 +95,41 @@ if (typeof document !== "undefined") {
     return "other";
   };
 
+  const nodeScale = (n) => Math.max(0.6, Math.min(Number(n.data("size")) || 1, 3));
+
   function buildStyle() {
     return [
       {
+        // Pill-shaped nodes; `size` (from build.py: connections, notebook bump, or YAML override) scales them.
         selector: "node",
         style: {
           label: "data(label)",
           "background-color": (n) => css(`--c-${n.data("group")}`),
           color: css("--node-text"),
-          "font-size": 12,
+          "font-size": (n) => Math.round(12 + 2.5 * (nodeScale(n) - 1)),
           "font-weight": 600,
           "text-wrap": "wrap",
-          "text-max-width": 130,
+          "text-max-width": (n) => 118 * nodeScale(n),
           "text-valign": "center",
           "text-halign": "center",
           shape: "round-rectangle",
-          width: 150,
-          height: (n) => n.data("group") === "course" ? 56 : 44,
+          width: (n) => 150 * nodeScale(n),
+          height: (n) => 44 * Math.sqrt(nodeScale(n)) + 8,
+          "corner-radius": (n) => (44 * Math.sqrt(nodeScale(n)) + 8) / 2,
           padding: 6,
           "border-width": 0,
           "transition-property": "opacity, border-width",
           "transition-duration": "150ms",
+        },
+      },
+      {
+        // Notebook concepts get a thin outer ring so they read as "runnable".
+        selector: "node[?notebook]",
+        style: {
+          "outline-width": 2,
+          "outline-offset": 2,
+          "outline-color": (n) => css(`--c-${n.data("group")}`),
+          "outline-opacity": 0.9,
         },
       },
       {
@@ -142,11 +156,13 @@ if (typeof document !== "undefined") {
   const cy = cytoscape({
     container: $("#cy"),
     elements: [
-      ...data.nodes.map((n) => ({ data: { id: n.id, label: n.title, group: groupOf(n) } })),
+      ...data.nodes.map((n) => ({
+        data: { id: n.id, label: n.title, group: groupOf(n), size: n.size ?? 1, notebook: n.kind === "notebook" },
+      })),
       ...data.edges.map((e, i) => ({ data: { id: `e${i}`, source: e.source, target: e.target, type: e.type } })),
     ],
     style: buildStyle(),
-    layout: { name: "dagre", rankDir: "TB", nodeSep: 30, rankSep: 70, edgeSep: 10 },
+    layout: { name: "dagre", rankDir: "TB", nodeSep: 40, rankSep: 85, edgeSep: 12 },
     minZoom: 0.2,
     maxZoom: 2.5,
     wheelSensitivity: 0.3,
@@ -185,7 +201,7 @@ if (typeof document !== "undefined") {
       ? `<ul>${list.map((p) => `<li>${conceptLink(p.id)} <span class="edge-type">${p.type === "hard" ? "required" : "helpful"}</span>${p.reason ? `<span class="reason">${esc(p.reason)}</span>` : ""}</li>`).join("")}</ul>`
       : `<p class="muted">None</p>`;
 
-    const openLabel = n.kind === "notebook" ? "Open notebook" : "Read page";
+    const openLabel = n.host === "molab" ? "Open in molab" : n.kind === "notebook" ? "Open notebook" : "Read page";
     $("#details").innerHTML = `
       <h2>${esc(n.title)}</h2>
       <div class="tags">${n.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>

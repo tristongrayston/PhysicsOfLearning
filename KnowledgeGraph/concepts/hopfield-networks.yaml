@@ -14,7 +14,6 @@ prerequisites:
     reason: Capacity analysis borrows from spin-glass physics.
 content:
   notebook: ../Week2_3/Hopfield_Networks.py
-  export: wasm
 goals:
   - Derive the Hebbian storage rule $W = \frac1N\sum_\mu \xi^\mu {\xi^\mu}^\top$
   - Explain why stored patterns are stable fixed points

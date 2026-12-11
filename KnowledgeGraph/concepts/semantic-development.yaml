@@ -14,7 +14,6 @@ prerequisites:
     reason: The model is a two-layer linear network.
 content:
   notebook: ../Week4_5/Mathematical Theory of Semantic Development.py
-  export: static
 goals:
   - Derive the per-mode sigmoidal learning curves
   - Explain stage-like (coarse-to-fine) semantic learning

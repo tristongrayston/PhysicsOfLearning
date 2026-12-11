@@ -1,7 +1,7 @@
 {
   "version": "1",
   "metadata": {
-    "marimo_version": "0.25.2",
+    "marimo_version": "0.26.1",
     "script_metadata_hash": "61feb3b025ec11dc47d0e12b9b2a0c22"
   },
   "cells": [
@@ -37,17 +37,21 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "No module named 'numpy'",
-          "traceback": null
+          "ename": "ModuleNotFoundError",
+          "evalue": "No module named 'numpy'. Did you mean: 'runpy'?",
+          "traceback": [
+            "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_13099/__marimo__cell_vblA_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">numpy</span><span class=\"w\"> </span><span class=\"k\">as</span><span class=\"w\"> </span><span class=\"nn\">np</span>\n<span class=\"gr\">ModuleNotFoundError</span>: <span class=\"n\">No module named 'numpy'. Did you mean: 'runpy'?</span>\n</pre></div>\n</span>"
+          ],
+          "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import make_blobs\nfrom sklearn.linear_model import LinearRegression, SGDClassifier\nfrom sklearn.svm import LinearSVC\nfrom sklearn.metrics import log_loss, accuracy_score\n\n_centers = [[-1.5, -1.5], [1.5, 1.5]]\nX, y = make_blobs(n_samples=200, centers=_centers, cluster_std=0.7, random_state=0)\n# Fresh draw from the same distribution P; this stands in for population risk R(f)\nX_test, y_test = make_blobs(n_samples=1000, centers=_centers, cluster_std=0.7, random_state=1)\n# A near hard-margin linear SVM reaches 100% train accuracy only if the data is separable\n_svm = LinearSVC(C=1e4, max_iter=100_000).fit(X, y)\nseparable = _svm.score(X, y) == 1.0"
         }
       ],
       "console": [
         {
           "type": "stream",
           "name": "stderr",
-          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_21798/__marimo__cell_vblA_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">numpy</span><span class=\"w\"> </span><span class=\"k\">as</span><span class=\"w\"> </span><span class=\"nn\">np</span>\n<span class=\"gr\">ModuleNotFoundError</span>: <span class=\"n\">No module named 'numpy'</span>\n</pre></div>\n</span>",
-          "mimetype": "application/vnd.marimo+traceback"
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_13099/__marimo__cell_vblA_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">numpy</span><span class=\"w\"> </span><span class=\"k\">as</span><span class=\"w\"> </span><span class=\"nn\">np</span>\n<span class=\"gr\">ModuleNotFoundError</span>: <span class=\"n\">No module named 'numpy'. Did you mean: 'runpy'?</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback",
+          "code": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import make_blobs\nfrom sklearn.linear_model import LinearRegression, SGDClassifier\nfrom sklearn.svm import LinearSVC\nfrom sklearn.metrics import log_loss, accuracy_score\n\n_centers = [[-1.5, -1.5], [1.5, 1.5]]\nX, y = make_blobs(n_samples=200, centers=_centers, cluster_std=0.7, random_state=0)\n# Fresh draw from the same distribution P; this stands in for population risk R(f)\nX_test, y_test = make_blobs(n_samples=1000, centers=_centers, cluster_std=0.7, random_state=1)\n# A near hard-margin linear SVM reaches 100% train accuracy only if the data is separable\n_svm = LinearSVC(C=1e4, max_iter=100_000).fit(X, y)\nseparable = _svm.score(X, y) == 1.0"
         }
       ]
     },
@@ -57,9 +61,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
+          "ename": "Ancestor raised",
           "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
-          "traceback": null
+          "traceback": [],
+          "code": "# Regress on targets in {-1,+1}, threshold at 0. No iterative training.\nols = LinearRegression().fit(X, 2 * y - 1)\nols_w, ols_b = ols.coef_, ols.intercept_\nols_acc = accuracy_score(y, (ols.predict(X) > 0).astype(int))"
         }
       ],
       "console": []
@@ -71,7 +76,7 @@
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='lEQa-0' random-id='8ad30de6-7a8e-fc03-2b95-1caf867e90d2'><marimo-dropdown data-initial-value='[&quot;0.01&quot;]' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eSGD learning rate (eta0)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='[&quot;0.002&quot;,&quot;0.01&quot;,&quot;0.05&quot;]' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='lEQa-0' random-id='c68e4f8a-bfc8-b6bb-123f-3b372901611a'><marimo-dropdown data-initial-value='&#91;&quot;0.01&quot;&#93;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eSGD learning rate (eta0)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;0.002&quot;,&quot;0.01&quot;,&quot;0.05&quot;&#93;' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element>"
           }
         }
       ],
@@ -83,9 +88,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
+          "ename": "Ancestor raised",
           "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
-          "traceback": null
+          "traceback": [],
+          "code": "_rng = np.random.default_rng(0)\n_clf = SGDClassifier(\n    loss=\"log_loss\", learning_rate=\"constant\", eta0=lr.value,\n    alpha=0.0, random_state=0,\n)\n# partial_fit has no coef_init: allocate coef_ with one sample, then overwrite\n_clf.partial_fit(X[:1], y[:1], classes=np.array([0, 1]))\n_clf.coef_ = np.array([[2.0, -2.0]])   # boundary roughly orthogonal to the correct one\n_clf.intercept_ = np.array([1.0])\n\ndef _record():\n    history.append((\n        _clf.coef_[0].copy(), _clf.intercept_[0],\n        log_loss(y, _clf.predict_proba(X)),\n        accuracy_score(y, _clf.predict(X)),\n        log_loss(y_test, _clf.predict_proba(X_test)),   # new\n    ))\n\n_batch, _epochs = 10, 30\nhistory = []  # step 0 = the bad initialization\n_record()\nfor _ in range(_epochs):\n    _idx = _rng.permutation(len(X))\n    for _s in range(0, len(X), _batch):\n        _bi = _idx[_s:_s + _batch]\n        _clf.partial_fit(X[_bi], y[_bi])\n        _record()"
         }
       ],
       "console": []
@@ -110,7 +116,7 @@
         {
           "type": "data",
           "data": {
-            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='SFPL-0' random-id='95c285f6-678c-eb48-93fc-9d0114f7a529'><marimo-button data-initial-value='0' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003e\u25b6 Play / \u23f8 Pause&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-kind='&quot;neutral&quot;' data-disabled='false' data-full-width='false'></marimo-button></marimo-ui-element><marimo-ui-element object-id='SFPL-1' random-id='c7ee7d16-3c4a-2aa4-4a6f-6d58db1e16bf'><marimo-refresh data-initial-value='&quot;&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eframe interval (s)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='[0.1,0.25]' data-default-interval='0.1'></marimo-refresh></marimo-ui-element><marimo-ui-element object-id='SFPL-2' random-id='07d4b536-81f8-a56b-1f5a-0192c29a7cf7'><marimo-dropdown data-initial-value='[&quot;5&quot;]' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003esteps per frame&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='[&quot;1&quot;,&quot;5&quot;,&quot;10&quot;]' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element></div>"
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='SFPL-0' random-id='42673b90-ad53-0b36-bf28-d9ce44aa46db'><marimo-button data-initial-value='0' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003e\u25b6 Play / \u23f8 Pause&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-kind='&quot;neutral&quot;' data-disabled='false' data-full-width='false'></marimo-button></marimo-ui-element><marimo-ui-element object-id='SFPL-1' random-id='39411874-912e-237b-c624-d0544fce92b7'><marimo-refresh data-initial-value='&quot;&quot;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eframe interval (s)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;0.1,0.25&#93;' data-default-interval='0.1'></marimo-refresh></marimo-ui-element><marimo-ui-element object-id='SFPL-2' random-id='509eda96-d820-efb6-b2ec-dfe382311459'><marimo-dropdown data-initial-value='&#91;&quot;5&quot;&#93;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003esteps per frame&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;1&quot;,&quot;5&quot;,&quot;10&quot;&#93;' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element></div>"
           }
         }
       ],
@@ -122,9 +128,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
+          "ename": "Ancestor raised",
           "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
-          "traceback": null
+          "traceback": [],
+          "code": "step = mo.ui.slider(\n    0, len(history) - 1, value=get_step(), step=1,\n    label=\"SGD step\", full_width=True, on_change=set_step,\n)\nstep"
         }
       ],
       "console": []
@@ -135,9 +142,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
+          "ename": "Ancestor raised",
           "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
-          "traceback": null
+          "traceback": [],
+          "code": "ticker  # referencing it makes this cell re-run on every tick\nif play.value:\n    set_step(lambda s: min(s + stride.value, len(history) - 1))"
         }
       ],
       "console": []
@@ -148,9 +156,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
+          "ename": "Ancestor raised",
           "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
-          "traceback": null
+          "traceback": [],
+          "code": "def _boundary(ax, w, b, **kw):\n    _xs = np.linspace(X[:, 0].min() - 1, X[:, 0].max() + 1, 2)\n    if abs(w[1]) > 1e-12:\n        ax.plot(_xs, -(w[0] * _xs + b) / w[1], **kw)\n    elif abs(w[0]) > 1e-12:\n        ax.axvline(-b / w[0], **kw)\n\n_w, _b, _loss, _acc, _tloss = history[step.value]\n_fig, (_ax1, _ax2) = plt.subplots(1, 2, figsize=(11, 4.5))\n\n_ax1.scatter(X[:, 0], X[:, 1], c=y, cmap=\"coolwarm\", edgecolor=\"k\", s=25)\n_boundary(_ax1, _w, _b, color=\"black\", lw=2,\n          label=f\"SGD logistic, step {step.value} (acc {_acc:.3f})\")\n_boundary(_ax1, ols_w, ols_b, color=\"green\", ls=\"--\", lw=1.5,\n          label=f\"OLS closed form (acc {ols_acc:.3f})\")\n_ax1.set_xlim(X[:, 0].min() - 1, X[:, 0].max() + 1)\n_ax1.set_ylim(X[:, 1].min() - 1, X[:, 1].max() + 1)\n_ax1.set_xlabel(\"$x_1$\"); _ax1.set_ylabel(\"$x_2$\")\n_ax1.legend(loc=\"upper left\", fontsize=8)\n_ax1.set_title(\"Decision boundary $w^\\\\top x + b = 0$\")\n\n_train = np.array([h[2] for h in history])\n_test = np.array([h[4] for h in history])\n_ax2.plot(_train, color=\"black\", label=\"train $\\\\hat R$\")\n_ax2.plot(_test, color=\"tab:blue\", label=\"test $\\\\approx R$\")\n_ax2.set_yscale(\"log\")\n_ax2.set_xlabel(\"SGD step\"); _ax2.set_ylabel(\"log-loss (log scale)\")\n# Gap can be negative -> separate linear axis\n_ax2g = _ax2.twinx()\n_ax2g.plot(_test - _train, color=\"tab:orange\", ls=\"--\", label=\"gap $R - \\\\hat R$\")\n_ax2g.axhline(0, color=\"tab:orange\", lw=0.5)\n_ax2g.set_ylabel(\"gap (linear)\", color=\"tab:orange\")\n_ax2.axvline(step.value, color=\"red\", ls=\":\")\n_h1, _l1 = _ax2.get_legend_handles_labels()\n_h2, _l2 = _ax2g.get_legend_handles_labels()\n_ax2.legend(_h1 + _h2, _l1 + _l2, fontsize=8, loc=\"upper right\")\n_ax2.set_title(f\"train {_loss:.4f} | test {_tloss:.4f} | gap {_tloss - _loss:+.4f}\")\nplt.tight_layout()\n_fig"
         }
       ],
       "console": []
@@ -278,17 +287,21 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
+          "ename": "ModuleNotFoundError",
           "evalue": "No module named 'jax'",
-          "traceback": null
+          "traceback": [
+            "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_13099/__marimo__cell_DnEU_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">jax</span>\n<span class=\"gr\">ModuleNotFoundError</span>: <span class=\"n\">No module named 'jax'</span>\n</pre></div>\n</span>"
+          ],
+          "code": "import jax\nimport jax.numpy as jnp\nimport optax\nfrom flax import nnx\n\ndef make_parity_tasks(key, n_tasks, n_bits, k):\n    # Each task gets its own fixed random subset of k task bits (no repeats within a subset)\n    _keys = jax.random.split(key, n_tasks)\n    return jax.vmap(lambda kk: jax.random.choice(kk, n_bits, (k,), replace=False))(_keys)\n\ndef zipf_probs(n_tasks, alpha):\n    # P(task i) \u221d i^-(alpha+1), i = 1..n_tasks\n    _p = jnp.arange(1, n_tasks + 1, dtype=jnp.float32) ** -(alpha + 1)\n    return _p / _p.sum()\n\ndef sample_parity_batch(key, subsets, probs, batch_size, n_bits, task_ids=None):\n    # Returns x = [one-hot control bits | random task bits], y = parity of the active task's subset\n    _n_tasks = subsets.shape[0]\n    _k_task, _k_bits = jax.random.split(key)\n    if task_ids is None:\n        task_ids = jax.random.choice(_k_task, _n_tasks, (batch_size,), p=probs)\n    _control = jax.nn.one_hot(task_ids, _n_tasks)\n    _bits = jax.random.bernoulli(_k_bits, 0.5, (batch_size, n_bits)).astype(jnp.int32)\n    _relevant = jnp.take_along_axis(_bits, subsets[task_ids], axis=1)\n    _y = _relevant.sum(axis=1) % 2\n    _x = jnp.concatenate([_control, _bits.astype(jnp.float32)], axis=1)\n    return _x, _y, task_ids"
         }
       ],
       "console": [
         {
           "type": "stream",
           "name": "stderr",
-          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_21798/__marimo__cell_DnEU_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">jax</span>\n<span class=\"gr\">ModuleNotFoundError</span>: <span class=\"n\">No module named 'jax'</span>\n</pre></div>\n</span>",
-          "mimetype": "application/vnd.marimo+traceback"
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_13099/__marimo__cell_DnEU_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">jax</span>\n<span class=\"gr\">ModuleNotFoundError</span>: <span class=\"n\">No module named 'jax'</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback",
+          "code": "import jax\nimport jax.numpy as jnp\nimport optax\nfrom flax import nnx\n\ndef make_parity_tasks(key, n_tasks, n_bits, k):\n    # Each task gets its own fixed random subset of k task bits (no repeats within a subset)\n    _keys = jax.random.split(key, n_tasks)\n    return jax.vmap(lambda kk: jax.random.choice(kk, n_bits, (k,), replace=False))(_keys)\n\ndef zipf_probs(n_tasks, alpha):\n    # P(task i) \u221d i^-(alpha+1), i = 1..n_tasks\n    _p = jnp.arange(1, n_tasks + 1, dtype=jnp.float32) ** -(alpha + 1)\n    return _p / _p.sum()\n\ndef sample_parity_batch(key, subsets, probs, batch_size, n_bits, task_ids=None):\n    # Returns x = [one-hot control bits | random task bits], y = parity of the active task's subset\n    _n_tasks = subsets.shape[0]\n    _k_task, _k_bits = jax.random.split(key)\n    if task_ids is None:\n        task_ids = jax.random.choice(_k_task, _n_tasks, (batch_size,), p=probs)\n    _control = jax.nn.one_hot(task_ids, _n_tasks)\n    _bits = jax.random.bernoulli(_k_bits, 0.5, (batch_size, n_bits)).astype(jnp.int32)\n    _relevant = jnp.take_along_axis(_bits, subsets[task_ids], axis=1)\n    _y = _relevant.sum(axis=1) % 2\n    _x = jnp.concatenate([_control, _bits.astype(jnp.float32)], axis=1)\n    return _x, _y, task_ids"
         }
       ]
     },
@@ -298,9 +311,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
+          "ename": "Ancestor raised",
           "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
-          "traceback": null
+          "traceback": [],
+          "code": "class ParityMLP(nnx.Module):\n    def __init__(self, d_in, width, rngs):\n        self.l1 = nnx.Linear(d_in, width, rngs=rngs)\n        self.l2 = nnx.Linear(width, 2, rngs=rngs)\n\n    def __call__(self, x):\n        return self.l2(nnx.relu(self.l1(x)))\n\ndef train_parity(width, n_steps, subsets, probs, n_bits, batch_size=2048, learning_rate=1e-3,\n                 seed=0, eval_every=500, n_eval_per_task=200):\n    \"\"\"Train one MLP on online samples. Returns (param count, per-task test loss every eval_every steps).\"\"\"\n    n_tasks = subsets.shape[0]\n    model = ParityMLP(n_tasks + n_bits, width, nnx.Rngs(seed))\n    graphdef, params = nnx.split(model, nnx.Param)\n    n_params = sum(p.size for p in jax.tree.leaves(params))\n    opt = optax.adam(learning_rate)\n    opt_state = opt.init(params)\n\n    def ce(params, x, y):\n        return optax.softmax_cross_entropy_with_integer_labels(nnx.merge(graphdef, params)(x), y)\n\n    def sgd_step(carry, key):\n        params, opt_state = carry\n        x, y, _ = sample_parity_batch(key, subsets, probs, batch_size, n_bits)\n        loss, grads = jax.value_and_grad(lambda p: ce(p, x, y).mean())(params)\n        updates, opt_state = opt.update(grads, opt_state, params)\n        return (optax.apply_updates(params, updates), opt_state), loss\n\n    # Fixed test set with an equal number of samples from every task, so rare tasks are measured too\n    eval_ids = jnp.repeat(jnp.arange(n_tasks), n_eval_per_task)\n    x_eval, y_eval, _ = sample_parity_batch(jax.random.PRNGKey(10_000 + seed), subsets, probs,\n                                            eval_ids.shape[0], n_bits, task_ids=eval_ids)\n\n    def per_task_loss(params):\n        return jax.ops.segment_sum(ce(params, x_eval, y_eval), eval_ids, n_tasks) / n_eval_per_task\n\n    def block(carry, key):\n        carry, _ = jax.lax.scan(sgd_step, carry, jax.random.split(key, eval_every))\n        return carry, per_task_loss(carry[0])\n\n    run = jax.jit(lambda c, k: jax.lax.scan(block, c, jax.random.split(k, n_steps // eval_every)))\n    _, curves = run((params, opt_state), jax.random.PRNGKey(seed + 1))\n    return n_params, curves  # curves: (n_steps // eval_every, n_tasks)"
         }
       ],
       "console": []
@@ -312,7 +326,7 @@
         {
           "type": "data",
           "data": {
-            "text/html": "<marimo-ui-element object-id='ecfG-0' random-id='85dc21e8-5776-fb54-d06c-9f8678893011'><marimo-button data-initial-value='0' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eRun width sweep (a few minutes on CPU)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-kind='&quot;neutral&quot;' data-disabled='false' data-full-width='false'></marimo-button></marimo-ui-element>"
+            "text/html": "<marimo-ui-element object-id='ecfG-0' random-id='5ecbb308-beb0-8fcc-22f3-1f5f7c81c715'><marimo-button data-initial-value='0' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eRun width sweep (a few minutes on CPU)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-kind='&quot;neutral&quot;' data-disabled='false' data-full-width='false'></marimo-button></marimo-ui-element>"
           }
         }
       ],
@@ -324,9 +338,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
+          "ename": "Ancestor raised",
           "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
-          "traceback": null
+          "traceback": [],
+          "code": "mo.stop(not run_parity.value, mo.md(\"*Press the button to train the sweep.*\"))\n\nn_tasks, n_bits, k_sparse, zipf_alpha = 100, 50, 3, 0.4\nwidths = [16, 32, 64, 128, 256]\nn_train_steps, eval_every = 20_000, 500\n\nsubsets = make_parity_tasks(jax.random.PRNGKey(0), n_tasks, n_bits, k_sparse)\ntask_probs = np.asarray(zipf_probs(n_tasks, zipf_alpha))\n\nsweep = []\nfor _w in mo.status.progress_bar(widths, title=\"Training widths\"):\n    _n_params, _curves = train_parity(_w, n_train_steps, subsets, task_probs, n_bits, eval_every=eval_every)\n    _curves = np.asarray(_curves)\n    sweep.append(dict(\n        width=_w,\n        n_params=_n_params,\n        curves=_curves,\n        # Expected loss on the training distribution = Zipf-weighted average of per-task losses\n        mean_loss=float(_curves[-1] @ task_probs),\n        n_learned=int((_curves[-1] < 0.1).sum()),\n    ))"
         }
       ],
       "console": []
@@ -337,9 +352,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
+          "ename": "Ancestor raised",
           "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
-          "traceback": null
+          "traceback": [],
+          "code": "_fig, (_ax1, _ax2, _ax3) = plt.subplots(1, 3, figsize=(16, 4.5))\n\n# 1. Scaling: Zipf-weighted test loss vs parameter count\n_N = np.array([r[\"n_params\"] for r in sweep])\n_L = np.array([r[\"mean_loss\"] for r in sweep])\n_slope, _icpt = np.polyfit(np.log(_N), np.log(_L), 1)\n_ax1.loglog(_N, _L, \"o-\", label=\"MLP width sweep\")\n_ax1.loglog(_N, np.exp(_icpt) * _N ** _slope, \"k--\", alpha=0.6,\n            label=f\"fit: $L \\\\propto N^{{{_slope:.2f}}}$\")\n_ax1.set(xlabel=\"parameters $N$\", ylabel=\"mean test loss\", title=f\"Loss vs $N$ (Zipf $\\\\alpha$={zipf_alpha})\")\n_ax1.legend()\n\n# 2. Quanta: final loss on each subtask, ordered by frequency\nfor _r in sweep:\n    _ax2.bar(np.arange(1, 15), _r[\"curves\"][-1][0:14], label=f\"width {_r['width']} ({_r['n_learned']} learned)\")\n_ax2.set(xlabel=\"subtask rank (1 = most frequent)\", ylabel=\"final test loss\",\n         title=\"Which subtasks each width has learned\")\n_ax2.axhline(np.log(2), color=\"gray\", ls=\":\", label=\"chance (ln 2)\")\n_ax2.legend(fontsize=8)\n\n# 3. Learning curves for the widest model: each subtask drops suddenly, in frequency order\n_r = sweep[-1]\n_steps = eval_every * np.arange(1, _r[\"curves\"].shape[0] + 1)\n_cmap = plt.get_cmap(\"viridis\")\nfor _i in range(15):\n    _ax3.plot(_steps, _r[\"curves\"][:, _i], color=_cmap(_i / 12), label=f\"task {_i + 1}\" if _i % 3 == 0 else None)\n_ax3.set(xlabel=\"training step\", ylabel=\"test loss\", title=f\"Per-subtask learning curves (width {_r['width']})\")\n_ax3.legend(fontsize=8)\n\nplt.tight_layout()\n_fig"
         }
       ],
       "console": []
@@ -389,9 +405,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
+          "ename": "Ancestor raised",
           "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
-          "traceback": null
+          "traceback": [],
+          "code": "def _spread_bias(key, shape, dtype=jnp.float32):\n    return jax.random.uniform(key, shape, dtype, -1.0, 1.0)\n\nclass DeepMLP(nnx.Module):\n    \"\"\"ReLU MLP with scalar output. hidden=(w,) is 2-layer, hidden=(w, w) is 3-layer.\"\"\"\n    def __init__(self, d_in, hidden, rngs):\n        _dims = [d_in, *hidden]\n        self.n_hidden = len(hidden)\n        for _i, (_a, _b) in enumerate(zip(_dims[:-1], _dims[1:])):\n            setattr(self, f\"h{_i}\", nnx.Linear(_a, _b, rngs=rngs, bias_init=_spread_bias))\n        self.out = nnx.Linear(_dims[-1], 1, rngs=rngs)\n\n    def __call__(self, x):\n        for _i in range(self.n_hidden):\n            x = nnx.relu(getattr(self, f\"h{_i}\")(x))\n        return self.out(x)[..., 0]\n\ndef sample_radial(key, n, d, freq):\n    # Uniform direction, radius ~ U[0, sqrt(d)], so each coordinate stays O(1) for any d\n    _k_dir, _k_r = jax.random.split(key)\n    _u = jax.random.normal(_k_dir, (n, d))\n    _u = _u / jnp.linalg.norm(_u, axis=1, keepdims=True)\n    _r = jax.random.uniform(_k_r, (n,)) * jnp.sqrt(d)\n    return _u * _r[:, None], jnp.sin(2 * jnp.pi * freq * _r / jnp.sqrt(d)), _r\n\ndef train_radial(hidden, d, freq, n_steps=5000, batch_size=1024, learning_rate=1e-3,\n                 seed=0, eval_every=250, n_test=8192):\n    \"\"\"Returns (param count, test MSE every eval_every steps, (test radii, final test predictions)).\"\"\"\n    _model = DeepMLP(d, hidden, nnx.Rngs(seed))\n    _graphdef, _params = nnx.split(_model, nnx.Param)\n    _n_params = sum(p.size for p in jax.tree.leaves(_params))\n    _opt = optax.adam(learning_rate)\n    x_te, y_te, r_te = sample_radial(jax.random.PRNGKey(10_000), n_test, d, freq)\n\n    def predict(p, x):\n        return nnx.merge(_graphdef, p)(x)\n\n    def mse(p, x, y):\n        return ((predict(p, x) - y) ** 2).mean()\n\n    def step(carry, key):\n        p, s = carry\n        x, y, _ = sample_radial(key, batch_size, d, freq)\n        g = jax.grad(mse)(p, x, y)\n        u, s = _opt.update(g, s, p)\n        return (optax.apply_updates(p, u), s), None\n\n    def block(carry, key):\n        carry, _ = jax.lax.scan(step, carry, jax.random.split(key, eval_every))\n        return carry, mse(carry[0], x_te, y_te)\n\n    run = jax.jit(lambda c, k: jax.lax.scan(block, c, jax.random.split(k, n_steps // eval_every)))\n    (_p, _), curve = run((_params, _opt.init(_params)), jax.random.PRNGKey(seed + 1))\n    return _n_params, curve, (r_te, predict(_p, x_te))"
         }
       ],
       "console": []
@@ -403,7 +420,7 @@
         {
           "type": "data",
           "data": {
-            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='pHFh-0' random-id='af2670b7-66c8-f1f1-e1fc-903d19bfdfd9'><marimo-dropdown data-initial-value='[&quot;16&quot;]' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003einput dim &#92;u003cmarimo-tex class=&#92;&quot;arithmatex&#92;&quot;&#92;u003e||(d||)&#92;u003c/marimo-tex&#92;u003e&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='[&quot;2&quot;,&quot;4&quot;,&quot;8&quot;,&quot;16&quot;]' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element><marimo-ui-element object-id='pHFh-1' random-id='7771ff97-2336-75a9-470c-0bea3c34c999'><marimo-dropdown data-initial-value='[&quot;2&quot;]' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eoscillations&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='[&quot;1&quot;,&quot;2&quot;,&quot;3&quot;]' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element><marimo-ui-element object-id='pHFh-2' random-id='dcc4426d-784d-b1a3-a345-ecd0c6f1c4a3'><marimo-button data-initial-value='0' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eRun depth vs width (~1.5 min on CPU)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-kind='&quot;neutral&quot;' data-disabled='false' data-full-width='false'></marimo-button></marimo-ui-element></div>"
+            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: flex-start;align-items: normal;flex-wrap: nowrap;gap: 0.5rem'><marimo-ui-element object-id='pHFh-0' random-id='de5e5e0d-5224-f913-9364-f57c219a5c36'><marimo-dropdown data-initial-value='&#91;&quot;16&quot;&#93;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003einput dim &#92;u003cmarimo-tex class=&#92;&quot;arithmatex&#92;&quot;&#92;u003e||(d||)&#92;u003c/marimo-tex&#92;u003e&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;2&quot;,&quot;4&quot;,&quot;8&quot;,&quot;16&quot;&#93;' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element><marimo-ui-element object-id='pHFh-1' random-id='0e25d2b7-fe0b-1e64-3750-0d2dde355ab1'><marimo-dropdown data-initial-value='&#91;&quot;2&quot;&#93;' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eoscillations&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-options='&#91;&quot;1&quot;,&quot;2&quot;,&quot;3&quot;&#93;' data-allow-select-none='false' data-searchable='false' data-full-width='false' data-disabled='false'></marimo-dropdown></marimo-ui-element><marimo-ui-element object-id='pHFh-2' random-id='71d81ea7-db4c-c7b3-e2e2-f85531adb0d2'><marimo-button data-initial-value='0' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eRun depth vs width (~1.5 min on CPU)&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-kind='&quot;neutral&quot;' data-disabled='false' data-full-width='false'></marimo-button></marimo-ui-element></div>"
           }
         }
       ],
@@ -415,9 +432,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
+          "ename": "Ancestor raised",
           "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
-          "traceback": null
+          "traceback": [],
+          "code": "mo.stop(not run_depth.value, mo.md(\"*Pick $d$ and press the button to train.*\"))\n\ndepth_eval_every = 250\n\n\n_configs = [(\"3-layer\", (32, 32)), (\"3-layer\", (64, 64))] + \\\n           [(\"2-layer\", (_w,)) for _w in (64, 256, 1024, 2048)]\n\ndepth_sweep = []\nfor _kind, _hidden in mo.status.progress_bar(_configs, title=\"Training models\"):\n    _n, _curve, (_r, _pred) = train_radial(_hidden, depth_d.value, depth_freq.value,\n                                           eval_every=depth_eval_every)\n    depth_sweep.append(dict(kind=_kind, hidden=_hidden, n_params=_n, curve=np.asarray(_curve),\n                            r=np.asarray(_r), pred=np.asarray(_pred)))"
         }
       ],
       "console": []
@@ -428,9 +446,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
+          "ename": "Ancestor raised",
           "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
-          "traceback": null
+          "traceback": [],
+          "code": "_fig, (_ax1, _ax2, _ax3) = plt.subplots(1, 3, figsize=(16, 4.5))\n_deep = [r for r in depth_sweep if r[\"kind\"] == \"3-layer\"]\n_shallow = [r for r in depth_sweep if r[\"kind\"] == \"2-layer\"]\n_blues = plt.get_cmap(\"Blues\")(np.linspace(0.35, 0.95, len(_shallow)))\n_reds = [\"tab:red\", \"darkred\"]\n_baseline = 0.5  # Var(sin) for a uniform phase; predicting 0 scores about this\n\ndef _label(r):\n    return f\"{r['kind']} {'x'.join(map(str, r['hidden']))} (N={r['n_params']:,})\"\n\n# 1. Test MSE over training for every model\n_steps = depth_eval_every * np.arange(1, depth_sweep[0][\"curve\"].shape[0] + 1)\nfor _r, _c in zip(_shallow, _blues):\n    _ax1.plot(_steps, _r[\"curve\"], color=_c, label=_label(_r))\nfor _r, _c in zip(_deep, _reds):\n    _ax1.plot(_steps, _r[\"curve\"], color=_c, lw=2.5, label=_label(_r))\n_ax1.axhline(_baseline, color=\"gray\", ls=\":\", label=\"predict 0\")\n_ax1.set(yscale=\"log\", xlabel=\"training step\", ylabel=\"test MSE\", title=\"Test loss during training\")\n_ax1.legend(fontsize=7)\n\n# 2. Final test MSE vs parameter count\n_ax2.loglog([r[\"n_params\"] for r in _shallow], [r[\"curve\"][-1] for r in _shallow],\n            \"o-\", color=\"tab:blue\", label=\"2-layer, width sweep\")\n_ax2.loglog([r[\"n_params\"] for r in _deep], [r[\"curve\"][-1] for r in _deep],\n            \"*-\", color=\"tab:red\", ms=14, label=\"3-layer\")\n_ax2.axhline(_baseline, color=\"gray\", ls=\":\")\n_ax2.set(xlabel=\"parameters $N$\", ylabel=\"final test MSE\", title=\"Final loss vs parameters\")\n_ax2.legend()\n\n# 3. What each model learned as a function of radius\n_grid = np.linspace(0, np.sqrt(depth_d.value), 400)\n_ax3.plot(_grid, np.sin(2 * np.pi * depth_freq.value * _grid / np.sqrt(depth_d.value)),\n          \"k\", lw=2, label=\"target $g(r)$\")\n_sub = slice(0, 1500)\nfor _r, _c in ((_deep[0], \"tab:red\"), (_shallow[-1], \"tab:blue\")):\n    _ax3.scatter(_r[\"r\"][_sub], _r[\"pred\"][_sub], s=3, alpha=0.4, color=_c, label=_label(_r))\n_ax3.set(xlabel=\"radius $\\\\|x\\\\|$\", ylabel=\"prediction\", title=\"Learned function vs radius\")\n_ax3.legend(fontsize=7, markerscale=4)\n\n_fig.suptitle(f\"Depth vs width on a radial target, $d$ = {depth_d.value}\")\nplt.tight_layout()\n_fig"
         }
       ],
       "console": []
@@ -477,14 +496,7 @@
     {
       "id": "yCnT",
       "code_hash": null,
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     }
   ]

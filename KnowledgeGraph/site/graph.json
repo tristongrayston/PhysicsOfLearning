@@ -19,7 +19,9 @@
       ],
       "kind": "markdown",
       "href": "concepts/eigendecomposition-svd.html",
-      "source": null
+      "source": null,
+      "host": "local",
+      "size": 1.24
     },
     {
       "id": "energy-based-models",
@@ -35,7 +37,9 @@
       "resources": [],
       "kind": "markdown",
       "href": "concepts/energy-based-models.html",
-      "source": null
+      "source": null,
+      "host": "local",
+      "size": 1.24
     },
     {
       "id": "generalization",
@@ -51,7 +55,9 @@
       "resources": [],
       "kind": "markdown",
       "href": "concepts/generalization.html",
-      "source": null
+      "source": null,
+      "host": "local",
+      "size": 1.4
     },
     {
       "id": "gradient-descent",
@@ -67,7 +73,9 @@
       "resources": [],
       "kind": "markdown",
       "href": "concepts/gradient-descent.html",
-      "source": null
+      "source": null,
+      "host": "local",
+      "size": 1.48
     },
     {
       "id": "hessian-curvature",
@@ -83,7 +91,9 @@
       "resources": [],
       "kind": "markdown",
       "href": "concepts/hessian-curvature.html",
-      "source": null
+      "source": null,
+      "host": "local",
+      "size": 1.32
     },
     {
       "id": "hopfield-networks",
@@ -105,8 +115,10 @@
         }
       ],
       "kind": "notebook",
-      "href": "notebooks/hopfield-networks/index.html",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week2_3/Hopfield_Networks.py"
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week2_3/Hopfield_Networks.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week2_3/Hopfield_Networks.py",
+      "host": "molab",
+      "size": 1.49
     },
     {
       "id": "hyperparameter-disentangle",
@@ -126,8 +138,10 @@
         }
       ],
       "kind": "notebook",
-      "href": "notebooks/hyperparameter-disentangle/index.html",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week10_11/Hyperparameter_Disentangle.py"
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week10_11/Hyperparameter_Disentangle.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week10_11/Hyperparameter_Disentangle.py",
+      "host": "molab",
+      "size": 1.49
     },
     {
       "id": "limits-of-learning",
@@ -147,8 +161,10 @@
         }
       ],
       "kind": "notebook",
-      "href": "notebooks/limits-of-learning/index.html",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week6_7/Limits_of_Learning.py"
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week6_7/Limits_of_Learning.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week6_7/Limits_of_Learning.py",
+      "host": "molab",
+      "size": 1.65
     },
     {
       "id": "linear-algebra",
@@ -169,7 +185,9 @@
       ],
       "kind": "markdown",
       "href": "concepts/linear-algebra.html",
-      "source": null
+      "source": null,
+      "host": "local",
+      "size": 1.48
     },
     {
       "id": "mean-field-theory",
@@ -185,8 +203,10 @@
       ],
       "resources": [],
       "kind": "notebook",
-      "href": "notebooks/mean-field-theory/index.html",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Mean_field.py"
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Mean_field.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Mean_field.py",
+      "host": "molab",
+      "size": 1.49
     },
     {
       "id": "multivariable-calculus",
@@ -202,7 +222,9 @@
       "resources": [],
       "kind": "markdown",
       "href": "concepts/multivariable-calculus.html",
-      "source": null
+      "source": null,
+      "host": "local",
+      "size": 1.24
     },
     {
       "id": "neural-network-basics",
@@ -223,7 +245,9 @@
       ],
       "kind": "markdown",
       "href": "concepts/neural-network-basics.html",
-      "source": null
+      "source": null,
+      "host": "local",
+      "size": 1.64
     },
     {
       "id": "power-laws",
@@ -239,7 +263,9 @@
       "resources": [],
       "kind": "markdown",
       "href": "concepts/power-laws.html",
-      "source": null
+      "source": null,
+      "host": "local",
+      "size": 1.16
     },
     {
       "id": "probability-basics",
@@ -255,7 +281,9 @@
       "resources": [],
       "kind": "markdown",
       "href": "concepts/probability-basics.html",
-      "source": null
+      "source": null,
+      "host": "local",
+      "size": 1.32
     },
     {
       "id": "scaling-laws",
@@ -280,8 +308,10 @@
         }
       ],
       "kind": "notebook",
-      "href": "notebooks/scaling-laws/index.html",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week8_9/Scaling%20Laws.py"
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week8_9/Scaling%20Laws.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week8_9/Scaling%20Laws.py",
+      "host": "molab",
+      "size": 1.49
     },
     {
       "id": "semantic-development",
@@ -302,8 +332,43 @@
         }
       ],
       "kind": "notebook",
-      "href": "notebooks/semantic-development/index.html",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week4_5/Mathematical%20Theory%20of%20Semantic%20Development.py"
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week4_5/Mathematical%20Theory%20of%20Semantic%20Development.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week4_5/Mathematical%20Theory%20of%20Semantic%20Development.py",
+      "host": "molab",
+      "size": 1.65
+    },
+    {
+      "id": "similar-representations",
+      "title": "Similar Representations Across Networks",
+      "summary": "Do independently trained networks converge to the same internal representation? Tests the platonic representation hypothesis by comparing hidden layers with CKA and linear maps, starting from networks that memorize random labels.",
+      "tags": [
+        "course",
+        "representations"
+      ],
+      "goals": [
+        "State the platonic representation hypothesis",
+        "Compare two networks' representations with linear CKA and a fitted linear map",
+        "Explain why networks that fit the same data can still represent it differently"
+      ],
+      "resources": [
+        {
+          "title": "Huh et al. (2024) \u2014 The Platonic Representation Hypothesis",
+          "url": "https://arxiv.org/abs/2405.07987"
+        },
+        {
+          "title": "Kornblith et al. (2019) \u2014 Similarity of Neural Network Representations Revisited",
+          "url": "https://arxiv.org/abs/1905.00414"
+        },
+        {
+          "title": "Zhang et al. (2017) \u2014 Understanding Deep Learning Requires Rethinking Generalization",
+          "url": "https://arxiv.org/abs/1611.03530"
+        }
+      ],
+      "kind": "notebook",
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week12_13/Similar_Representations.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week12_13/Similar_Representations.py",
+      "host": "molab",
+      "size": 1.57
     },
     {
       "id": "statistical-mechanics-basics",
@@ -319,7 +384,42 @@
       "resources": [],
       "kind": "markdown",
       "href": "concepts/statistical-mechanics-basics.html",
-      "source": null
+      "source": null,
+      "host": "local",
+      "size": 1.32
+    },
+    {
+      "id": "universal-phenomena",
+      "title": "Universal Phenomena in Learning",
+      "summary": "Properties that training seems to share across networks \u2014 inductive biases from initialization and optimization, structure in the data (the Random Hierarchy Model), and the representations networks converge to.",
+      "tags": [
+        "course",
+        "representations"
+      ],
+      "goals": [
+        "Describe the Random Hierarchy Model and its critical data size",
+        "Measure a layer's sensitivity to synonym swaps at each level of the hierarchy",
+        "Relate small initialization to early neuron alignment"
+      ],
+      "resources": [
+        {
+          "title": "Cagnetta et al. (2024) \u2014 How Deep Neural Networks Learn Compositional Data \u2014 The Random Hierarchy Model",
+          "url": "https://arxiv.org/abs/2307.02129"
+        },
+        {
+          "title": "Min, Mallada & Vidal (2024) \u2014 Early Neuron Alignment in Two-layer ReLU Networks with Small Initialization",
+          "url": "https://arxiv.org/abs/2307.12851"
+        },
+        {
+          "title": "Chizat, Oyallon & Bach (2019) \u2014 On Lazy Training in Differentiable Programming",
+          "url": "https://arxiv.org/abs/1812.07956"
+        }
+      ],
+      "kind": "notebook",
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week12_13/Universal_Representions.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week12_13/Universal_Representions.py",
+      "host": "molab",
+      "size": 1.57
     }
   ],
   "edges": [
@@ -510,10 +610,52 @@
       "reason": "The model is a two-layer linear network."
     },
     {
+      "source": "neural-network-basics",
+      "target": "similar-representations",
+      "type": "hard",
+      "reason": "The experiments train and compare one-hidden-layer networks."
+    },
+    {
+      "source": "linear-algebra",
+      "target": "similar-representations",
+      "type": "hard",
+      "reason": "CKA and linear maps between hidden layers are linear-algebraic comparisons."
+    },
+    {
+      "source": "generalization",
+      "target": "similar-representations",
+      "type": "soft",
+      "reason": "Starts from networks that memorize random labels (Zhang et al.)."
+    },
+    {
       "source": "probability-basics",
       "target": "statistical-mechanics-basics",
       "type": "hard",
       "reason": "The Boltzmann distribution is a probability distribution over microstates."
+    },
+    {
+      "source": "neural-network-basics",
+      "target": "universal-phenomena",
+      "type": "hard",
+      "reason": "The experiments train fully connected and convolutional networks."
+    },
+    {
+      "source": "semantic-development",
+      "target": "universal-phenomena",
+      "type": "soft",
+      "reason": "Small-initialization alignment is assumed in Saxe et al. (2019)."
+    },
+    {
+      "source": "generalization",
+      "target": "universal-phenomena",
+      "type": "soft",
+      "reason": "The Random Hierarchy Model is framed through sample complexity."
+    },
+    {
+      "source": "similar-representations",
+      "target": "universal-phenomena",
+      "type": "soft",
+      "reason": "Converging representations are one of the universal phenomena discussed."
     }
   ]
 }

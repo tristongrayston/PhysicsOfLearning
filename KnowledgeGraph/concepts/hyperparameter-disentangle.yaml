@@ -14,7 +14,6 @@ prerequisites:
     reason: Both study how hyperparameters change the training regime.
 content:
   notebook: ../Week10_11/Hyperparameter_Disentangle.py
-  export: wasm
 goals:
   - Describe progressive sharpening and the edge of stability
 resources:

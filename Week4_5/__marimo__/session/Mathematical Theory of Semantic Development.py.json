@@ -1,7 +1,7 @@
 {
   "version": "1",
   "metadata": {
-    "marimo_version": "0.25.2",
+    "marimo_version": "0.26.1",
     "script_metadata_hash": "7790c4fc2387aa76a07d0d7acade8fef"
   },
   "cells": [
@@ -10,13 +10,24 @@
       "code_hash": "6ee08538a423de52edba0136a09e59e7",
       "outputs": [
         {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
+          "type": "error",
+          "ename": "ModuleNotFoundError",
+          "evalue": "No module named 'jax'",
+          "traceback": [
+            "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_13130/__marimo__cell_Hbol_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">jax</span>\n<span class=\"gr\">ModuleNotFoundError</span>: <span class=\"n\">No module named 'jax'</span>\n</pre></div>\n</span>"
+          ],
+          "code": "import marimo as mo\nimport jax \nimport jax.numpy as jnp"
         }
       ],
-      "console": []
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_13130/__marimo__cell_Hbol_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"kn\">import</span><span class=\"w\"> </span><span class=\"nn\">jax</span>\n<span class=\"gr\">ModuleNotFoundError</span>: <span class=\"n\">No module named 'jax'</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback",
+          "code": "import marimo as mo\nimport jax \nimport jax.numpy as jnp"
+        }
+      ]
     },
     {
       "id": "MJUe",
@@ -50,19 +61,13 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "[Errno 2] \"dot\" not found in path.",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "import random as rnd \nimport networkx as nx\nimport numpy as np\nimport matplotlib.pyplot as plt\nimport pydot\n\ndepth = 3\nn_nodes = 2**(depth + 1) - 1                          # 15\nleaves = list(range(2**depth - 1, n_nodes))           # [7, ..., 14]\nedges = [((c - 1) // 2, c) for c in range(1, n_nodes)]  # edge k = (parent, k+1)\nF = np.zeros((len(leaves), len(edges)), dtype=np.float32)\n\nadj_matrix = np.zeros((15, 15), dtype=jnp.int32)\nfor x, y in edges:\n    adj_matrix[x, y] = 1\n\nG = nx.from_numpy_array(jnp.array(adj_matrix), create_using=nx.DiGraph())\npos = nx.nx_pydot.graphviz_layout(G, prog=\"dot\")\n\nfig, ax = plt.subplots(figsize=(8, 6))\n\nnx.draw(G, pos, ax=ax, with_labels=True, node_color='lightblue', font_weight='bold', arrows=True, node_size=600)\n\n# Return the figure object to render it in Marimo\nfig"
         }
       ],
-      "console": [
-        {
-          "type": "stream",
-          "name": "stderr",
-          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-3dcab7a2ec967556/lib/python3.14/site-packages/pydot/core.py\"</span>, line <span class=\"m\">1824</span>, in <span class=\"n\">create</span>\n<span class=\"w\">    </span><span class=\"n\">stdout_data</span><span class=\"p\">,</span> <span class=\"n\">stderr_data</span><span class=\"p\">,</span> <span class=\"n\">process</span> <span class=\"o\">=</span> <span class=\"n\">call_graphviz</span><span class=\"p\">(</span>\n<span class=\"w\">                                        </span><span class=\"pm\">~~~~~~~~~~~~~^</span>\n<span class=\"w\">    </span>    <span class=\"n\">program</span><span class=\"o\">=</span><span class=\"n\">prog</span><span class=\"p\">,</span>\n<span class=\"w\">        </span><span class=\"pm\">^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span>    <span class=\"n\">arguments</span><span class=\"o\">=</span><span class=\"n\">arguments</span><span class=\"p\">,</span>\n<span class=\"w\">        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span>    <span class=\"n\">working_dir</span><span class=\"o\">=</span><span class=\"n\">tmp_dir</span><span class=\"p\">,</span>\n<span class=\"w\">        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span><span class=\"p\">)</span>\n<span class=\"w\">    </span><span class=\"pm\">^</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-3dcab7a2ec967556/lib/python3.14/site-packages/pydot/core.py\"</span>, line <span class=\"m\">249</span>, in <span class=\"n\">call_graphviz</span>\n<span class=\"w\">    </span><span class=\"n\">process</span> <span class=\"o\">=</span> <span class=\"n\">subprocess</span><span class=\"o\">.</span><span class=\"n\">Popen</span><span class=\"p\">(</span>\n<span class=\"w\">    </span>    <span class=\"n\">program_with_args</span><span class=\"p\">,</span>\n<span class=\"w\">    </span><span class=\"o\">...&lt;</span><span class=\"mi\">5</span> <span class=\"n\">lines</span><span class=\"o\">&gt;...</span>\n<span class=\"w\">    </span>    <span class=\"o\">**</span><span class=\"n\">kwargs</span><span class=\"p\">,</span>\n<span class=\"w\">    </span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/home/tristongray/.local/share/uv/python/cpython-3.14.6-linux-x86_64-gnu/lib/python3.14/subprocess.py\"</span>, line <span class=\"m\">1039</span>, in <span class=\"n\">__init__</span>\n<span class=\"w\">    </span><span class=\"bp\">self</span><span class=\"o\">.</span><span class=\"n\">_execute_child</span><span class=\"p\">(</span><span class=\"n\">args</span><span class=\"p\">,</span> <span class=\"n\">executable</span><span class=\"p\">,</span> <span class=\"n\">preexec_fn</span><span class=\"p\">,</span> <span class=\"n\">close_fds</span><span class=\"p\">,</span>\n<span class=\"w\">    </span><span class=\"pm\">~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span>                    <span class=\"n\">pass_fds</span><span class=\"p\">,</span> <span class=\"n\">cwd</span><span class=\"p\">,</span> <span class=\"n\">env</span><span class=\"p\">,</span>\n<span class=\"w\">                        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span><span class=\"o\">...&lt;</span><span class=\"mi\">5</span> <span class=\"n\">lines</span><span class=\"o\">&gt;...</span>\n<span class=\"w\">    </span>                    <span class=\"n\">gid</span><span class=\"p\">,</span> <span class=\"n\">gids</span><span class=\"p\">,</span> <span class=\"n\">uid</span><span class=\"p\">,</span> <span class=\"n\">umask</span><span class=\"p\">,</span>\n<span class=\"w\">                        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^^^</span>\n<span class=\"w\">    </span>                    <span class=\"n\">start_new_session</span><span class=\"p\">,</span> <span class=\"n\">process_group</span><span class=\"p\">)</span>\n<span class=\"w\">                        </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n  File <span class=\"nb\">\"/home/tristongray/.local/share/uv/python/cpython-3.14.6-linux-x86_64-gnu/lib/python3.14/subprocess.py\"</span>, line <span class=\"m\">1990</span>, in <span class=\"n\">_execute_child</span>\n<span class=\"w\">    </span><span class=\"k\">raise</span> <span class=\"n\">child_exception_type</span><span class=\"p\">(</span><span class=\"n\">errno_num</span><span class=\"p\">,</span> <span class=\"n\">err_msg</span><span class=\"p\">,</span> <span class=\"n\">err_filename</span><span class=\"p\">)</span>\n<span class=\"gr\">FileNotFoundError</span>: <span class=\"n\">[Errno 2] No such file or directory: 'dot'</span>\n\n<span class=\"gt\">During handling of the above exception, another exception occurred:</span>\n\n<span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"/tmp/marimo_25565/__marimo__cell_bkHC_.py\"</span>, line <span class=\"m\">18</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">pos</span> <span class=\"o\">=</span> <span class=\"n\">nx</span><span class=\"o\">.</span><span class=\"n\">nx_pydot</span><span class=\"o\">.</span><span class=\"n\">graphviz_layout</span><span class=\"p\">(</span><span class=\"n\">G</span><span class=\"p\">,</span> <span class=\"n\">prog</span><span class=\"o\">=</span><span class=\"s2\">\"dot\"</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-3dcab7a2ec967556/lib/python3.14/site-packages/networkx/drawing/nx_pydot.py\"</span>, line <span class=\"m\">280</span>, in <span class=\"n\">graphviz_layout</span>\n<span class=\"w\">    </span><span class=\"k\">return</span> <span class=\"n\">pydot_layout</span><span class=\"p\">(</span><span class=\"n\">G</span><span class=\"o\">=</span><span class=\"n\">G</span><span class=\"p\">,</span> <span class=\"n\">prog</span><span class=\"o\">=</span><span class=\"n\">prog</span><span class=\"p\">,</span> <span class=\"n\">root</span><span class=\"o\">=</span><span class=\"n\">root</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-3dcab7a2ec967556/lib/python3.14/site-packages/networkx/drawing/nx_pydot.py\"</span>, line <span class=\"m\">329</span>, in <span class=\"n\">pydot_layout</span>\n<span class=\"w\">    </span><span class=\"n\">D_bytes</span> <span class=\"o\">=</span> <span class=\"n\">P</span><span class=\"o\">.</span><span class=\"n\">create_dot</span><span class=\"p\">(</span><span class=\"n\">prog</span><span class=\"o\">=</span><span class=\"n\">prog</span><span class=\"p\">)</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-3dcab7a2ec967556/lib/python3.14/site-packages/pydot/core.py\"</span>, line <span class=\"m\">181</span>, in <span class=\"n\">__create_method</span>\n<span class=\"w\">    </span><span class=\"k\">return</span> <span class=\"bp\">self</span><span class=\"o\">.</span><span class=\"n\">create</span><span class=\"p\">(</span><span class=\"nb\">format</span><span class=\"o\">=</span><span class=\"n\">f</span><span class=\"p\">,</span> <span class=\"n\">prog</span><span class=\"o\">=</span><span class=\"n\">prog</span><span class=\"p\">,</span> <span class=\"n\">encoding</span><span class=\"o\">=</span><span class=\"n\">encoding</span><span class=\"p\">)</span>\n<span class=\"w\">           </span><span class=\"pm\">~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n  File <span class=\"nb\">\"/home/tristongray/.cache/uv/environments-v2/mathematical-theory-of-semantic-development-3dcab7a2ec967556/lib/python3.14/site-packages/pydot/core.py\"</span>, line <span class=\"m\">1833</span>, in <span class=\"n\">create</span>\n<span class=\"w\">    </span><span class=\"k\">raise</span> <span class=\"ne\">OSError</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"n\">args</span><span class=\"p\">)</span>\n<span class=\"gr\">FileNotFoundError</span>: <span class=\"n\">[Errno 2] \"dot\" not found in path.</span>\n</pre></div>\n</span>",
-          "mimetype": "application/vnd.marimo+traceback"
-        }
-      ]
+      "console": []
     },
     {
       "id": "lEQa",
@@ -83,9 +88,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "# Obtaining our dataset\nX = jnp.eye(8) # The 8x8 identity matrix\n\nF_1 = np.zeros((len(leaves), n_nodes))          # one extra column: index 0 = root\nfor i, leaf in enumerate(leaves):\n    node = leaf\n    while True:\n        F_1[i, node] = 1.0            \n        if node == 0: break\n        node = (node - 1) // 2\n\nY = jnp.asarray(F_1) \n\nsample_fig, sample_ax = plt.subplots(\n    1, 2,\n    sharey=True,\n    gridspec_kw={'wspace': 0.05, 'width_ratios': [X.shape[1], Y.shape[1]]}  # 8 : 15\n)\nsample_ax[0].imshow(X)\nsample_ax[0].set_title('Samples (Y axis)')\nsample_ax[1].imshow(Y)\nsample_ax[1].set_title('Features (X axis)')\nplt.show()"
         }
       ],
       "console": []
@@ -109,9 +115,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "sum_yx = jnp.dot(jnp.transpose(Y), X)\nplt.imshow(sum_yx)"
         }
       ],
       "console": []
@@ -122,9 +129,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "U, S, Vh = jnp.linalg.svd(sum_yx, full_matrices=False)\nadj_mat_Y =jnp.dot(Y, jnp.transpose(Y))"
         }
       ],
       "console": []
@@ -135,16 +143,17 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "fig1, ax1 = plt.subplots(1, 3, gridspec_kw={'wspace': 0.8})\n\nim = ax1[0].imshow(adj_mat_Y, cmap=\"PiYG\")\nax1[0].set_title('Covariance Matrix')\nfig1.colorbar(im, ax=ax1[0], fraction=0.046, pad=0.04)\n\nim1 = ax1[1].imshow(Vh, cmap=\"PiYG\")\nax1[1].set_title('Right Singular Vectors')\nfig1.colorbar(im1, ax=ax1[1], fraction=0.046, pad=0.04)\n\nax1[2].bar(jnp.arange(len(S)), S)\nax1[2].set_title('Singular Values of a SVD(cov(yx))')\n\nfig.suptitle('Figure Title')\n\nplt.show()"
         }
       ],
       "console": []
     },
     {
       "id": "Kclp",
-      "code_hash": "8789b60ffee84904883350e241160092",
+      "code_hash": "e181efcf155eef21719f37511de1f32f",
       "outputs": [
         {
           "type": "data",
@@ -238,10 +247,11 @@
       "code_hash": "d8ece8bf23edc4301595b8c1b3adef45",
       "outputs": [
         {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "from flax import nnx\nimport optax\n\nclass nn(nnx.Module): \n   def __init__(self, input_dims, h_dims, out_dims, rngs: nnx.Rngs, init_std=1e-4):\n       init = jax.nn.initializers.normal(init_std) \n       self.layer1 = nnx.Linear(input_dims, h_dims, use_bias=False, kernel_init=init, rngs=rngs) # in the paper we don't use biases?\n       self.layer2 = nnx.Linear(h_dims, out_dims, use_bias=False, kernel_init=init, rngs=rngs)   # why not? another simplification? \n\n   def __call__(self, x):\n       return self.layer2(self.layer1(x))"
         }
       ],
       "console": []
@@ -251,10 +261,11 @@
       "code_hash": "c56f1688cb516754e85039d1c26d465b",
       "outputs": [
         {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "@nnx.jit \ndef train_step(model, optimizer, X, Y):\n    def loss_fn(m):\n        return 0.5 * jnp.mean(jnp.sum((Y - m(X)) ** 2, axis=-1))\n    loss, grads = nnx.value_and_grad(loss_fn)(model)\n    optimizer.update(model, grads)\n    return loss "
         }
       ],
       "console": []
@@ -265,9 +276,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "learning_rate = 0.2\ntau = 1/learning_rate*len(Y)\nradius = 1e-4\n\ndef time_to_learn(sv_index, radius):\n    return tau/S[sv_index] * np.log((S[sv_index] - radius) / radius)\n\nlearning_time_s_1 = time_to_learn(0, radius)\n\nprint(f\"The time it takes to learn the most prevelent singular value (within a radius of {radius}) is: \", learning_time_s_1)\n\nlearning_times = [int(time_to_learn(i, radius)) for i in range(8)]\nlearning_times"
         }
       ],
       "console": []
@@ -278,9 +290,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "def run_training(model, optimizer, X, Y, steps=1000):\n    losses, alphas, V_in, U_out = [], [], [], []\n    for _ in range(steps):\n        losses.append(train_step(model, optimizer, X, Y))\n        K = jnp.dot(model.layer1.kernel.get_value(), model.layer2.kernel.get_value())  \n        Uk, Sk, Vhk = jnp.linalg.svd(K, full_matrices=False)\n        alphas.append(Sk)\n        V_in.append(Uk.T)    \n        U_out.append(Vhk)    \n    return np.asarray(losses), np.stack(alphas), np.stack(V_in), np.stack(U_out)\n\nhidden_layer = 8\nmodel = nn(8, hidden_layer, 15, rngs=nnx.Rngs(0))\noptimizer = nnx.Optimizer(model, optax.sgd(learning_rate=learning_rate), wrt=nnx.Param)\nlosses_arr, alpha_hist, Vin_hist, Uout_hist = run_training(model, optimizer, X, Y)\n\nplt.plot(losses_arr)\n#plt.plot(learning_times, losses_arr[learning_times], 'o', linestyle='none', label=\"Time to learn Singular Values (within 0.01)\")\nplt.legend()\nplt.show()"
         }
       ],
       "console": []
@@ -290,10 +303,11 @@
       "code_hash": "1a4ac753e8df9d46fa352a8218977491",
       "outputs": [
         {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "get_alpha_step, set_alpha_step = mo.state(1)\nalpha_playing = mo.ui.switch(label=\"Play\")\nalpha_timer = mo.ui.refresh(default_interval=\"0.1s\")\nalpha_step = mo.ui.slider(1, 1000, value=get_alpha_step(), on_change=set_alpha_step,\n                          label=\"Training step\", full_width=True)\n\n#play_alpha"
         }
       ],
       "console": []
@@ -303,10 +317,11 @@
       "code_hash": "ee9539f4cd3a7921a33913ec1d9e95e9",
       "outputs": [
         {
-          "type": "data",
-          "data": {
-            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: space-between;align-items: center;flex-wrap: nowrap;gap: 0.5rem'><div style='flex: 0'><marimo-ui-element object-id='ulZA-0' random-id='c5a75e4b-38a0-f791-6fc8-b87f9c15be22'><marimo-switch data-initial-value='false' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003ePlay&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-disabled='false'></marimo-switch></marimo-ui-element></div><div style='flex: 1'><marimo-ui-element object-id='ulZA-2' random-id='0951b538-8dcd-558f-a582-00994ac23cec'><marimo-slider data-initial-value='1' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eTraining step&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='1' data-stop='1000' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='false' data-include-input='false' data-full-width='true'></marimo-slider></marimo-ui-element></div><div style='flex: 0'><marimo-ui-element object-id='ulZA-1' random-id='61e22a86-43c4-8a5a-e9f3-6db9ed34e78d'><marimo-refresh data-initial-value='&quot;&quot;' data-label='null' data-options='[&quot;0.1s&quot;]' data-default-interval='&quot;0.1s&quot;'></marimo-refresh></marimo-ui-element></div></div>"
-          }
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "mo.hstack([alpha_playing, alpha_step, alpha_timer], align=\"center\", widths=[0, 1, 0])"
         }
       ],
       "console": []
@@ -317,9 +332,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "alpha_timer\nmo.stop(not alpha_playing.value)\n_STRIDE = 5\nset_alpha_step(lambda s: min(s + _STRIDE, 1000))\n\n_t = get_alpha_step()\n_i = _t - 1\n_fig, _ax = plt.subplots(figsize=(7, 3.5))\n_ax.bar(range(8), alpha_hist[_i], label=r\"learned $a_\\alpha(t)$\")\n_ax.scatter(range(8), S, marker=\"_\", s=600, color=\"red\", label=r\"target $s_\\alpha$\")\n_ax.set(ylim=(0, 1.1 * S.max()), xlabel=r\"mode $\\alpha$\", ylabel=\"singular value\",\n        title=f\"Step {_t}\")\n_ax.legend()\n_fig"
         }
       ],
       "console": []
@@ -330,9 +346,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "from scipy.linalg import subspace_angles\n\ndef degenerate_blocks(s, rtol=1e-3):\n    blocks, cur = [], [0]\n    for k in range(1, len(s)):\n        if abs(s[k] - s[k - 1]) < rtol * s[0]:\n            cur.append(k)\n        else:\n            blocks.append(cur); cur = [k]\n    blocks.append(cur)\n    return blocks\n\nblocks = degenerate_blocks(np.asarray(S))           # [[0], [1], [2, 3], [4, 5, 6, 7]]\nV_data_rows = np.asarray(Vh)                         # (8, 8) item-space vectors\nU_data_rows = np.asarray(U).T[:8]                    # (8, 15) feature-space vectors\n\ndef block_angles(learned_rows, data_rows):\n    return [np.degrees(subspace_angles(learned_rows[b].T, data_rows[b].T)).max() for b in blocks]\n\nang_V = np.array([block_angles(Vin_hist[t], V_data_rows) for t in range(len(Vin_hist))])\nang_U = np.array([block_angles(Uout_hist[t], U_data_rows) for t in range(len(Uout_hist))])"
         }
       ],
       "console": []
@@ -342,10 +359,11 @@
       "code_hash": "dc043f1843c220489036728ccbb5861e",
       "outputs": [
         {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "get_rot_step, set_rot_step = mo.state(1)\nrot_playing = mo.ui.switch(label=\"Play\")\nrot_timer = mo.ui.refresh(default_interval=\"0.1s\")\nrot_step = mo.ui.slider(1, 1000, value=get_rot_step(), on_change=set_rot_step,\n                        label=\"Training step\", full_width=True)"
         }
       ],
       "console": []
@@ -355,10 +373,11 @@
       "code_hash": "72f643bb569699a460a9c1a6824af402",
       "outputs": [
         {
-          "type": "data",
-          "data": {
-            "text/html": "<div style='display: flex;flex: 1;flex-direction: row;justify-content: space-between;align-items: center;flex-wrap: nowrap;gap: 0.5rem'><div style='flex: 0'><marimo-ui-element object-id='aLJB-0' random-id='56b11ea6-9231-c33e-acd5-88ad3597ef94'><marimo-switch data-initial-value='false' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003ePlay&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-disabled='false'></marimo-switch></marimo-ui-element></div><div style='flex: 1'><marimo-ui-element object-id='aLJB-2' random-id='07987ac3-1965-c4fa-6898-a5f9e53e52a8'><marimo-slider data-initial-value='1' data-label='&quot;&#92;u003cspan class=&#92;&quot;markdown prose dark:prose-invert contents&#92;&quot;&#92;u003e&#92;u003cspan class=&#92;&quot;paragraph&#92;&quot;&#92;u003eTraining step&#92;u003c/span&#92;u003e&#92;u003c/span&#92;u003e&quot;' data-start='1' data-stop='1000' data-steps='[]' data-debounce='false' data-disabled='false' data-orientation='&quot;horizontal&quot;' data-show-value='false' data-include-input='false' data-full-width='true'></marimo-slider></marimo-ui-element></div><div style='flex: 0'><marimo-ui-element object-id='aLJB-1' random-id='62e0cad6-adce-0007-640f-8b09c43298e7'><marimo-refresh data-initial-value='&quot;&quot;' data-label='null' data-options='[&quot;0.1s&quot;]' data-default-interval='&quot;0.1s&quot;'></marimo-refresh></marimo-ui-element></div></div>"
-          }
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "mo.hstack([rot_playing, rot_step, rot_timer], align=\"center\", widths=[0, 1, 0])"
         }
       ],
       "console": []
@@ -368,10 +387,11 @@
       "code_hash": "7e509a2eccd0c60b00c6edec9b751b56",
       "outputs": [
         {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
+          "type": "error",
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "rot_timer\nmo.stop(not rot_playing.value)\n_STRIDE = 5\nset_rot_step(lambda s: min(s + _STRIDE, 1000))"
         }
       ],
       "console": []
@@ -382,9 +402,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "plt.close(\"all\")\n_t = get_rot_step()\n_i = _t - 1\n_fig, _ax = plt.subplots(1, 2, figsize=(11, 4))\n\n_im = _ax[0].imshow(np.abs(Vin_hist[_i] @ V_data_rows.T), vmin=0, vmax=1, cmap=\"viridis\")\n_ax[0].set(xlabel=\"dataset j\", ylabel=\"learned i\", title=rf\"$|\\langle v_i, v_j^*\\rangle|$, step {_t}\")\n_fig.colorbar(_im, ax=_ax[0])\n\nfor _k, _b in enumerate(blocks):\n    _ax[1].plot(ang_V[:, _k], label=f\"modes {_b}\")\n_ax[1].axvline(_i, color=\"white\", linestyle=\"--\")\n_ax[1].set(xlabel=\"step\", ylabel=\"max principal angle (deg)\", ylim=(0, 92),\n           title=\"Item-space (v) rotation per degenerate block\")\n_ax[1].legend()\nplt.tight_layout()\n_fig"
         }
       ],
       "console": []
@@ -408,9 +429,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "\nx_1 = jnp.arange(len(alpha_hist[0]))\n\nfor a in alpha_hist[105:110]:\n    plt.bar(x_1, a, alpha=0.1, color=\"C0\")\n\nplt.xticks(x_1)\nplt.show()"
         }
       ],
       "console": []
@@ -434,9 +456,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "def loss_fn(params, X, Y):\n    W1, W2 = params\n    Yhat = X @ (W2 @ W1).T            \n    return 0.5 * jnp.mean(jnp.sum((Y - Yhat) ** 2, axis=-1))\n\ngrad_fn = jax.jit(jax.grad(loss_fn))\nproj = lambda alpha: jnp.eye(alpha.shape[0]) - jnp.outer(alpha, alpha)   # removes unit direction a\n\nN1, N2, N3 = 8, 8, 15\nmodel2 = nn(N1, N2, N3, rngs=nnx.Rngs(0))\nlr = 0.2\nloss_m2 = []\n\noptimizer_2 = nnx.Optimizer(model2, optax.sgd(learning_rate = learning_rate), wrt=nnx.Param) \n\n# Phase 1: 200 free updates\nfor _ in range(105):\n    l_loss = train_step(model2, optimizer_2, X, Y)\n    loss_m2.append(l_loss)\n\n# We obtain the singular values and left + right eigenvectors of our partially trained network\nW1 = model2.layer1.kernel.get_value().T\nW2 = model2.layer2.kernel.get_value().T\nU_E, S_E, Vh_E = jnp.linalg.svd(W2 @ W1, full_matrices=False)\nu, v, alpha = U_E[:, 0], Vh_E[0], S_E[0]\n\nh = W1 @ v \nh = h / jnp.linalg.norm(h)\ng = W2.T @ u\ng = g / jnp.linalg.norm(g)\nPu, Pv, Ph, Pg = proj(u), proj(v), proj(h), proj(g)"
         }
       ],
       "console": []
@@ -447,9 +470,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "# Phase 2: updates with mode 1 frozen\n\n@nnx.jit\ndef modified_train_step(model, optimizer, X, Y, Pu, Pv, Ph, Pg):\n    def loss_fn(m):\n        return 0.5 * jnp.mean(jnp.sum((Y - m(X)) ** 2, axis=-1))\n    loss, grads = nnx.value_and_grad(loss_fn)(model)\n    # kernel = W.T, so projector order is swapped relative to the W-form\n    grads.layer1.kernel.value = Pv @ grads.layer1.kernel.value @ Pg   # W1 update: Pg G1 Pv\n    grads.layer2.kernel.value = Ph @ grads.layer2.kernel.value @ Pu   # W2 update: Pu G2 Ph\n    optimizer.update(model, grads)\n    return loss\n\nfor _ in range(1000):\n    #print(nnx.state(model2, nnx.Param))\n    l_loss_m = modified_train_step(model2, optimizer_2, X, Y, Pu, Pv, Ph, Pg)\n    loss_m2.append(l_loss_m)\n\n#W = W2 @ W1\n#print(jnp.allclose(W @ v, alpha * u, atol=1e-5), jnp.allclose(u @ W, alpha * v, atol=1e-5))\nplt.plot(loss_m2)\nlosses_arr_2 = np.asarray(loss_m2)\n#plt.plot(learning_times, losses_arr_2[learning_times], 'o', linestyle='none', label=\"Time to learn Singular Values (within 0.01)\")\nplt.legend()\nplt.show()"
         }
       ],
       "console": []
@@ -460,9 +484,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "U_E_f, S_E_f, Vh_E_f = jnp.linalg.svd(model2.layer2.kernel.value.T @ model2.layer1.kernel.value.T, full_matrices=False)\n\n# Create 3 subplots stacked vertically, forcing them to share the same y-axis scale\nfig_2, axes2 = plt.subplots(nrows=1, ncols=4, sharey=True, sharex=True, figsize=(8, 4))\n\n# Subplot 1: S\naxes2[0].bar(jnp.arange(len(S)), S, alpha=0.8, color='blue')\naxes2[0].set_title('S')\n\n# Subplot 2: S_E_f\naxes2[1].bar(jnp.arange(len(S_E_f)), S_E_f, alpha=0.8, color='orange')\naxes2[1].set_title('S_E_f')\n\n# Subplot 3: S_E\naxes2[2].bar(jnp.arange(len(S_E_f)), S_E, alpha=0.8, color='green')\naxes2[2].set_title('S_E')\n\naxes2[3].bar(jnp.arange(len(S_E_f)), np.abs(S - S_E_f), alpha=0.8, color='Red')\naxes2[3].set_title('Residual between S_E_f and S')\n\nplt.tight_layout()\nplt.show()"
         }
       ],
       "console": []
@@ -473,9 +498,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "fig3, ax3 = plt.subplots(1, 4, gridspec_kw={'wspace': 1}, figsize=(12, 6))\n\nim_1_1 = ax3[0].imshow(Vh_E, cmap=\"PiYG\")\nax3[0].set_title('Snapshot')\nfig3.colorbar(im_1_1, ax=ax3[0], fraction=0.046, pad=0.04)\n\nim_1_2 = ax3[1].imshow(Vh_E_f, cmap=\"PiYG\")\nax3[1].set_title('Realized (test)')\nfig3.colorbar(im_1_2, ax=ax3[1], fraction=0.046, pad=0.04)\n\nim_1_3 = ax3[2].imshow(Vin_hist[-1], cmap=\"PiYG\")\nax3[2].set_title('Realized (orig)')\nfig3.colorbar(im_1_3, ax=ax3[2], fraction=0.046, pad=0.04)\n\nim_1_4 = ax3[3].imshow(Vh, cmap=\"PiYG\")\nax3[3].set_title('(Data)')\nfig3.colorbar(im_1_3, ax=ax3[3], fraction=0.046, pad=0.04)\n\nfig3.suptitle(\"Right Singular Vectors\")\nplt.show()"
         }
       ],
       "console": []
@@ -486,9 +512,10 @@
       "outputs": [
         {
           "type": "error",
-          "ename": "exception",
-          "evalue": "An ancestor raised an exception (FileNotFoundError): ",
-          "traceback": null
+          "ename": "Ancestor raised",
+          "evalue": "An ancestor raised an exception (ModuleNotFoundError): ",
+          "traceback": [],
+          "code": "from scipy.optimize import linear_sum_assignment\n\n# numpy.linalg.svd returns Vh; ROWS of Vh are the right singular vectors\n# Vh_real, Vh_opt : (n, n)\n# Calculate angles in radians and convert to degrees\nangles = np.degrees(subspace_angles(Vh_E.T, Vin_hist[-1].T))\n\nprint(angles)              "
         }
       ],
       "console": []
@@ -496,14 +523,7 @@
     {
       "id": "kqZH",
       "code_hash": null,
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
+      "outputs": [],
       "console": []
     }
   ]

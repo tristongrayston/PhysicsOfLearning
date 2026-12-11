@@ -13,7 +13,15 @@ Usage:
     python KnowledgeGraph/build.py --serve    # build, then serve site/ on localhost:8000
 
 Each concept lives in concepts/<id>.yaml. Its content is either a Markdown file
-(rendered to HTML) or a marimo notebook (exported with `marimo export`).
+(rendered to HTML) or a marimo notebook.
+
+Notebooks are linked to molab (https://molab.marimo.io), which opens them straight
+from the public GitHub repo, so the build never runs them. Add `export: static` or
+`export: wasm` under a concept's `content:` to export that notebook into this site
+instead (needs marimo and the notebook's dependencies).
+
+Node size in the graph grows with a concept's connections (plus a bump for
+notebooks); set `size: <number>` in a concept's YAML to override it.
 """
 
 from __future__ import annotations
@@ -45,7 +53,8 @@ DEFAULT_OUT = ROOT / "site"
 
 EDGE_TYPES = {"hard", "soft"}
 EXPORT_MODES = {"wasm", "static"}
-ALLOWED_KEYS = {"id", "title", "summary", "tags", "prerequisites", "content", "goals", "resources"}
+ALLOWED_KEYS = {"id", "title", "summary", "tags", "prerequisites", "content", "goals", "resources", "size"}
+MOLAB = "https://molab.marimo.io/github/"
 
 
 class BuildError(Exception):
@@ -102,6 +111,11 @@ def load_concepts() -> dict[str, dict]:
                 errors.append(f"{cid}: content.{k} file not found: {content[k]}")
         if "export" in content and content["export"] not in EXPORT_MODES:
             errors.append(f"{cid}: content.export must be one of {sorted(EXPORT_MODES)}")
+        if "export" in content and "notebook" not in content:
+            errors.append(f"{cid}: content.export only applies to notebooks")
+        size = data.get("size")
+        if size is not None and (isinstance(size, bool) or not isinstance(size, (int, float)) or size <= 0):
+            errors.append(f"{cid}: size must be a positive number, got {size!r}")
 
         concepts[cid] = data
 
@@ -202,7 +216,9 @@ def detect_marimo(cmd: str | None) -> list[str] | None:
     return None
 
 
-def github_blob_base() -> str | None:
+@functools.cache
+def github_repo() -> str | None:
+    """'owner/repo' of the origin remote, if it is on GitHub."""
     try:
         url = subprocess.run(
             ["git", "-C", str(REPO), "remote", "get-url", "origin"],
@@ -210,8 +226,26 @@ def github_blob_base() -> str | None:
         ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return None
-    m = re.match(r"(?:https://github\.com/|git@github\.com:)(.+?)(?:\.git)?$", url)
-    return f"https://github.com/{m.group(1)}/blob/main/" if m else None
+    m = re.match(r"(?:https://github\.com/|git@github\.com:)(.+?)(?:\.git)?/?$", url)
+    return m.group(1) if m else None
+
+
+def github_blob_base() -> str | None:
+    repo = github_repo()
+    return f"https://github.com/{repo}/blob/main/" if repo else None
+
+
+def molab_base() -> str | None:
+    repo = github_repo()
+    return f"{MOLAB}{repo}/blob/main/" if repo else None
+
+
+def node_size(c: dict, degree: int) -> float:
+    """Scale factor for a node: the YAML `size` override, else grows with connections."""
+    if c.get("size") is not None:
+        return float(c["size"])
+    scale = 1 + 0.08 * degree + (0.25 if "notebook" in c["content"] else 0)
+    return round(min(scale, 1.8), 3)
 
 
 def export_notebook(nb: Path, out_dir: Path, mode: str, marimo: list[str], sandbox: bool) -> bool:
@@ -248,16 +282,32 @@ def build(concepts: dict[str, dict], out: Path, args: argparse.Namespace) -> Non
         if item.is_file():
             shutil.copy2(item, out / item.name)
 
-    marimo = None if args.skip_notebooks else detect_marimo(args.marimo_cmd)
-    if not args.skip_notebooks and marimo is None:
-        print("! marimo not found; notebook concepts will get placeholder pages "
-              "(use --marimo-cmd to point at it)", file=sys.stderr)
-    gh_base = github_blob_base()
+    def exported(c: dict) -> bool:
+        return "notebook" in c["content"] and (args.static_notebooks or "export" in c["content"])
+
+    gh_base, molab = github_blob_base(), molab_base()
+    linked = [cid for cid, c in concepts.items() if "notebook" in c["content"] and not exported(c)]
+    if linked and molab is None:
+        raise BuildError("notebooks link to molab, which needs a GitHub 'origin' remote; "
+                         f"add one or set content.export for: {', '.join(linked)}")
+
+    marimo = None
+    if not args.skip_notebooks and any(exported(c) for c in concepts.values()):
+        marimo = detect_marimo(args.marimo_cmd)
+        if marimo is None:
+            print("! marimo not found; exported notebook concepts will get placeholder pages "
+                  "(use --marimo-cmd to point at it)", file=sys.stderr)
+
+    degree = {cid: 0 for cid in concepts}
+    for cid, c in concepts.items():
+        for p in c["prerequisites"]:
+            degree[cid] += 1
+            degree[p["id"]] += 1
 
     nodes, edges = [], []
     for cid, c in concepts.items():
         content = c["content"]
-        href, kind, source = None, None, None
+        href, kind, source, host = None, None, None, None
 
         if "markdown" in content:
             kind = "markdown"
@@ -270,6 +320,7 @@ def build(concepts: dict[str, dict], out: Path, args: argparse.Namespace) -> Non
                 encoding="utf-8",
             )
             href = f"concepts/{cid}.html"
+            host = "local"
 
         elif "notebook" in content:
             kind = "notebook"
@@ -277,10 +328,20 @@ def build(concepts: dict[str, dict], out: Path, args: argparse.Namespace) -> Non
             rel = nb.relative_to(REPO).as_posix()
             if gh_base:
                 source = gh_base + urllib.parse.quote(rel)
-            mode = "static" if args.static_notebooks else content.get("export", "wasm")
             nb_dir = out / "notebooks" / cid
             index = nb_dir / "index.html"
+
+            if not exported(c):
+                href = molab + urllib.parse.quote(rel)
+                host = "molab"
+                shutil.rmtree(nb_dir, ignore_errors=True)  # drop any earlier local export
+                print(f"- {cid}: linked to molab")
+                nodes.append(node_entry(c, cid, kind, href, source, host, node_size(c, degree[cid])))
+                continue
+
+            mode = "static" if args.static_notebooks else content["export"]
             href = f"notebooks/{cid}/index.html"
+            host = "local"
 
             fresh = (index.exists() and index.stat().st_mtime >= nb.stat().st_mtime
                      and not (nb_dir / ".placeholder").exists())
@@ -296,25 +357,38 @@ def build(concepts: dict[str, dict], out: Path, args: argparse.Namespace) -> Non
             elif not index.exists() or (nb_dir / ".placeholder").exists():
                 write_placeholder(nb_dir, c, cid, rel, source)
 
-        nodes.append({
-            "id": cid,
-            "title": c["title"],
-            "summary": c["summary"],
-            "tags": c["tags"],
-            "goals": c["goals"],
-            "resources": c["resources"],
-            "kind": kind,
-            "href": href,
-            "source": source,
-        })
+        nodes.append(node_entry(c, cid, kind, href, source, host, node_size(c, degree[cid])))
+
+    for cid, c in concepts.items():
         for p in c["prerequisites"]:
             edges.append({"source": p["id"], "target": cid, "type": p["type"], "reason": p["reason"]})
+
+    notebooks_dir = out / "notebooks"
+    if notebooks_dir.is_dir() and not any(notebooks_dir.iterdir()):
+        notebooks_dir.rmdir()
 
     graph = {"nodes": nodes, "edges": edges}
     (out / "graph.json").write_text(json.dumps(graph, indent=2), encoding="utf-8")
     # Also as a script so index.html works when opened via file:// (no fetch needed).
     (out / "graph.js").write_text("window.KG_DATA = " + json.dumps(graph) + ";\n", encoding="utf-8")
     print(f"Built {len(nodes)} concepts, {len(edges)} edges -> {out}")
+
+
+def node_entry(c: dict, cid: str, kind: str | None, href: str | None,
+               source: str | None, host: str | None, size: float) -> dict:
+    return {
+        "id": cid,
+        "title": c["title"],
+        "summary": c["summary"],
+        "tags": c["tags"],
+        "goals": c["goals"],
+        "resources": c["resources"],
+        "kind": kind,
+        "href": href,
+        "source": source,
+        "host": host,
+        "size": size,
+    }
 
 
 def write_placeholder(nb_dir: Path, c: dict, cid: str, rel: str, source: str | None) -> None:
@@ -345,9 +419,11 @@ def main() -> None:
     ap.add_argument("--check", action="store_true", help="validate concepts only, don't build")
     ap.add_argument("--serve", action="store_true", help="serve the site after building")
     ap.add_argument("--port", type=int, default=8000)
-    ap.add_argument("--force", action="store_true", help="re-export notebooks even if up to date")
-    ap.add_argument("--skip-notebooks", action="store_true", help="don't export notebooks (placeholders only)")
-    ap.add_argument("--static-notebooks", action="store_true", help="export every notebook as static HTML")
+    ap.add_argument("--force", action="store_true", help="re-export exported notebooks even if up to date")
+    ap.add_argument("--skip-notebooks", action="store_true",
+                    help="don't run marimo for exported notebooks (placeholders only)")
+    ap.add_argument("--static-notebooks", action="store_true",
+                    help="export every notebook into the site as static HTML instead of linking to molab")
     ap.add_argument("--sandbox", action="store_true",
                     help="pass --sandbox to static exports (uses each notebook's PEP 723 deps via uv)")
     ap.add_argument("--marimo-cmd", help='command used to run marimo, e.g. "uvx marimo"')
@@ -363,7 +439,11 @@ def main() -> None:
         return
 
     out = args.out.resolve()
-    build(concepts, out, args)
+    try:
+        build(concepts, out, args)
+    except BuildError as e:
+        print(f"Build failed: {e}", file=sys.stderr)
+        sys.exit(1)
     if args.serve:
         serve(out, args.port)
 
