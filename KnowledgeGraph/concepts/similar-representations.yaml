@@ -6,14 +6,23 @@ prerequisites:
   - id: neural-network-basics
     type: hard
     reason: The experiments train and compare one-hidden-layer networks.
-  - id: linear-algebra
+  - id: representation-similarity
     type: hard
-    reason: CKA and linear maps between hidden layers are linear-algebraic comparisons.
-  - id: generalization
+    reason: Comparisons use RSMs, linear CKA and linear maps.
+  - id: memorization
+    type: hard
+    reason: Section 1 compares networks that memorize random labels.
+  - id: hierarchical-data
+    type: hard
+    reason: An experiment trains on the Random Hierarchy Model.
+  - id: parameter-symmetries
     type: soft
-    reason: Starts from networks that memorize random labels (Zhang et al.).
+    reason: Parameter symmetries are the main dispute with the hypothesis.
+  - id: implicit-bias
+    type: soft
+    reason: Which representation training picks when many fit.
 content:
-  notebook: ../Week12_13/Similar_Representations.py
+  notebook: ../Core_Concepts/Similar_Representations.py
 goals:
   - State the platonic representation hypothesis
   - Compare two networks' representations with linear CKA and a fitted linear map

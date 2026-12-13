@@ -1,0 +1,20 @@
+id: symmetry
+title: Symmetry, Noether & Symmetry Breaking
+summary: Transformations that leave a function unchanged. Continuous symmetries give conserved quantities (Noether), and symmetric functions can have non-symmetric minima, so systems break the symmetry by picking one.
+tags: [physics, math]
+prerequisites:
+  - id: linear-algebra
+    type: hard
+    reason: Symmetries are written as matrix transformations (rotations, rescalings).
+  - id: multivariable-calculus
+    type: hard
+    reason: Noether's argument uses gradients and the chain rule along a trajectory.
+content:
+  markdown: content/symmetry.md
+goals:
+  - State Noether's theorem for gradient flow
+  - Explain spontaneous symmetry breaking with the double-well $-\tfrac r2\phi^2 + \tfrac14\phi^4$
+  - Distinguish a pitchfork bifurcation from a Goldstone (flat) direction
+resources:
+  - title: Kunin et al. (2021) — Neural Mechanics, Symmetry and Broken Conservation Laws in Deep Learning Dynamics
+    url: https://arxiv.org/abs/2012.04728

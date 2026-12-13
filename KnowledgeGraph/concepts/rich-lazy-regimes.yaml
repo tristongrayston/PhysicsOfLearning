@@ -1,0 +1,25 @@
+id: rich-lazy-regimes
+title: Rich vs Lazy Training
+summary: With a large initialization scale a network barely moves and acts as a fixed kernel (lazy). With a small one it learns features (rich). The scale, and the conserved layer imbalance, set which regime applies.
+tags: [ml]
+prerequisites:
+  - id: neural-tangent-kernel
+    type: hard
+    reason: The lazy regime is training with a fixed tangent kernel.
+  - id: parameter-symmetries
+    type: soft
+    reason: The conserved imbalance controls how fast training becomes rich.
+  - id: deep-linear-networks
+    type: soft
+    reason: Deep linear networks give a solvable example of rich dynamics.
+content:
+  markdown: content/rich-lazy-regimes.md
+goals:
+  - Explain why the distance travelled scales as $1/\alpha$ in the lazy regime
+  - Relate initialization scale to feature learning
+  - Describe the tension between flexibility and weight-norm growth
+resources:
+  - title: Chizat, Oyallon & Bach (2019) — On Lazy Training in Differentiable Programming
+    url: https://arxiv.org/abs/1812.07956
+  - title: Woodworth et al. (2020) — Kernel and Rich Regimes in Overparametrized Models
+    url: https://arxiv.org/abs/2002.09277

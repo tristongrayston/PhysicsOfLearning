@@ -1,0 +1,27 @@
+id: parameter-symmetries
+title: Parameter Symmetries & Conserved Quantities
+summary: Weight changes that leave a network's function unchanged (rescaling, sign flips, permutations). Under gradient flow they conserve quantities such as the layer imbalance $W_1W_1^\top - W_2^\top W_2$, which shapes training and representations.
+tags: [ml, physics]
+prerequisites:
+  - id: symmetry
+    type: hard
+    reason: Conserved quantities follow from Noether's theorem.
+  - id: gradient-descent
+    type: hard
+    reason: Conservation holds exactly under gradient flow.
+  - id: neural-network-basics
+    type: hard
+    reason: The symmetries act on a network's layer weights.
+content:
+  markdown: content/parameter-symmetries.md
+goals:
+  - Show that $W_1 \to AW_1$, $W_2 \to W_2A^{-1}$ leaves a linear network unchanged
+  - Prove $W_1W_1^\top - W_2^\top W_2$ is conserved under gradient flow
+  - Explain why equal functions need not mean equal representations
+resources:
+  - title: Kunin et al. (2021) — Neural Mechanics, Symmetry and Broken Conservation Laws in Deep Learning Dynamics
+    url: https://arxiv.org/abs/2012.04728
+  - title: Kunin et al. (2024) — Get Rich Quick, Exact Solutions Reveal How Unbalanced Initializations Promote Rapid Feature Learning
+    url: https://arxiv.org/abs/2406.06158
+  - title: Theiss et al. (2026) — Parameter Symmetries Determine Representational Geometry in Overparameterized Nonlinear Networks
+    url: https://arxiv.org/abs/2609.39078

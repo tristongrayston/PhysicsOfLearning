@@ -1,0 +1,21 @@
+id: memorization
+title: Memorization & Random Labels
+summary: Standard networks can fit randomly labelled data perfectly, so capacity alone cannot explain generalization. On real data they fit shared structure first and memorize noise later.
+tags: [ml]
+prerequisites:
+  - id: generalization
+    type: hard
+    reason: Memorization is zero training error with no reduction in population risk.
+  - id: neural-network-basics
+    type: hard
+    reason: The experiments train standard networks.
+content:
+  markdown: content/memorization.md
+goals:
+  - Summarize the random-label experiment of Zhang et al.
+  - Explain why structure-before-noise points to an implicit bias
+resources:
+  - title: Zhang et al. (2017) — Understanding Deep Learning Requires Rethinking Generalization
+    url: https://arxiv.org/abs/1611.03530
+  - title: Arpit et al. (2017) — A Closer Look at Memorization in Deep Networks
+    url: https://arxiv.org/abs/1706.05394

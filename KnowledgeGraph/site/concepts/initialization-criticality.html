@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criticality at Initialization (Edge of Chaos)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=initialization-criticality">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="criticality-at-initialization-edge-of-chaos">Criticality at Initialization (Edge of Chaos)</h1>
+<p>Initialize weights with variance $\sigma_w^2/n$ and biases with variance $\sigma_b^2$, and push two inputs through a deep random network. How their similarity evolves with depth depends on $(\sigma_w^2, \sigma_b^2)$ and the activation (Poole et al. 2016; Schoenholz et al. 2017).</p>
+<ul>
+<li><strong>Ordered phase:</strong> distinct inputs are pulled together, so deep layers cannot tell them apart. Gradients vanish.</li>
+<li><strong>Chaotic phase:</strong> nearby inputs are pushed apart until their representations decorrelate. Gradients explode.</li>
+<li><strong>Critical line (edge of chaos):</strong> neither happens, and input similarity is preserved with depth.</li>
+</ul>
+<h2 id="depth-scale">Depth scale</h2>
+<p>Off criticality, signals and gradients grow or shrink exponentially over a <strong>depth scale</strong> $\xi$, which diverges at criticality. Networks much deeper than $\xi$ get no useful gradient signal. This was the original argument that deep networks must be initialized near criticality. Residual connections with LayerNorm make a network critical for any initialization (Doshi, He &amp; Gromov 2023), so modern architectures get criticality from their design rather than from tuning $\sigma_w$.</p>
+<h2 id="physics-view">Physics view</h2>
+<ul>
+<li>The transition behaves like a magnet's: weight variance plays the role of temperature and $\xi$ that of the correlation length. Activations fall into universality classes with shared critical exponents (Roberts, Yaida &amp; Hanin 2022).</li>
+<li>At infinite width a randomly initialized network is a <strong>Gaussian process</strong>, a free field theory. Finite width adds non-Gaussian corrections that act like interactions (Halverson, Maiti &amp; Stoner 2021).</li>
+</ul>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Solution Biases</em>: "Criticality: the variance of the initialization" and the physics analogies.</li>
+<li><em>Networks Learn Coarse Concepts First</em>: the free vs interacting picture (linear network as a free theory).</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

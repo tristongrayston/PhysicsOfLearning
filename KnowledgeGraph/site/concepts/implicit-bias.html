@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implicit Bias of Gradient Descent</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=implicit-bias">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="implicit-bias-of-gradient-descent">Implicit Bias of Gradient Descent</h1>
+<p>A network is <strong>overparameterized</strong> when it has more free parameters than it needs to fit its training data exactly. Many parameter settings, often computing very different functions, then reach zero training loss. The <strong>implicit bias</strong> of an optimizer is its preference among those equally good solutions: the one it actually finds, without any explicit regularizer asking for it.</p>
+<h2 id="sources-of-the-bias">Sources of the bias</h2>
+<ul>
+<li><strong>Initialization:</strong> scale and direction of $w_0$ decide whether training is lazy or rich, and which solution it reaches.</li>
+<li><strong>Dynamics:</strong> gradient descent learns strong, shared structure before weak, specific structure. In linear networks, modes are learned in order of singular value.</li>
+<li><strong>Hyperparameters:</strong> step size caps the sharpness of the minima gradient descent can settle in (at most $2/\eta$), and minibatch noise adds its own preferences.</li>
+</ul>
+<h2 id="simplicity-bias">Simplicity bias</h2>
+<p>Networks trained with SGD first use the low-order statistics of their inputs, such as means and covariances, and only later use higher-order cumulants (Refinetti, Ingrosso &amp; Goldt 2023). Early in training a linear classifier explains most of what the network does (Nakkiran et al. 2019). Since networks <em>can</em> memorize random labels yet fit real structure first, the order comes from the optimizer, not from a limit on capacity.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Networks Learn Coarse Concepts First</em>: coarse-to-fine order as an implicit bias, and its exceptions (grokking, shortcut learning).</li>
+<li><em>Solution Biases</em>: the initialization determines the solution.</li>
+<li><em>Similar Representations</em>: when many functions fit, which representation does training pick?</li>
+<li><em>Hyperparameter Disentanglement</em>: the step size changes the trajectory and the solution.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

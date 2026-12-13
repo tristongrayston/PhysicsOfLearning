@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Tangent Kernel &amp; Linearization</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=neural-tangent-kernel">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="neural-tangent-kernel-linearization">Neural Tangent Kernel &amp; Linearization</h1>
+<p>Expanding a network to first order around its initial parameters $w_0$ gives</p>
+<p>$$f(x; w) \approx f(x; w_0) + \nabla_w f(x; w_0)\cdot(w - w_0).$$</p>
+<p>This is linear in $w$, though not in $x$. Training the linearized model by gradient descent is a <strong>kernel method</strong> with the <strong>neural tangent kernel</strong></p>
+<p>$$\Theta(x, x') = \nabla_w f(x)\cdot\nabla_w f(x').$$</p>
+<p>$\Theta(x, x')$ measures how much a gradient step on input $x$ moves the output on input $x'$.</p>
+<h2 id="when-the-kernel-stays-fixed">When the kernel stays fixed</h2>
+<p>In the infinite-width limit with standard scaling, or whenever the output is scaled up by a large factor $\alpha$, the parameters reach a minimizer before $\Theta$ changes appreciably. Training is then exactly kernel regression with the initial kernel. This is the <strong>lazy</strong> regime: the network's features $\nabla_w f$ are fixed at initialization and only reweighted.</p>
+<h2 id="when-it-doesnt">When it doesn't</h2>
+<p>If the kernel changes during training, the network is <strong>learning features</strong>. The kernel can rotate toward the task (silent alignment) and grow in scale, so the final kernel differs from the initial one.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Solution Biases</em>: lazy training as linearization around $w_0$, and fine-tuning described by the same linearization (Malladi et al. 2023).</li>
+<li><em>Limits of Learning</em>: the lazy/NTK side of rich vs lazy.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

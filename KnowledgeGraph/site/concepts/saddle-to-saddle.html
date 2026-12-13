@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saddles, Plateaus &amp; Saddle-to-Saddle Dynamics</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=saddle-to-saddle">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="saddles-plateaus-saddle-to-saddle-dynamics">Saddles, Plateaus &amp; Saddle-to-Saddle Dynamics</h1>
+<p>A <strong>saddle point</strong> is a critical point ($\nabla L = 0$) where the loss curves up in some directions and down in others, so the Hessian has eigenvalues of both signs.</p>
+<h2 id="why-training-stalls">Why training stalls</h2>
+<p>Near a saddle the gradient is tiny, so gradient descent moves slowly, and the loss sits on a <strong>plateau</strong>. Escape happens along the Hessian's negative-curvature directions. The displacement grows exponentially, $\delta(t) \propto e^{|\lambda| t}$, so the time to escape from a distance $\delta_0$ scales as $\frac{1}{|\lambda|}\ln\frac{1}{\delta_0}$. Starting closer to the saddle means a longer plateau.</p>
+<h2 id="saddle-to-saddle-dynamics">Saddle-to-saddle dynamics</h2>
+<p>In a deep linear network the origin $W_1 = W_2 = 0$ is a saddle. From small initialization, gradient descent escapes along the strongest mode, learns it, and then stalls near a new saddle where only that mode is learned. It then escapes along the next mode, and so on (Jacot et al. 2021). Each escape is one drop in a <strong>staircase</strong> of plateaus and drops in the loss, and the network learns one new direction per step. Because each plateau is followed by a sharp drop, learning looks like a sequence of discrete skills.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Networks Learn Coarse Concepts First</em>: the staircase loss on hierarchical data and the "origin is a saddle" glossary entry.</li>
+<li><em>Solution Biases</em>: silent alignment happens while the network sits on the first plateau.</li>
+<li><em>Scaling Laws</em>: modes switching on sharply is the dynamical picture behind discrete quanta.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

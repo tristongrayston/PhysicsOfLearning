@@ -1,0 +1,16 @@
+id: critical-batch-size
+title: Critical Batch Size
+summary: Steps and samples to reach a target loss trade off along a hyperbola. Its knee, $B_{\text{crit}} = E_{\min}/S_{\min}$, separates perfect scaling from diminishing returns and is predicted by the gradient noise scale.
+tags: [optimization]
+prerequisites:
+  - id: gradient-noise
+    type: hard
+    reason: $B_{\text{crit}}$ is predicted by the gradient noise scale.
+content:
+  markdown: content/critical-batch-size.md
+goals:
+  - Write $S(B)$ and $E(B)$ and find the batch size where both double
+  - Explain perfect scaling vs diminishing returns
+resources:
+  - title: McCandlish et al. (2018) — An Empirical Model of Large-Batch Training
+    url: https://arxiv.org/abs/1812.06162

@@ -1,0 +1,21 @@
+id: hierarchical-data
+title: Hierarchical & Compositional Data Models
+summary: Synthetic datasets with known hierarchical structure, from tree-structured features to the Random Hierarchy Model, used to study how networks learn coarse-to-fine and compositional structure.
+tags: [ml]
+prerequisites:
+  - id: probability-basics
+    type: hard
+    reason: Data is sampled from a generative model.
+  - id: eigendecomposition-svd
+    type: soft
+    reason: The hierarchy shows up as block structure in the SVD of the data.
+content:
+  markdown: content/hierarchical-data.md
+goals:
+  - Generate items and features from a binary tree and predict its singular modes
+  - Describe the Random Hierarchy Model and synonymic insensitivity
+resources:
+  - title: Saxe, McClelland & Ganguli (2019) — A mathematical theory of semantic development in deep neural networks
+    url: https://doi.org/10.1073/pnas.1820226116
+  - title: Cagnetta et al. (2024) — How Deep Neural Networks Learn Compositional Data, The Random Hierarchy Model
+    url: https://arxiv.org/abs/2307.02129

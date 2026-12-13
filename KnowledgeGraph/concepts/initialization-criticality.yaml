@@ -1,0 +1,27 @@
+id: initialization-criticality
+title: Criticality at Initialization (Edge of Chaos)
+summary: Weight and bias variances place a deep random network in an ordered or chaotic phase. At the critical line between them, input similarity survives depth and the depth scale $\xi$ diverges.
+tags: [ml, physics]
+prerequisites:
+  - id: neural-network-basics
+    type: hard
+    reason: Concerns signal propagation through layers at initialization.
+  - id: phase-transitions
+    type: hard
+    reason: The ordered–chaotic boundary is a phase transition with a diverging length scale.
+  - id: probability-basics
+    type: soft
+    reason: Weights are random variables, and wide networks are Gaussian processes.
+content:
+  markdown: content/initialization-criticality.md
+goals:
+  - Describe the ordered and chaotic phases of signal propagation
+  - Explain why trainable depth is limited by $\xi$ off criticality
+  - Relate infinite-width networks to Gaussian processes (free theories)
+resources:
+  - title: Poole et al. (2016) — Exponential expressivity in deep neural networks through transient chaos
+    url: https://arxiv.org/abs/1606.05340
+  - title: Schoenholz et al. (2017) — Deep Information Propagation
+    url: https://arxiv.org/abs/1611.01232
+  - title: Roberts, Yaida & Hanin (2022) — The Principles of Deep Learning Theory
+    url: https://arxiv.org/abs/2106.10165

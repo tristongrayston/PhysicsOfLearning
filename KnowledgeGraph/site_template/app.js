@@ -84,7 +84,7 @@ if (typeof document !== "undefined") {
   let selected = null;
   let planTarget = null;
 
-  /* ---------- colors from CSS tokens (theme aware) ---------- */
+  /* ---------- colors from CSS tokens ---------- */
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const groupOf = (n) => {
     const t = n.tags || [];
@@ -94,84 +94,221 @@ if (typeof document !== "undefined") {
     if (t.includes("ml") || t.includes("optimization")) return "ml";
     return "other";
   };
+  const colorOf = (n) => css(`--c-${n.data("group")}`);
+
+  /* ---------- look & feel constants ---------- */
+  const DIM = 0.28;          // rest opacity of non-core nodes; also what unrelated nodes drop to while one is highlighted
+  const EDGE_REST = 0.35;    // rest opacity of edges (core-to-core edges a little stronger)
+  const EDGE_DIM = 0.06;     // unrelated edges while a node is highlighted
+  const CORE_R = 110;        // radius of the circle the core concepts sit on
+  const SEED_R = 420;        // starting radius for every other concept
+  const R_MIN = 290;         // non-core concepts end up at least this far from the centre
 
   const nodeScale = (n) => Math.max(0.6, Math.min(Number(n.data("size")) || 1, 3));
+  // `size` (from build.py: connections, notebook bump, or YAML override) scales the circle.
+  const diameter = (n) => (n.data("core") ? 1.5 : 1) * (14 + 12 * nodeScale(n));
 
   function buildStyle() {
     return [
       {
-        // Pill-shaped nodes; `size` (from build.py: connections, notebook bump, or YAML override) scales them.
         selector: "node",
         style: {
-          label: "data(label)",
-          "background-color": (n) => css(`--c-${n.data("group")}`),
-          color: css("--node-text"),
-          "font-size": (n) => Math.round(12 + 2.5 * (nodeScale(n) - 1)),
-          "font-weight": 600,
-          "text-wrap": "wrap",
-          "text-max-width": (n) => 118 * nodeScale(n),
-          "text-valign": "center",
-          "text-halign": "center",
-          shape: "round-rectangle",
-          width: (n) => 150 * nodeScale(n),
-          height: (n) => 44 * Math.sqrt(nodeScale(n)) + 8,
-          "corner-radius": (n) => (44 * Math.sqrt(nodeScale(n)) + 8) / 2,
-          padding: 6,
+          shape: "ellipse",
+          width: diameter,
+          height: diameter,
+          "background-color": colorOf,
           "border-width": 0,
-          "transition-property": "opacity, border-width",
-          "transition-duration": "150ms",
+          opacity: DIM,
+          label: "data(label)",
+          color: css("--text"),
+          "font-size": 11,
+          "font-weight": 500,
+          "text-valign": "bottom",
+          "text-halign": "center",
+          "text-margin-y": 6,
+          "text-wrap": "wrap",
+          "text-max-width": 120,
+          "text-outline-color": css("--bg"),
+          "text-outline-width": 2,
+          "min-zoomed-font-size": 7,
+          "transition-property": "opacity, underlay-opacity, border-width",
+          "transition-duration": "200ms",
+        },
+      },
+      {
+        // Core concepts: full opacity, larger label, soft glow in their own colour.
+        selector: "node[?core]",
+        style: {
+          opacity: 1,
+          "font-size": 13,
+          "font-weight": 700,
+          "underlay-color": colorOf,
+          "underlay-padding": 10,
+          "underlay-opacity": 0.3,
+          "underlay-shape": "ellipse",
+          "z-index": 10,
         },
       },
       {
         // Notebook concepts get a thin outer ring so they read as "runnable".
         selector: "node[?notebook]",
         style: {
-          "outline-width": 2,
-          "outline-offset": 2,
-          "outline-color": (n) => css(`--c-${n.data("group")}`),
-          "outline-opacity": 0.9,
+          "outline-width": 1.5,
+          "outline-offset": 3,
+          "outline-color": colorOf,
+          "outline-opacity": 0.8,
         },
       },
       {
         selector: "edge",
         style: {
-          width: 1.6,
+          width: 1,
+          opacity: EDGE_REST,
           "line-color": css("--edge"),
           "target-arrow-color": css("--edge"),
           "target-arrow-shape": "triangle",
-          "arrow-scale": 0.9,
+          "arrow-scale": 0.7,
           "curve-style": "bezier",
+          "transition-property": "opacity, line-color, target-arrow-color, width",
+          "transition-duration": "200ms",
         },
       },
-      { selector: "edge[type = 'soft']", style: { "line-style": "dashed" } },
-      { selector: "node.known", style: { opacity: 0.38 } },
-      { selector: "node.match", style: { "border-width": 3, "border-color": css("--highlight") } },
-      { selector: "node:selected", style: { "border-width": 4, "border-color": css("--text") } },
-      { selector: ".faded", style: { opacity: 0.15 } },
-      { selector: "edge.in-plan", style: { "line-color": css("--highlight"), "target-arrow-color": css("--highlight"), width: 2.6 } },
-      { selector: "node.plan-target", style: { "border-width": 4, "border-color": css("--highlight") } },
+      { selector: "edge[?coreEdge]", style: { opacity: 0.6 } },
+      { selector: "edge[type = 'soft']", style: { "line-style": "dashed", "line-dash-pattern": [4, 4] } },
+      { selector: "node.known", style: { "background-opacity": 0.45, "border-width": 1.5, "border-style": "dashed", "border-color": css("--muted") } },
+      { selector: "node.match", style: { "border-width": 3, "border-style": "solid", "border-color": css("--highlight") } },
+
+      /* hover / click highlight */
+      { selector: "node.hl-dim", style: { opacity: DIM, "underlay-opacity": 0.08 } },
+      { selector: "edge.hl-dim", style: { opacity: EDGE_DIM } },
+      { selector: "node.hl-near", style: { opacity: 1 } },
+      {
+        selector: "node.hl-focus",
+        style: {
+          opacity: 1,
+          "underlay-color": colorOf,
+          "underlay-padding": 12,
+          "underlay-opacity": 0.45,
+          "underlay-shape": "ellipse",
+          "z-index": 20,
+        },
+      },
+      {
+        selector: "edge.hl-edge",
+        style: {
+          opacity: 1,
+          width: 2,
+          "line-color": (e) => e.data("hlColor") || css("--edge"),
+          "target-arrow-color": (e) => e.data("hlColor") || css("--edge"),
+          "z-index": 5,
+        },
+      },
+      { selector: "node:selected", style: { "border-width": 2.5, "border-style": "solid", "border-color": css("--text") } },
+
+      /* learning plan (wins over everything above) */
+      { selector: ".faded", style: { opacity: 0.1, "underlay-opacity": 0 } },
+      { selector: "node.in-plan", style: { opacity: 1 } },
+      { selector: "edge.in-plan", style: { opacity: 1, "line-color": css("--highlight"), "target-arrow-color": css("--highlight"), width: 2.2 } },
+      { selector: "node.plan-target", style: { "border-width": 3, "border-style": "solid", "border-color": css("--highlight") } },
     ];
   }
 
+  const coreIds = new Set(data.nodes.filter((n) => n.core).map((n) => n.id));
   const cy = cytoscape({
     container: $("#cy"),
     elements: [
       ...data.nodes.map((n) => ({
-        data: { id: n.id, label: n.title, group: groupOf(n), size: n.size ?? 1, notebook: n.kind === "notebook" },
+        data: { id: n.id, label: n.title, group: groupOf(n), size: n.size ?? 1, notebook: n.kind === "notebook", core: !!n.core },
       })),
-      ...data.edges.map((e, i) => ({ data: { id: `e${i}`, source: e.source, target: e.target, type: e.type } })),
+      ...data.edges.map((e, i) => ({
+        data: { id: `e${i}`, source: e.source, target: e.target, type: e.type, coreEdge: coreIds.has(e.source) && coreIds.has(e.target) },
+      })),
     ],
     style: buildStyle(),
-    layout: { name: "dagre", rankDir: "TB", nodeSep: 40, rankSep: 85, edgeSep: 12 },
-    minZoom: 0.2,
-    maxZoom: 2.5,
+    layout: { name: "preset" },
+    minZoom: 0.15,
+    maxZoom: 3,
     wheelSensitivity: 0.3,
     selectionType: "single",
     autoungrabify: false,
   });
 
-  // Re-read tokens when the OS theme flips.
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => cy.style(buildStyle()));
+  /* ---------- layout: core concepts in the centre, everything else around them ---------- */
+  function runLayout(done) {
+    const byGroupThenId = (a, b) => a.data("group").localeCompare(b.data("group")) || a.id().localeCompare(b.id());
+    const core = cy.nodes("[?core]").sort((a, b) => a.id().localeCompare(b.id()));
+    const rest = cy.nodes("[!core]").sort(byGroupThenId);
+    const onCircle = (i, k, r) => k === 1 ? { x: 0, y: 0 }
+      : { x: r * Math.cos((2 * Math.PI * i) / k - Math.PI / 2), y: r * Math.sin((2 * Math.PI * i) / k - Math.PI / 2) };
+
+    // Deterministic seed (no randomness), so the map looks the same on every visit.
+    const fixed = core.map((n, i) => ({ nodeId: n.id(), position: onCircle(i, core.length, CORE_R) }));
+    core.forEach((n, i) => n.position(onCircle(i, core.length, CORE_R)));
+    rest.forEach((n, i) => n.position(onCircle(i, rest.length, SEED_R)));
+
+    const layout = cy.layout({
+      name: "fcose",
+      quality: "proof",
+      randomize: false,
+      animate: false,
+      fit: false,
+      nodeDimensionsIncludeLabels: true,
+      packComponents: false,
+      nodeRepulsion: 9000,
+      idealEdgeLength: 110,
+      edgeElasticity: 0.35,
+      nodeSeparation: 60,
+      gravity: 0.05,
+      gravityRange: 3.8,
+      numIter: 4000,
+      fixedNodeConstraint: core.length ? fixed : undefined,
+    });
+    layout.one("layoutstop", () => {
+      // Shift every non-core node straight outward by the same amount so the closest one sits at R_MIN.
+      // A uniform radial shift never brings two nodes closer, so it can't create overlaps.
+      const c = core.length
+        ? { x: core.reduce((s, n) => s + n.position("x"), 0) / core.length, y: core.reduce((s, n) => s + n.position("y"), 0) / core.length }
+        : { x: 0, y: 0 };
+      const radius = (n) => Math.hypot(n.position("x") - c.x, n.position("y") - c.y);
+      const minR = rest.length ? Math.min(...rest.map(radius)) : R_MIN;
+      const shift = Math.max(0, R_MIN - minR);
+      if (core.length && shift > 0) {
+        cy.batch(() => rest.forEach((n) => {
+          const r = radius(n) || 1;
+          const k = (r + shift) / r;
+          n.position({ x: c.x + (n.position("x") - c.x) * k, y: c.y + (n.position("y") - c.y) * k });
+        }));
+      }
+      cy.fit(undefined, 40);
+      done?.();
+    });
+    layout.run();
+  }
+
+  /* ---------- hover / click highlight ---------- */
+  let locked = null; // node id whose neighbourhood stays lit after a click
+
+  function clearHighlight() {
+    cy.elements().removeClass("hl-dim hl-near hl-focus hl-edge");
+  }
+  function highlight(id) {
+    const node = cy.getElementById(id);
+    if (node.empty()) return;
+    const hood = node.closedNeighborhood();
+    const color = colorOf(node);
+    cy.batch(() => {
+      clearHighlight();
+      cy.elements().not(hood).addClass("hl-dim");
+      hood.nodes().addClass("hl-near");
+      node.addClass("hl-focus");
+      hood.edges().forEach((e) => { e.data("hlColor", color); e.addClass("hl-edge"); });
+    });
+  }
+  // Back to whatever should show when the pointer isn't over a node.
+  function restoreHighlight() {
+    if (!planTarget && locked) highlight(locked);
+    else clearHighlight();
+  }
 
   /* ---------- rendering helpers ---------- */
   function typeset(el) {
@@ -194,8 +331,10 @@ if (typeof document !== "undefined") {
     const n = idx.byId[id];
     if (!n) return;
     selected = id;
+    locked = id;
     cy.$(":selected").unselect();
     cy.getElementById(id).select();
+    if (!planTarget) highlight(id);
 
     const edgeList = (list) => list.length
       ? `<ul>${list.map((p) => `<li>${conceptLink(p.id)} <span class="edge-type">${p.type === "hard" ? "required" : "helpful"}</span>${p.reason ? `<span class="reason">${esc(p.reason)}</span>` : ""}</li>`).join("")}</ul>`
@@ -228,8 +367,9 @@ if (typeof document !== "undefined") {
     const inPlan = new Set(order);
 
     cy.batch(() => {
+      clearHighlight();
       cy.elements().removeClass("faded in-plan plan-target");
-      cy.nodes().forEach((n) => { if (!inPlan.has(n.id())) n.addClass("faded"); });
+      cy.nodes().forEach((n) => n.addClass(inPlan.has(n.id()) ? "in-plan" : "faded"));
       cy.edges().forEach((e) => {
         const okType = softToggle.checked || e.data("type") === "hard";
         if (okType && inPlan.has(e.source().id()) && inPlan.has(e.target().id())) e.addClass("in-plan");
@@ -258,6 +398,7 @@ if (typeof document !== "undefined") {
   function clearPlan() {
     planTarget = null;
     cy.elements().removeClass("faded in-plan plan-target");
+    restoreHighlight();
     $("#plan").hidden = true;
     $("#clear-plan").hidden = true;
     setHash(selected ? { concept: selected } : {});
@@ -280,6 +421,20 @@ if (typeof document !== "undefined") {
 
   /* ---------- events ---------- */
   cy.on("tap", "node", (evt) => showDetails(evt.target.id()));
+  cy.on("tap", (evt) => {
+    if (evt.target !== cy) return; // background click: unlock
+    locked = null;
+    cy.$(":selected").unselect();
+    restoreHighlight();
+  });
+  cy.on("mouseover", "node", (evt) => {
+    cy.container().style.cursor = "pointer";
+    if (!planTarget && !locked) highlight(evt.target.id());
+  });
+  cy.on("mouseout", "node", () => {
+    cy.container().style.cursor = "";
+    restoreHighlight();
+  });
 
   document.addEventListener("click", (e) => {
     const go = e.target.closest("[data-goto]");
@@ -301,7 +456,7 @@ if (typeof document !== "undefined") {
     if (planTarget) showPlan(planTarget);
   });
   $("#clear-plan").addEventListener("click", clearPlan);
-  $("#fit").addEventListener("click", () => cy.animate({ fit: { padding: 30 }, duration: 250 }));
+  $("#fit").addEventListener("click", () => cy.animate({ fit: { padding: 40 }, duration: 250 }));
 
   /* ---------- search ---------- */
   $("#concept-list").innerHTML = data.nodes.map((n) => `<option value="${esc(n.title)}"></option>`).join("");
@@ -325,5 +480,5 @@ if (typeof document !== "undefined") {
 
   /* ---------- init ---------- */
   refreshKnownClasses();
-  cy.ready(() => { cy.fit(undefined, 30); readHash(); });
+  cy.ready(() => runLayout(readHash));
 }

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Linear Network Dynamics</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=deep-linear-networks">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="deep-linear-network-dynamics">Deep Linear Network Dynamics</h1>
+<p>A <strong>deep linear network</strong> $f(x) = W_2 W_1 x$ computes a linear function, but its loss is non-convex in $(W_1, W_2)$, so its <em>learning dynamics</em> are nonlinear. It is the simplest model in which those dynamics can be solved exactly (Saxe, McClelland &amp; Ganguli 2014).</p>
+<h2 id="setup">Setup</h2>
+<p>With <strong>whitened</strong> inputs ($\Sigma^{xx} = I$), squared-error learning depends only on the <strong>input–output correlation matrix</strong> and its SVD,</p>
+<p>$$\Sigma^{yx} = \frac1P\sum_i y_i x_i^\top = U S V^\top = \sum_\alpha s_\alpha\, u_\alpha v_\alpha^\top.$$</p>
+<p>Each <strong>singular mode</strong> $(u_\alpha, s_\alpha, v_\alpha)$ maps a pattern over inputs $v_\alpha$ to a pattern over outputs $u_\alpha$ with strength $s_\alpha$.</p>
+<h2 id="mode-by-mode-learning">Mode-by-mode learning</h2>
+<p>From small, <strong>decoupled</strong> (mode-aligned, balanced) initial conditions under gradient flow, the modes do not interact, like the normal modes of coupled oscillators. Each mode's learned strength $u_\alpha(t)$ follows a sigmoid:</p>
+<p>$$u_\alpha(t) = \frac{s_\alpha\, e^{2 s_\alpha t/\tau}}{e^{2 s_\alpha t/\tau} - 1 + s_\alpha/u_0},$$</p>
+<p>rising from $u_0 \approx 0$ to $s_\alpha$ in a time $t_\alpha \sim \frac{\tau}{s_\alpha}\ln\frac{s_\alpha}{u_0}$. Stronger modes are learned first and each switches on almost all-or-nothing, which gives the staircase loss curve.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Networks Learn Coarse Concepts First</em>: hierarchical data puts coarse distinctions in the largest modes, so they are learned first.</li>
+<li><em>Scaling Laws</em>: the modes behave like the "quanta" of the quantization model, giving decomposability and ordering.</li>
+<li><em>Solution Biases</em>: the decoupled, balanced initial conditions the exact solution assumes.</li>
+<li><em>Hyperparameter Disentanglement</em>: a two-layer linear student is the test bed for measuring gradient noise.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

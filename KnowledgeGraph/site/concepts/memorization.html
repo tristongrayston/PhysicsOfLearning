@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memorization &amp; Random Labels</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=memorization">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="memorization-random-labels">Memorization &amp; Random Labels</h1>
+<p><strong>Memorization</strong> is fitting the training set exactly without learning a rule that transfers to new inputs.</p>
+<h2 id="networks-can-fit-anything">Networks can fit anything</h2>
+<p>Zhang et al. (2017) trained standard image networks on data whose labels were replaced by random ones. The networks still reached zero training error, though test accuracy stayed at chance. So these networks have enough capacity to fit every example without learning any shared structure, and capacity alone cannot explain why they generalize on real data.</p>
+<h2 id="structure-first-noise-later">Structure first, noise later</h2>
+<p>On real data with some noisy labels, networks fit the clean, shared patterns first and only later memorize the noisy examples (Arpit et al. 2017). Since shared structure is not needed to minimize the training loss, this ordering points to an implicit bias of training.</p>
+<h2 id="memorization-and-representations">Memorization and representations</h2>
+<p>When the labels are random, many different functions fit the data equally well. Two networks that both memorize the same set can disagree off the data and represent it in unrelated ways. That makes random labels a useful baseline when comparing representations.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Networks Learn Coarse Concepts First</em>: "Are there cases where this does not happen?"</li>
+<li><em>Similar Representations</em>: two networks memorizing the same random labels.</li>
+<li><em>Scaling Laws</em>: cited background (Arpit et al.).</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

@@ -12,8 +12,20 @@ prerequisites:
   - id: neural-network-basics
     type: hard
     reason: Experiments train neural networks of varying size.
+  - id: critical-batch-size
+    type: soft
+    reason: Kaplan et al. train near the critical batch size.
+  - id: memorization
+    type: soft
+    reason: Background on why capacity alone does not explain generalization.
+  - id: deep-linear-networks
+    type: soft
+    reason: Saxe's modes behave like the quanta of the quantization model.
+  - id: hierarchical-data
+    type: soft
+    reason: Structured data with discrete parts underlies the quantization model.
 content:
-  notebook: ../Week8_9/Scaling Laws.py
+  notebook: ../Core_Concepts/Scaling Laws.py
 goals:
   - Fit a scaling exponent from a loss-vs-parameters sweep
   - Explain the quantization model of neural scaling

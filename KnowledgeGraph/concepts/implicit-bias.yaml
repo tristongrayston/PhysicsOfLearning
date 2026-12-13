@@ -1,0 +1,25 @@
+id: implicit-bias
+title: Implicit Bias of Gradient Descent
+summary: When many parameter settings fit the data, the optimizer's dynamics, initialization and hyperparameters decide which one is found. Gradient descent tends to learn simple, shared structure first.
+tags: [ml, optimization]
+prerequisites:
+  - id: gradient-descent
+    type: hard
+    reason: The bias is a property of the optimizer's trajectory.
+  - id: generalization
+    type: hard
+    reason: Matters because different zero-training-loss solutions generalize differently.
+  - id: memorization
+    type: soft
+    reason: Random-label fitting shows the bias is not a capacity limit.
+content:
+  markdown: content/implicit-bias.md
+goals:
+  - Define overparameterization and implicit bias
+  - Name three sources of implicit bias (initialization, dynamics, hyperparameters)
+  - Describe the distributional simplicity bias
+resources:
+  - title: Refinetti, Ingrosso & Goldt (2023) — Neural networks trained with SGD learn distributions of increasing complexity
+    url: https://arxiv.org/abs/2211.11567
+  - title: Nakkiran et al. (2019) — SGD on Neural Networks Learns Functions of Increasing Complexity
+    url: https://arxiv.org/abs/1905.11604

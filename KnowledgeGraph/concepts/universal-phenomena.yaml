@@ -9,12 +9,18 @@ prerequisites:
   - id: semantic-development
     type: soft
     reason: Small-initialization alignment is assumed in Saxe et al. (2019).
-  - id: generalization
-    type: soft
-    reason: The Random Hierarchy Model is framed through sample complexity.
   - id: similar-representations
     type: soft
     reason: Converging representations are one of the universal phenomena discussed.
+  - id: hierarchical-data
+    type: hard
+    reason: The Random Hierarchy Model is the main dataset.
+  - id: silent-alignment
+    type: hard
+    reason: Small-initialization neuron alignment is one of the phenomena.
+  - id: representation-similarity
+    type: soft
+    reason: Converging representations are compared across networks.
 content:
   notebook: ../Week12_13/Universal_Representions.py
 goals:

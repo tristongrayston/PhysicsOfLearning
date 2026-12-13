@@ -18,3 +18,7 @@ Most analytic results about learning dynamics (deep linear networks, lazy traini
 
 - **Stochastic gradient descent** uses a minibatch estimate of $\nabla L$.
 - **Full-batch** gradient descent uses the exact gradient; it is the setting of the edge-of-stability phenomenon.
+
+## When the gradient-flow picture breaks
+
+Gradient flow is a good approximation only while $\eta$ is small compared with the inverse curvature, $\eta\,\lambda_{\max} \ll 2$. At the edge of stability $\eta\,\lambda_{\max} \approx 2$, and the discrete iterates oscillate in ways gradient flow cannot capture. Conservation laws that hold exactly under gradient flow are also broken slightly by finite steps.

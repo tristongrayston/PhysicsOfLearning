@@ -1,0 +1,19 @@
+id: gradient-noise
+title: Minibatch Gradient Noise
+summary: A batch gradient is an unbiased estimate of the full gradient with error $\operatorname{tr}(\Sigma)/B$. The ratio $B_{\text{noise}} = \operatorname{tr}(\Sigma)/\lVert G\rVert^2$ says when a batch is mostly signal, and it grows during training.
+tags: [optimization]
+prerequisites:
+  - id: gradient-descent
+    type: hard
+    reason: SGD replaces the full gradient with a batch estimate.
+  - id: probability-basics
+    type: hard
+    reason: The noise is the variance of a sample mean.
+content:
+  markdown: content/gradient-noise.md
+goals:
+  - Derive $\mathbb{E}\lVert g_B - G\rVert^2 = \operatorname{tr}(\Sigma)/B$
+  - Define the gradient noise scale and explain why it grows during training
+resources:
+  - title: McCandlish et al. (2018) — An Empirical Model of Large-Batch Training
+    url: https://arxiv.org/abs/1812.06162

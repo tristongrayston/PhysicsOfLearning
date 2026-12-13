@@ -1,19 +1,40 @@
 id: semantic-development
-title: Mathematical Theory of Semantic Development
-summary: Exact learning dynamics of deep linear networks — modes of the input–output correlation SVD are learned one at a time, in order of singular value.
+title: Networks Learn Coarse Concepts First
+summary: On hierarchically structured data, a deep linear network learns broad distinctions before fine ones, because coarse distinctions carry the largest singular values. Connects this to saddle-to-saddle dynamics, symmetry breaking, implicit bias and what it means for transfer.
 tags: [course, learning-dynamics]
 prerequisites:
-  - id: eigendecomposition-svd
+  - id: deep-linear-networks
     type: hard
-    reason: Learning decouples along the singular modes of $\Sigma^{yx}$.
-  - id: gradient-descent
+    reason: The notebook's model and its exact mode-by-mode solution.
+  - id: hierarchical-data
     type: hard
-    reason: The analysis is of the gradient-flow (continuum) limit.
-  - id: neural-network-basics
+    reason: Data comes from a binary tree of features.
+  - id: saddle-to-saddle
     type: hard
-    reason: The model is a two-layer linear network.
+    reason: The staircase loss is a sequence of saddle escapes.
+  - id: implicit-bias
+    type: hard
+    reason: Coarse-to-fine order is an implicit bias of gradient descent.
+  - id: parameter-symmetries
+    type: soft
+    reason: Reparametrization symmetry and the conserved imbalance in the physics lens.
+  - id: phase-transitions
+    type: soft
+    reason: Weight decay drives a Landau transition in each mode.
+  - id: silent-alignment
+    type: soft
+    reason: Random initialization must align with each mode before it grows.
+  - id: memorization
+    type: soft
+    reason: Random-label fitting shows coarse structure is not needed to fit the data.
+  - id: rich-lazy-regimes
+    type: soft
+    reason: Small initialization keeps the network in the rich regime.
+  - id: representation-similarity
+    type: soft
+    reason: Principal angles compare learned and true mode subspaces.
 content:
-  notebook: ../Week4_5/Mathematical Theory of Semantic Development.py
+  notebook: ../Core_Concepts/Networks_Learn_Coarse_Concepts_First.py
 goals:
   - Derive the per-mode sigmoidal learning curves
   - Explain stage-like (coarse-to-fine) semantic learning

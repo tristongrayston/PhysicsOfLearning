@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent / Early Alignment</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=silent-alignment">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="silent-early-alignment">Silent / Early Alignment</h1>
+<p>Exact solutions for deep linear networks assume <strong>decoupled</strong> initial conditions, where the weights already line up with the singular modes of the data. A small random initialization does not start that way. The question is how it gets there.</p>
+<h2 id="the-silent-alignment-effect">The silent alignment effect</h2>
+<p>Atanasov, Bordelon &amp; Pehlevan (2022) show that, from small initialization on whitened data, the network's tangent kernel <strong>rotates into alignment with the target while the loss is still on its initial plateau</strong>. Only afterwards does the kernel grow in scale and the loss drop. Because the direction is fixed before the scale grows, the trained network behaves like kernel regression with its <em>final</em> kernel.</p>
+<p>With anisotropic (non-whitened) inputs, alignment overlaps with the loss decrease and this clean separation breaks down.</p>
+<h2 id="early-neuron-alignment">Early neuron alignment</h2>
+<p>Min, Mallada &amp; Vidal (2024) find a similar effect in two-layer ReLU networks. With small initialization, neurons first rotate to align with a few key directions in the data while their norms stay small, and only then grow.</p>
+<h2 id="consequences">Consequences</h2>
+<p>The time a random initialization spends aligning adds an $O(1)$ offset to the learning times predicted from decoupled initial conditions. It is a real offset, not a numerical error.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Solution Biases</em>: "Small initializations align with the task".</li>
+<li><em>Networks Learn Coarse Concepts First</em>: "When the theory is exact" (random init must first rotate into each mode).</li>
+<li><em>Universal Phenomena</em>: early neuron alignment.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

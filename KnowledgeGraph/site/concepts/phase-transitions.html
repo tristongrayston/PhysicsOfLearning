@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase Transitions &amp; Landau Theory</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=phase-transitions">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="phase-transitions-landau-theory">Phase Transitions &amp; Landau Theory</h1>
+<p>A <strong>phase transition</strong> is a qualitative change in a system's equilibrium state as a control parameter (temperature, field, coupling) crosses a critical value. Examples are a magnet losing its magnetization above the Curie temperature, and water boiling.</p>
+<h2 id="landau-theory">Landau theory</h2>
+<p>Landau describes the transition with an <strong>order parameter</strong> $\phi$, which is zero in the disordered phase and nonzero in the ordered one, and a free energy expanded in powers of it:</p>
+<p>$$F(\phi) = F_0 + a\,(T - T_c)\,\phi^2 + b\,\phi^4, \qquad a, b &gt; 0.$$</p>
+<p>Above $T_c$ the only minimum is $\phi = 0$. Below $T_c$ the quadratic coefficient turns negative and the minima move to $\phi = \pm\phi_0$ with</p>
+<p>$$\phi_0 \propto (T_c - T)^{1/2},$$</p>
+<p>the <strong>mean-field critical exponent</strong> $\tfrac12$. At $T_c$ the bottom of the well is purely quartic and flat.</p>
+<h2 id="critical-phenomena">Critical phenomena</h2>
+<ul>
+<li><strong>Critical slowing down:</strong> the restoring force near the minimum is set by the quadratic coefficient, so relaxation times diverge as $1/|T - T_c|$ near the transition.</li>
+<li><strong>Correlation length:</strong> the distance over which fluctuations are correlated diverges at $T_c$.</li>
+<li><strong>Universality:</strong> systems with the same symmetries and dimension share the same critical exponents, whatever their microscopic details.</li>
+</ul>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Networks Learn Coarse Concepts First</em>: weight decay $\lambda$ acts as temperature and each mode's amplitude as the order parameter. The mode switches off at $\lambda_c = s_\alpha/P$, with exponent $\tfrac12$ and critical slowing down of learning time.</li>
+<li><em>Solution Biases</em>: the ordered-to-chaotic transition at initialization behaves like a ferromagnet, with weight variance as temperature (see criticality at initialization).</li>
+<li><em>Mean-Field Theory</em>: Landau theory is the mean-field description of the Ising transition.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

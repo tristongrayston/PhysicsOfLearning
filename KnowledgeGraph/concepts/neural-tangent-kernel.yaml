@@ -1,0 +1,20 @@
+id: neural-tangent-kernel
+title: Neural Tangent Kernel & Linearization
+summary: Linearizing a network around its initialization turns training into kernel regression with the neural tangent kernel $\Theta(x,x') = \nabla_w f(x)\cdot\nabla_w f(x')$. Exact when the kernel stays fixed.
+tags: [ml]
+prerequisites:
+  - id: neural-network-basics
+    type: hard
+    reason: The kernel is built from the network's parameter gradients.
+  - id: multivariable-calculus
+    type: hard
+    reason: Linearization is a first-order Taylor expansion in the parameters.
+content:
+  markdown: content/neural-tangent-kernel.md
+goals:
+  - Write the first-order expansion of $f(x; w)$ around $w_0$
+  - Define the NTK and explain what one entry measures
+  - State when the kernel stays fixed during training
+resources:
+  - title: Jacot, Gabriel & Hongler (2018) — Neural Tangent Kernel
+    url: https://arxiv.org/abs/1806.07572

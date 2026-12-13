@@ -1,0 +1,39 @@
+id: solution-biases
+title: Areas of the Weight Space have Particular Solution Biases
+summary: Where a network starts in parameter space largely decides where it ends up. Initialization scale sets lazy vs rich training, small initializations align with the task, and the initialization variance sets criticality.
+tags: [course, learning-dynamics]
+prerequisites:
+  - id: rich-lazy-regimes
+    type: hard
+    reason: Lazy training at large initialization is the first section.
+  - id: neural-tangent-kernel
+    type: hard
+    reason: Lazy training is linearization around $w_0$.
+  - id: silent-alignment
+    type: hard
+    reason: Covers how small initializations align with the task.
+  - id: initialization-criticality
+    type: hard
+    reason: Covers the ordered and chaotic phases set by initialization variance.
+  - id: parameter-symmetries
+    type: soft
+    reason: Rich vs lazy as a conservation law (Noether).
+  - id: deep-linear-networks
+    type: soft
+    reason: Saxe et al.'s decoupled initial conditions.
+  - id: implicit-bias
+    type: soft
+    reason: The initialization is one source of implicit bias.
+content:
+  notebook: ../Core_Concepts/Solution_Biases.py
+goals:
+  - Explain why large initializations train lazily
+  - Describe the silent alignment effect
+  - Describe criticality at initialization and its depth scale
+resources:
+  - title: Chizat, Oyallon & Bach (2019) — On Lazy Training in Differentiable Programming
+    url: https://arxiv.org/abs/1812.07956
+  - title: Atanasov, Bordelon & Pehlevan (2022) — Neural Networks as Kernel Learners, The Silent Alignment Effect
+    url: https://arxiv.org/abs/2111.00034
+  - title: Schoenholz et al. (2017) — Deep Information Propagation
+    url: https://arxiv.org/abs/1611.01232

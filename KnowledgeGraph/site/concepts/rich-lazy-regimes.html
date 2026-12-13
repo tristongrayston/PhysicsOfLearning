@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rich vs Lazy Training</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=rich-lazy-regimes">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="rich-vs-lazy-training">Rich vs Lazy Training</h1>
+<p>The same architecture can train in two qualitatively different ways, depending on the scale of its initialization.</p>
+<ul>
+<li><strong>Lazy regime:</strong> parameters barely move from $w_0$, so the network stays close to its linearization and behaves like a kernel method with the fixed neural tangent kernel. Features are not learned.</li>
+<li><strong>Rich regime:</strong> parameters travel far relative to their initial size and the internal representation changes. The network learns features.</li>
+</ul>
+<h2 id="what-sets-the-regime">What sets the regime</h2>
+<p>Chizat, Oyallon &amp; Bach (2019) scale the model's output by $\alpha$. For large $\alpha$, the distance the parameters need to travel to fit the data scales as $1/\alpha$, so training is lazy. For positively homogeneous networks, a large $\alpha$ is the same as a large initialization norm. Woodworth et al. (2020) show for simple models that small initializations give rich training instead. Kunin et al. (2024) refine this: the conserved imbalance between layers, fixed at initialization, controls how fast the network becomes rich.</p>
+<p>Laziness depends on the model's scale and Jacobian at $w_0$, not on how $w_0$ was produced. A pre-trained model is just another starting point.</p>
+<h2 id="a-tension">A tension</h2>
+<p>Small weights are the most flexible, but learning grows the weight norm, which carries the network toward the large-norm region where it moves least. This may be part of why warm starts generalize worse and continual learning loses plasticity.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Solution Biases</em>: the main treatment.</li>
+<li><em>Networks Learn Coarse Concepts First</em>: small initialization places the network in the rich regime near the origin, and grokking has been described as a lazy-to-rich transition (Kumar et al. 2024).</li>
+<li><em>Limits of Learning</em>, <em>Universal Phenomena</em>.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

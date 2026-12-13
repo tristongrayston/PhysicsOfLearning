@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minibatch Gradient Noise</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=gradient-noise">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="minibatch-gradient-noise">Minibatch Gradient Noise</h1>
+<p>Stochastic gradient descent estimates the gradient from a batch of $B$ examples instead of the whole dataset. Write the per-example gradients as $g_i$, with mean $G$ (the full-batch gradient) and covariance $\Sigma$. The batch gradient $g_B$ is unbiased, $\mathbb{E}[g_B] = G$, and its error shrinks like $1/B$:</p>
+<p>$$\mathbb{E}\,\lVert g_B - G\rVert^2 = \frac{\operatorname{tr}(\Sigma)}{B}.$$</p>
+<p>Sampling without replacement from $N$ examples multiplies this by $(N - B)/(N - 1)$.</p>
+<h2 id="gradient-noise-scale">Gradient noise scale</h2>
+<p>The batch gradient is mostly signal when this error is small compared with $\lVert G\rVert^2$, and mostly noise when it is large. The two are equal at</p>
+<p>$$B_{\text{noise}} = \frac{\operatorname{tr}(\Sigma)}{\lVert G\rVert^2}.$$</p>
+<p>A curvature-weighted version, $\operatorname{tr}(H\Sigma)/G^\top H G$, comes out of a quadratic analysis and agrees with this when the Hessian is a multiple of the identity (McCandlish et al. 2018).</p>
+<h2 id="it-grows-during-training">It grows during training</h2>
+<p>As the loss falls, $\lVert G\rVert$ shrinks toward zero, but individual examples keep disagreeing, so $\operatorname{tr}(\Sigma)$ stays roughly put. The noise scale therefore rises over training, and larger batches only become worthwhile later.</p>
+<h2 id="why-full-batch-theory-still-applies">Why full-batch theory still applies</h2>
+<p>Large-batch steps average toward the expected gradient $G$. Results derived for full-batch gradient descent, such as the mode-by-mode learning of deep linear networks, describe what SGD does on average.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Hyperparameter Disentanglement</em>: the noise scale measured exactly on a teacher–student linear model.</li>
+<li><em>Networks Learn Coarse Concepts First</em>: the expected gradient's pull on each mode is what orders learning.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

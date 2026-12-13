@@ -1,6 +1,55 @@
 {
   "nodes": [
     {
+      "id": "critical-batch-size",
+      "title": "Critical Batch Size",
+      "summary": "Steps and samples to reach a target loss trade off along a hyperbola. Its knee, $B_{\\text{crit}} = E_{\\min}/S_{\\min}$, separates perfect scaling from diminishing returns and is predicted by the gradient noise scale.",
+      "tags": [
+        "optimization"
+      ],
+      "goals": [
+        "Write $S(B)$ and $E(B)$ and find the batch size where both double",
+        "Explain perfect scaling vs diminishing returns"
+      ],
+      "resources": [
+        {
+          "title": "McCandlish et al. (2018) \u2014 An Empirical Model of Large-Batch Training",
+          "url": "https://arxiv.org/abs/1812.06162"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/critical-batch-size.html",
+      "source": null,
+      "host": "local",
+      "size": 1.24,
+      "core": false
+    },
+    {
+      "id": "deep-linear-networks",
+      "title": "Deep Linear Network Dynamics",
+      "summary": "The exactly solvable model of learning dynamics. With whitened inputs, each singular mode of the input\u2013output correlation matrix is learned independently along a sigmoid, in time proportional to $1/s_\\alpha$.",
+      "tags": [
+        "ml"
+      ],
+      "goals": [
+        "Compute $\\Sigma^{yx}$ and its SVD for a small dataset",
+        "Write the sigmoidal learning curve of a single mode",
+        "Explain why stronger modes are learned first"
+      ],
+      "resources": [
+        {
+          "title": "Saxe, McClelland & Ganguli (2014) \u2014 Exact solutions to the nonlinear dynamics of learning in deep linear neural networks",
+          "url": "https://arxiv.org/abs/1312.6120"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/deep-linear-networks.html",
+      "source": null,
+      "host": "local",
+      "size": 1.8,
+      "core": false
+    },
+    {
       "id": "eigendecomposition-svd",
       "title": "Eigendecomposition & SVD",
       "summary": "Decomposing a matrix into modes. The SVD of the input\u2013output correlation matrix drives deep linear network learning dynamics.",
@@ -21,7 +70,8 @@
       "href": "concepts/eigendecomposition-svd.html",
       "source": null,
       "host": "local",
-      "size": 1.24
+      "size": 1.4,
+      "core": false
     },
     {
       "id": "energy-based-models",
@@ -39,7 +89,8 @@
       "href": "concepts/energy-based-models.html",
       "source": null,
       "host": "local",
-      "size": 1.24
+      "size": 1.24,
+      "core": false
     },
     {
       "id": "generalization",
@@ -57,7 +108,8 @@
       "href": "concepts/generalization.html",
       "source": null,
       "host": "local",
-      "size": 1.4
+      "size": 1.4,
+      "core": false
     },
     {
       "id": "gradient-descent",
@@ -75,7 +127,32 @@
       "href": "concepts/gradient-descent.html",
       "source": null,
       "host": "local",
-      "size": 1.48
+      "size": 1.56,
+      "core": false
+    },
+    {
+      "id": "gradient-noise",
+      "title": "Minibatch Gradient Noise",
+      "summary": "A batch gradient is an unbiased estimate of the full gradient with error $\\operatorname{tr}(\\Sigma)/B$. The ratio $B_{\\text{noise}} = \\operatorname{tr}(\\Sigma)/\\lVert G\\rVert^2$ says when a batch is mostly signal, and it grows during training.",
+      "tags": [
+        "optimization"
+      ],
+      "goals": [
+        "Derive $\\mathbb{E}\\lVert g_B - G\\rVert^2 = \\operatorname{tr}(\\Sigma)/B$",
+        "Define the gradient noise scale and explain why it grows during training"
+      ],
+      "resources": [
+        {
+          "title": "McCandlish et al. (2018) \u2014 An Empirical Model of Large-Batch Training",
+          "url": "https://arxiv.org/abs/1812.06162"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/gradient-noise.html",
+      "source": null,
+      "host": "local",
+      "size": 1.32,
+      "core": false
     },
     {
       "id": "hessian-curvature",
@@ -93,7 +170,36 @@
       "href": "concepts/hessian-curvature.html",
       "source": null,
       "host": "local",
-      "size": 1.32
+      "size": 1.4,
+      "core": false
+    },
+    {
+      "id": "hierarchical-data",
+      "title": "Hierarchical & Compositional Data Models",
+      "summary": "Synthetic datasets with known hierarchical structure, from tree-structured features to the Random Hierarchy Model, used to study how networks learn coarse-to-fine and compositional structure.",
+      "tags": [
+        "ml"
+      ],
+      "goals": [
+        "Generate items and features from a binary tree and predict its singular modes",
+        "Describe the Random Hierarchy Model and synonymic insensitivity"
+      ],
+      "resources": [
+        {
+          "title": "Saxe, McClelland & Ganguli (2019) \u2014 A mathematical theory of semantic development in deep neural networks",
+          "url": "https://doi.org/10.1073/pnas.1820226116"
+        },
+        {
+          "title": "Cagnetta et al. (2024) \u2014 How Deep Neural Networks Learn Compositional Data, The Random Hierarchy Model",
+          "url": "https://arxiv.org/abs/2307.02129"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/hierarchical-data.html",
+      "source": null,
+      "host": "local",
+      "size": 1.48,
+      "core": false
     },
     {
       "id": "hopfield-networks",
@@ -118,7 +224,8 @@
       "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week2_3/Hopfield_Networks.py",
       "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week2_3/Hopfield_Networks.py",
       "host": "molab",
-      "size": 1.49
+      "size": 1.49,
+      "core": false
     },
     {
       "id": "hyperparameter-disentangle",
@@ -138,10 +245,75 @@
         }
       ],
       "kind": "notebook",
-      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week10_11/Hyperparameter_Disentangle.py",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week10_11/Hyperparameter_Disentangle.py",
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Hyperparameter_Disentangle.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Hyperparameter_Disentangle.py",
       "host": "molab",
-      "size": 1.49
+      "size": 1.73,
+      "core": true
+    },
+    {
+      "id": "implicit-bias",
+      "title": "Implicit Bias of Gradient Descent",
+      "summary": "When many parameter settings fit the data, the optimizer's dynamics, initialization and hyperparameters decide which one is found. Gradient descent tends to learn simple, shared structure first.",
+      "tags": [
+        "ml",
+        "optimization"
+      ],
+      "goals": [
+        "Define overparameterization and implicit bias",
+        "Name three sources of implicit bias (initialization, dynamics, hyperparameters)",
+        "Describe the distributional simplicity bias"
+      ],
+      "resources": [
+        {
+          "title": "Refinetti, Ingrosso & Goldt (2023) \u2014 Neural networks trained with SGD learn distributions of increasing complexity",
+          "url": "https://arxiv.org/abs/2211.11567"
+        },
+        {
+          "title": "Nakkiran et al. (2019) \u2014 SGD on Neural Networks Learns Functions of Increasing Complexity",
+          "url": "https://arxiv.org/abs/1905.11604"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/implicit-bias.html",
+      "source": null,
+      "host": "local",
+      "size": 1.56,
+      "core": false
+    },
+    {
+      "id": "initialization-criticality",
+      "title": "Criticality at Initialization (Edge of Chaos)",
+      "summary": "Weight and bias variances place a deep random network in an ordered or chaotic phase. At the critical line between them, input similarity survives depth and the depth scale $\\xi$ diverges.",
+      "tags": [
+        "ml",
+        "physics"
+      ],
+      "goals": [
+        "Describe the ordered and chaotic phases of signal propagation",
+        "Explain why trainable depth is limited by $\\xi$ off criticality",
+        "Relate infinite-width networks to Gaussian processes (free theories)"
+      ],
+      "resources": [
+        {
+          "title": "Poole et al. (2016) \u2014 Exponential expressivity in deep neural networks through transient chaos",
+          "url": "https://arxiv.org/abs/1606.05340"
+        },
+        {
+          "title": "Schoenholz et al. (2017) \u2014 Deep Information Propagation",
+          "url": "https://arxiv.org/abs/1611.01232"
+        },
+        {
+          "title": "Roberts, Yaida & Hanin (2022) \u2014 The Principles of Deep Learning Theory",
+          "url": "https://arxiv.org/abs/2106.10165"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/initialization-criticality.html",
+      "source": null,
+      "host": "local",
+      "size": 1.32,
+      "core": false
     },
     {
       "id": "limits-of-learning",
@@ -164,7 +336,8 @@
       "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week6_7/Limits_of_Learning.py",
       "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week6_7/Limits_of_Learning.py",
       "host": "molab",
-      "size": 1.65
+      "size": 1.65,
+      "core": false
     },
     {
       "id": "linear-algebra",
@@ -187,7 +360,8 @@
       "href": "concepts/linear-algebra.html",
       "source": null,
       "host": "local",
-      "size": 1.48
+      "size": 1.56,
+      "core": false
     },
     {
       "id": "mean-field-theory",
@@ -206,7 +380,36 @@
       "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Mean_field.py",
       "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Mean_field.py",
       "host": "molab",
-      "size": 1.49
+      "size": 1.57,
+      "core": false
+    },
+    {
+      "id": "memorization",
+      "title": "Memorization & Random Labels",
+      "summary": "Standard networks can fit randomly labelled data perfectly, so capacity alone cannot explain generalization. On real data they fit shared structure first and memorize noise later.",
+      "tags": [
+        "ml"
+      ],
+      "goals": [
+        "Summarize the random-label experiment of Zhang et al.",
+        "Explain why structure-before-noise points to an implicit bias"
+      ],
+      "resources": [
+        {
+          "title": "Zhang et al. (2017) \u2014 Understanding Deep Learning Requires Rethinking Generalization",
+          "url": "https://arxiv.org/abs/1611.03530"
+        },
+        {
+          "title": "Arpit et al. (2017) \u2014 A Closer Look at Memorization in Deep Networks",
+          "url": "https://arxiv.org/abs/1706.05394"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/memorization.html",
+      "source": null,
+      "host": "local",
+      "size": 1.48,
+      "core": false
     },
     {
       "id": "multivariable-calculus",
@@ -224,7 +427,8 @@
       "href": "concepts/multivariable-calculus.html",
       "source": null,
       "host": "local",
-      "size": 1.24
+      "size": 1.4,
+      "core": false
     },
     {
       "id": "neural-network-basics",
@@ -247,7 +451,87 @@
       "href": "concepts/neural-network-basics.html",
       "source": null,
       "host": "local",
-      "size": 1.64
+      "size": 1.8,
+      "core": false
+    },
+    {
+      "id": "neural-tangent-kernel",
+      "title": "Neural Tangent Kernel & Linearization",
+      "summary": "Linearizing a network around its initialization turns training into kernel regression with the neural tangent kernel $\\Theta(x,x') = \\nabla_w f(x)\\cdot\\nabla_w f(x')$. Exact when the kernel stays fixed.",
+      "tags": [
+        "ml"
+      ],
+      "goals": [
+        "Write the first-order expansion of $f(x; w)$ around $w_0$",
+        "Define the NTK and explain what one entry measures",
+        "State when the kernel stays fixed during training"
+      ],
+      "resources": [
+        {
+          "title": "Jacot, Gabriel & Hongler (2018) \u2014 Neural Tangent Kernel",
+          "url": "https://arxiv.org/abs/1806.07572"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/neural-tangent-kernel.html",
+      "source": null,
+      "host": "local",
+      "size": 1.48,
+      "core": false
+    },
+    {
+      "id": "parameter-symmetries",
+      "title": "Parameter Symmetries & Conserved Quantities",
+      "summary": "Weight changes that leave a network's function unchanged (rescaling, sign flips, permutations). Under gradient flow they conserve quantities such as the layer imbalance $W_1W_1^\\top - W_2^\\top W_2$, which shapes training and representations.",
+      "tags": [
+        "ml",
+        "physics"
+      ],
+      "goals": [
+        "Show that $W_1 \\to AW_1$, $W_2 \\to W_2A^{-1}$ leaves a linear network unchanged",
+        "Prove $W_1W_1^\\top - W_2^\\top W_2$ is conserved under gradient flow",
+        "Explain why equal functions need not mean equal representations"
+      ],
+      "resources": [
+        {
+          "title": "Kunin et al. (2021) \u2014 Neural Mechanics, Symmetry and Broken Conservation Laws in Deep Learning Dynamics",
+          "url": "https://arxiv.org/abs/2012.04728"
+        },
+        {
+          "title": "Kunin et al. (2024) \u2014 Get Rich Quick, Exact Solutions Reveal How Unbalanced Initializations Promote Rapid Feature Learning",
+          "url": "https://arxiv.org/abs/2406.06158"
+        },
+        {
+          "title": "Theiss et al. (2026) \u2014 Parameter Symmetries Determine Representational Geometry in Overparameterized Nonlinear Networks",
+          "url": "https://arxiv.org/abs/2609.39078"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/parameter-symmetries.html",
+      "source": null,
+      "host": "local",
+      "size": 1.56,
+      "core": false
+    },
+    {
+      "id": "phase-transitions",
+      "title": "Phase Transitions & Landau Theory",
+      "summary": "Qualitative changes of state at a critical parameter value, described by a free energy expanded in an order parameter. Gives the mean-field exponent \u00bd, critical slowing down and universality.",
+      "tags": [
+        "physics"
+      ],
+      "goals": [
+        "Write a Landau free energy and find its minima above and below $T_c$",
+        "Derive the exponent $\\phi_0 \\propto (T_c - T)^{1/2}$",
+        "Explain critical slowing down"
+      ],
+      "resources": [],
+      "kind": "markdown",
+      "href": "concepts/phase-transitions.html",
+      "source": null,
+      "host": "local",
+      "size": 1.4,
+      "core": false
     },
     {
       "id": "power-laws",
@@ -265,7 +549,8 @@
       "href": "concepts/power-laws.html",
       "source": null,
       "host": "local",
-      "size": 1.16
+      "size": 1.16,
+      "core": false
     },
     {
       "id": "probability-basics",
@@ -283,7 +568,87 @@
       "href": "concepts/probability-basics.html",
       "source": null,
       "host": "local",
-      "size": 1.32
+      "size": 1.56,
+      "core": false
+    },
+    {
+      "id": "representation-similarity",
+      "title": "Comparing Representations (RSM, CKA, Principal Angles)",
+      "summary": "Tools for comparing what two networks (or a network and the data) represent, built to ignore neuron permutations and rotations. Covers similarity matrices, linear CKA, linear-map fits and principal angles between subspaces.",
+      "tags": [
+        "ml",
+        "math"
+      ],
+      "goals": [
+        "Build a centered RSM from a layer's activations",
+        "Compute linear CKA and state what it is invariant to",
+        "Compute principal angles between two subspaces"
+      ],
+      "resources": [
+        {
+          "title": "Kornblith et al. (2019) \u2014 Similarity of Neural Network Representations Revisited",
+          "url": "https://arxiv.org/abs/1905.00414"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/representation-similarity.html",
+      "source": null,
+      "host": "local",
+      "size": 1.4,
+      "core": false
+    },
+    {
+      "id": "rich-lazy-regimes",
+      "title": "Rich vs Lazy Training",
+      "summary": "With a large initialization scale a network barely moves and acts as a fixed kernel (lazy). With a small one it learns features (rich). The scale, and the conserved layer imbalance, set which regime applies.",
+      "tags": [
+        "ml"
+      ],
+      "goals": [
+        "Explain why the distance travelled scales as $1/\\alpha$ in the lazy regime",
+        "Relate initialization scale to feature learning",
+        "Describe the tension between flexibility and weight-norm growth"
+      ],
+      "resources": [
+        {
+          "title": "Chizat, Oyallon & Bach (2019) \u2014 On Lazy Training in Differentiable Programming",
+          "url": "https://arxiv.org/abs/1812.07956"
+        },
+        {
+          "title": "Woodworth et al. (2020) \u2014 Kernel and Rich Regimes in Overparametrized Models",
+          "url": "https://arxiv.org/abs/2002.09277"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/rich-lazy-regimes.html",
+      "source": null,
+      "host": "local",
+      "size": 1.48,
+      "core": false
+    },
+    {
+      "id": "saddle-to-saddle",
+      "title": "Saddles, Plateaus & Saddle-to-Saddle Dynamics",
+      "summary": "Near a saddle point gradient descent stalls on a loss plateau, then escapes exponentially along negative curvature. From small initialization, training hops between saddles, learning one direction per drop in a staircase-shaped loss.",
+      "tags": [
+        "optimization"
+      ],
+      "goals": [
+        "Estimate the escape time from a saddle as $\\frac{1}{|\\lambda|}\\ln\\frac1{\\delta_0}$",
+        "Explain the staircase loss curve as a sequence of saddle escapes"
+      ],
+      "resources": [
+        {
+          "title": "Jacot et al. (2021) \u2014 Saddle-to-saddle dynamics in deep linear networks",
+          "url": "https://arxiv.org/abs/2106.15933"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/saddle-to-saddle.html",
+      "source": null,
+      "host": "local",
+      "size": 1.32,
+      "core": false
     },
     {
       "id": "scaling-laws",
@@ -308,15 +673,16 @@
         }
       ],
       "kind": "notebook",
-      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week8_9/Scaling%20Laws.py",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week8_9/Scaling%20Laws.py",
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Scaling%20Laws.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Scaling%20Laws.py",
       "host": "molab",
-      "size": 1.49
+      "size": 1.8,
+      "core": true
     },
     {
       "id": "semantic-development",
-      "title": "Mathematical Theory of Semantic Development",
-      "summary": "Exact learning dynamics of deep linear networks \u2014 modes of the input\u2013output correlation SVD are learned one at a time, in order of singular value.",
+      "title": "Networks Learn Coarse Concepts First",
+      "summary": "On hierarchically structured data, a deep linear network learns broad distinctions before fine ones, because coarse distinctions carry the largest singular values. Connects this to saddle-to-saddle dynamics, symmetry breaking, implicit bias and what it means for transfer.",
       "tags": [
         "course",
         "learning-dynamics"
@@ -332,10 +698,39 @@
         }
       ],
       "kind": "notebook",
-      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week4_5/Mathematical%20Theory%20of%20Semantic%20Development.py",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week4_5/Mathematical%20Theory%20of%20Semantic%20Development.py",
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Networks_Learn_Coarse_Concepts_First.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Networks_Learn_Coarse_Concepts_First.py",
       "host": "molab",
-      "size": 1.65
+      "size": 1.8,
+      "core": true
+    },
+    {
+      "id": "silent-alignment",
+      "title": "Silent / Early Alignment",
+      "summary": "From small initialization, the tangent kernel (or individual neurons) rotates into alignment with the task while the loss is still on its plateau, and only then grows. This is how random initializations reach the decoupled conditions exact theory assumes.",
+      "tags": [
+        "ml"
+      ],
+      "goals": [
+        "Describe the two phases of silent alignment (rotate, then grow)",
+        "Explain the $O(1)$ offset in learning times from random initialization"
+      ],
+      "resources": [
+        {
+          "title": "Atanasov, Bordelon & Pehlevan (2022) \u2014 Neural Networks as Kernel Learners, The Silent Alignment Effect",
+          "url": "https://arxiv.org/abs/2111.00034"
+        },
+        {
+          "title": "Min, Mallada & Vidal (2024) \u2014 Early Neuron Alignment in Two-layer ReLU Networks with Small Initialization",
+          "url": "https://arxiv.org/abs/2307.12851"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/silent-alignment.html",
+      "source": null,
+      "host": "local",
+      "size": 1.48,
+      "core": false
     },
     {
       "id": "similar-representations",
@@ -365,10 +760,45 @@
         }
       ],
       "kind": "notebook",
-      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week12_13/Similar_Representations.py",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week12_13/Similar_Representations.py",
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Similar_Representations.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Similar_Representations.py",
       "host": "molab",
-      "size": 1.57
+      "size": 1.8,
+      "core": true
+    },
+    {
+      "id": "solution-biases",
+      "title": "Areas of the Weight Space have Particular Solution Biases",
+      "summary": "Where a network starts in parameter space largely decides where it ends up. Initialization scale sets lazy vs rich training, small initializations align with the task, and the initialization variance sets criticality.",
+      "tags": [
+        "course",
+        "learning-dynamics"
+      ],
+      "goals": [
+        "Explain why large initializations train lazily",
+        "Describe the silent alignment effect",
+        "Describe criticality at initialization and its depth scale"
+      ],
+      "resources": [
+        {
+          "title": "Chizat, Oyallon & Bach (2019) \u2014 On Lazy Training in Differentiable Programming",
+          "url": "https://arxiv.org/abs/1812.07956"
+        },
+        {
+          "title": "Atanasov, Bordelon & Pehlevan (2022) \u2014 Neural Networks as Kernel Learners, The Silent Alignment Effect",
+          "url": "https://arxiv.org/abs/2111.00034"
+        },
+        {
+          "title": "Schoenholz et al. (2017) \u2014 Deep Information Propagation",
+          "url": "https://arxiv.org/abs/1611.01232"
+        }
+      ],
+      "kind": "notebook",
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Solution_Biases.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Solution_Biases.py",
+      "host": "molab",
+      "size": 1.8,
+      "core": true
     },
     {
       "id": "statistical-mechanics-basics",
@@ -386,7 +816,34 @@
       "href": "concepts/statistical-mechanics-basics.html",
       "source": null,
       "host": "local",
-      "size": 1.32
+      "size": 1.4,
+      "core": false
+    },
+    {
+      "id": "symmetry",
+      "title": "Symmetry, Noether & Symmetry Breaking",
+      "summary": "Transformations that leave a function unchanged. Continuous symmetries give conserved quantities (Noether), and symmetric functions can have non-symmetric minima, so systems break the symmetry by picking one.",
+      "tags": [
+        "physics",
+        "math"
+      ],
+      "goals": [
+        "State Noether's theorem for gradient flow",
+        "Explain spontaneous symmetry breaking with the double-well $-\\tfrac r2\\phi^2 + \\tfrac14\\phi^4$",
+        "Distinguish a pitchfork bifurcation from a Goldstone (flat) direction"
+      ],
+      "resources": [
+        {
+          "title": "Kunin et al. (2021) \u2014 Neural Mechanics, Symmetry and Broken Conservation Laws in Deep Learning Dynamics",
+          "url": "https://arxiv.org/abs/2012.04728"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/symmetry.html",
+      "source": null,
+      "host": "local",
+      "size": 1.32,
+      "core": false
     },
     {
       "id": "universal-phenomena",
@@ -419,10 +876,35 @@
       "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week12_13/Universal_Representions.py",
       "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week12_13/Universal_Representions.py",
       "host": "molab",
-      "size": 1.57
+      "size": 1.73,
+      "core": false
     }
   ],
   "edges": [
+    {
+      "source": "gradient-noise",
+      "target": "critical-batch-size",
+      "type": "hard",
+      "reason": "$B_{\\text{crit}}$ is predicted by the gradient noise scale."
+    },
+    {
+      "source": "eigendecomposition-svd",
+      "target": "deep-linear-networks",
+      "type": "hard",
+      "reason": "Learning decouples along the singular modes of $\\Sigma^{yx}$."
+    },
+    {
+      "source": "gradient-descent",
+      "target": "deep-linear-networks",
+      "type": "hard",
+      "reason": "The exact solution is for gradient flow."
+    },
+    {
+      "source": "neural-network-basics",
+      "target": "deep-linear-networks",
+      "type": "hard",
+      "reason": "The model is a two-layer network with identity activation."
+    },
     {
       "source": "linear-algebra",
       "target": "eigendecomposition-svd",
@@ -460,6 +942,18 @@
       "reason": "The update rule is defined by the gradient."
     },
     {
+      "source": "gradient-descent",
+      "target": "gradient-noise",
+      "type": "hard",
+      "reason": "SGD replaces the full gradient with a batch estimate."
+    },
+    {
+      "source": "probability-basics",
+      "target": "gradient-noise",
+      "type": "hard",
+      "reason": "The noise is the variance of a sample mean."
+    },
+    {
       "source": "multivariable-calculus",
       "target": "hessian-curvature",
       "type": "hard",
@@ -476,6 +970,18 @@
       "target": "hessian-curvature",
       "type": "hard",
       "reason": "Stability is a property of the gradient descent iteration."
+    },
+    {
+      "source": "probability-basics",
+      "target": "hierarchical-data",
+      "type": "hard",
+      "reason": "Data is sampled from a generative model."
+    },
+    {
+      "source": "eigendecomposition-svd",
+      "target": "hierarchical-data",
+      "type": "soft",
+      "reason": "The hierarchy shows up as block structure in the SVD of the data."
     },
     {
       "source": "energy-based-models",
@@ -502,28 +1008,70 @@
       "reason": "Edge of stability is defined via the top Hessian eigenvalue."
     },
     {
-      "source": "gradient-descent",
-      "target": "hyperparameter-disentangle",
-      "type": "hard",
-      "reason": "Concerns the learning rate of gradient descent."
-    },
-    {
       "source": "limits-of-learning",
       "target": "hyperparameter-disentangle",
       "type": "soft",
       "reason": "Both study how hyperparameters change the training regime."
     },
     {
-      "source": "neural-network-basics",
-      "target": "limits-of-learning",
+      "source": "gradient-noise",
+      "target": "hyperparameter-disentangle",
       "type": "hard",
-      "reason": "Studies how network parameters move during training."
+      "reason": "The batch-size section measures the gradient noise scale."
+    },
+    {
+      "source": "critical-batch-size",
+      "target": "hyperparameter-disentangle",
+      "type": "hard",
+      "reason": "The steps/samples tradeoff and its knee."
+    },
+    {
+      "source": "implicit-bias",
+      "target": "hyperparameter-disentangle",
+      "type": "soft",
+      "reason": "The step size changes which solution is found."
+    },
+    {
+      "source": "deep-linear-networks",
+      "target": "hyperparameter-disentangle",
+      "type": "soft",
+      "reason": "A two-layer linear student is the batch-size test bed."
     },
     {
       "source": "gradient-descent",
-      "target": "limits-of-learning",
+      "target": "implicit-bias",
       "type": "hard",
-      "reason": "Lazy training is linearized gradient descent."
+      "reason": "The bias is a property of the optimizer's trajectory."
+    },
+    {
+      "source": "generalization",
+      "target": "implicit-bias",
+      "type": "hard",
+      "reason": "Matters because different zero-training-loss solutions generalize differently."
+    },
+    {
+      "source": "memorization",
+      "target": "implicit-bias",
+      "type": "soft",
+      "reason": "Random-label fitting shows the bias is not a capacity limit."
+    },
+    {
+      "source": "neural-network-basics",
+      "target": "initialization-criticality",
+      "type": "hard",
+      "reason": "Concerns signal propagation through layers at initialization."
+    },
+    {
+      "source": "phase-transitions",
+      "target": "initialization-criticality",
+      "type": "hard",
+      "reason": "The ordered\u2013chaotic boundary is a phase transition with a diverging length scale."
+    },
+    {
+      "source": "probability-basics",
+      "target": "initialization-criticality",
+      "type": "soft",
+      "reason": "Weights are random variables, and wide networks are Gaussian processes."
     },
     {
       "source": "mean-field-theory",
@@ -532,7 +1080,19 @@
       "reason": "The rich regime is the mean-field limit of wide networks."
     },
     {
-      "source": "semantic-development",
+      "source": "rich-lazy-regimes",
+      "target": "limits-of-learning",
+      "type": "hard",
+      "reason": "The notebook's subject."
+    },
+    {
+      "source": "neural-tangent-kernel",
+      "target": "limits-of-learning",
+      "type": "hard",
+      "reason": "Lazy training is kernel regression with the tangent kernel."
+    },
+    {
+      "source": "deep-linear-networks",
       "target": "limits-of-learning",
       "type": "soft",
       "reason": "Deep linear networks give a solvable example of rich dynamics."
@@ -548,6 +1108,18 @@
       "target": "mean-field-theory",
       "type": "hard",
       "reason": "Uses conditional expectations and averaging."
+    },
+    {
+      "source": "generalization",
+      "target": "memorization",
+      "type": "hard",
+      "reason": "Memorization is zero training error with no reduction in population risk."
+    },
+    {
+      "source": "neural-network-basics",
+      "target": "memorization",
+      "type": "hard",
+      "reason": "The experiments train standard networks."
     },
     {
       "source": "linear-algebra",
@@ -568,10 +1140,100 @@
       "reason": "Networks are trained by gradient-based optimization."
     },
     {
+      "source": "neural-network-basics",
+      "target": "neural-tangent-kernel",
+      "type": "hard",
+      "reason": "The kernel is built from the network's parameter gradients."
+    },
+    {
+      "source": "multivariable-calculus",
+      "target": "neural-tangent-kernel",
+      "type": "hard",
+      "reason": "Linearization is a first-order Taylor expansion in the parameters."
+    },
+    {
+      "source": "symmetry",
+      "target": "parameter-symmetries",
+      "type": "hard",
+      "reason": "Conserved quantities follow from Noether's theorem."
+    },
+    {
+      "source": "gradient-descent",
+      "target": "parameter-symmetries",
+      "type": "hard",
+      "reason": "Conservation holds exactly under gradient flow."
+    },
+    {
+      "source": "neural-network-basics",
+      "target": "parameter-symmetries",
+      "type": "hard",
+      "reason": "The symmetries act on a network's layer weights."
+    },
+    {
+      "source": "statistical-mechanics-basics",
+      "target": "phase-transitions",
+      "type": "hard",
+      "reason": "Phases are minima of a free energy at a given temperature."
+    },
+    {
+      "source": "symmetry",
+      "target": "phase-transitions",
+      "type": "hard",
+      "reason": "The ordered phase spontaneously breaks the free energy's symmetry."
+    },
+    {
+      "source": "mean-field-theory",
+      "target": "phase-transitions",
+      "type": "soft",
+      "reason": "Landau theory is the mean-field description of the Ising transition."
+    },
+    {
       "source": "probability-basics",
       "target": "power-laws",
       "type": "hard",
       "reason": "Zipf's law is a power-law probability distribution."
+    },
+    {
+      "source": "linear-algebra",
+      "target": "representation-similarity",
+      "type": "hard",
+      "reason": "RSMs, Frobenius inner products and subspaces are linear-algebraic."
+    },
+    {
+      "source": "eigendecomposition-svd",
+      "target": "representation-similarity",
+      "type": "soft",
+      "reason": "Principal angles are computed with an SVD."
+    },
+    {
+      "source": "neural-tangent-kernel",
+      "target": "rich-lazy-regimes",
+      "type": "hard",
+      "reason": "The lazy regime is training with a fixed tangent kernel."
+    },
+    {
+      "source": "parameter-symmetries",
+      "target": "rich-lazy-regimes",
+      "type": "soft",
+      "reason": "The conserved imbalance controls how fast training becomes rich."
+    },
+    {
+      "source": "deep-linear-networks",
+      "target": "rich-lazy-regimes",
+      "type": "soft",
+      "reason": "Deep linear networks give a solvable example of rich dynamics."
+    },
+    {
+      "source": "hessian-curvature",
+      "target": "saddle-to-saddle",
+      "type": "hard",
+      "reason": "A saddle is classified by the signs of the Hessian's eigenvalues."
+    },
+    {
+      "source": "deep-linear-networks",
+      "target": "saddle-to-saddle",
+      "type": "hard",
+      "reason": "The canonical saddle-to-saddle example is a deep linear network."
     },
     {
       "source": "generalization",
@@ -592,22 +1254,106 @@
       "reason": "Experiments train neural networks of varying size."
     },
     {
-      "source": "eigendecomposition-svd",
-      "target": "semantic-development",
-      "type": "hard",
-      "reason": "Learning decouples along the singular modes of $\\Sigma^{yx}$."
+      "source": "critical-batch-size",
+      "target": "scaling-laws",
+      "type": "soft",
+      "reason": "Kaplan et al. train near the critical batch size."
     },
     {
-      "source": "gradient-descent",
-      "target": "semantic-development",
-      "type": "hard",
-      "reason": "The analysis is of the gradient-flow (continuum) limit."
+      "source": "memorization",
+      "target": "scaling-laws",
+      "type": "soft",
+      "reason": "Background on why capacity alone does not explain generalization."
     },
     {
-      "source": "neural-network-basics",
+      "source": "deep-linear-networks",
+      "target": "scaling-laws",
+      "type": "soft",
+      "reason": "Saxe's modes behave like the quanta of the quantization model."
+    },
+    {
+      "source": "hierarchical-data",
+      "target": "scaling-laws",
+      "type": "soft",
+      "reason": "Structured data with discrete parts underlies the quantization model."
+    },
+    {
+      "source": "deep-linear-networks",
       "target": "semantic-development",
       "type": "hard",
-      "reason": "The model is a two-layer linear network."
+      "reason": "The notebook's model and its exact mode-by-mode solution."
+    },
+    {
+      "source": "hierarchical-data",
+      "target": "semantic-development",
+      "type": "hard",
+      "reason": "Data comes from a binary tree of features."
+    },
+    {
+      "source": "saddle-to-saddle",
+      "target": "semantic-development",
+      "type": "hard",
+      "reason": "The staircase loss is a sequence of saddle escapes."
+    },
+    {
+      "source": "implicit-bias",
+      "target": "semantic-development",
+      "type": "hard",
+      "reason": "Coarse-to-fine order is an implicit bias of gradient descent."
+    },
+    {
+      "source": "parameter-symmetries",
+      "target": "semantic-development",
+      "type": "soft",
+      "reason": "Reparametrization symmetry and the conserved imbalance in the physics lens."
+    },
+    {
+      "source": "phase-transitions",
+      "target": "semantic-development",
+      "type": "soft",
+      "reason": "Weight decay drives a Landau transition in each mode."
+    },
+    {
+      "source": "silent-alignment",
+      "target": "semantic-development",
+      "type": "soft",
+      "reason": "Random initialization must align with each mode before it grows."
+    },
+    {
+      "source": "memorization",
+      "target": "semantic-development",
+      "type": "soft",
+      "reason": "Random-label fitting shows coarse structure is not needed to fit the data."
+    },
+    {
+      "source": "rich-lazy-regimes",
+      "target": "semantic-development",
+      "type": "soft",
+      "reason": "Small initialization keeps the network in the rich regime."
+    },
+    {
+      "source": "representation-similarity",
+      "target": "semantic-development",
+      "type": "soft",
+      "reason": "Principal angles compare learned and true mode subspaces."
+    },
+    {
+      "source": "neural-tangent-kernel",
+      "target": "silent-alignment",
+      "type": "hard",
+      "reason": "Alignment is a rotation of the tangent kernel."
+    },
+    {
+      "source": "deep-linear-networks",
+      "target": "silent-alignment",
+      "type": "hard",
+      "reason": "Solved exactly for deep linear networks from small initialization."
+    },
+    {
+      "source": "saddle-to-saddle",
+      "target": "silent-alignment",
+      "type": "soft",
+      "reason": "Alignment happens during the initial plateau."
     },
     {
       "source": "neural-network-basics",
@@ -616,22 +1362,94 @@
       "reason": "The experiments train and compare one-hidden-layer networks."
     },
     {
-      "source": "linear-algebra",
+      "source": "representation-similarity",
       "target": "similar-representations",
       "type": "hard",
-      "reason": "CKA and linear maps between hidden layers are linear-algebraic comparisons."
+      "reason": "Comparisons use RSMs, linear CKA and linear maps."
     },
     {
-      "source": "generalization",
+      "source": "memorization",
+      "target": "similar-representations",
+      "type": "hard",
+      "reason": "Section 1 compares networks that memorize random labels."
+    },
+    {
+      "source": "hierarchical-data",
+      "target": "similar-representations",
+      "type": "hard",
+      "reason": "An experiment trains on the Random Hierarchy Model."
+    },
+    {
+      "source": "parameter-symmetries",
       "target": "similar-representations",
       "type": "soft",
-      "reason": "Starts from networks that memorize random labels (Zhang et al.)."
+      "reason": "Parameter symmetries are the main dispute with the hypothesis."
+    },
+    {
+      "source": "implicit-bias",
+      "target": "similar-representations",
+      "type": "soft",
+      "reason": "Which representation training picks when many fit."
+    },
+    {
+      "source": "rich-lazy-regimes",
+      "target": "solution-biases",
+      "type": "hard",
+      "reason": "Lazy training at large initialization is the first section."
+    },
+    {
+      "source": "neural-tangent-kernel",
+      "target": "solution-biases",
+      "type": "hard",
+      "reason": "Lazy training is linearization around $w_0$."
+    },
+    {
+      "source": "silent-alignment",
+      "target": "solution-biases",
+      "type": "hard",
+      "reason": "Covers how small initializations align with the task."
+    },
+    {
+      "source": "initialization-criticality",
+      "target": "solution-biases",
+      "type": "hard",
+      "reason": "Covers the ordered and chaotic phases set by initialization variance."
+    },
+    {
+      "source": "parameter-symmetries",
+      "target": "solution-biases",
+      "type": "soft",
+      "reason": "Rich vs lazy as a conservation law (Noether)."
+    },
+    {
+      "source": "deep-linear-networks",
+      "target": "solution-biases",
+      "type": "soft",
+      "reason": "Saxe et al.'s decoupled initial conditions."
+    },
+    {
+      "source": "implicit-bias",
+      "target": "solution-biases",
+      "type": "soft",
+      "reason": "The initialization is one source of implicit bias."
     },
     {
       "source": "probability-basics",
       "target": "statistical-mechanics-basics",
       "type": "hard",
       "reason": "The Boltzmann distribution is a probability distribution over microstates."
+    },
+    {
+      "source": "linear-algebra",
+      "target": "symmetry",
+      "type": "hard",
+      "reason": "Symmetries are written as matrix transformations (rotations, rescalings)."
+    },
+    {
+      "source": "multivariable-calculus",
+      "target": "symmetry",
+      "type": "hard",
+      "reason": "Noether's argument uses gradients and the chain rule along a trajectory."
     },
     {
       "source": "neural-network-basics",
@@ -646,16 +1464,28 @@
       "reason": "Small-initialization alignment is assumed in Saxe et al. (2019)."
     },
     {
-      "source": "generalization",
-      "target": "universal-phenomena",
-      "type": "soft",
-      "reason": "The Random Hierarchy Model is framed through sample complexity."
-    },
-    {
       "source": "similar-representations",
       "target": "universal-phenomena",
       "type": "soft",
       "reason": "Converging representations are one of the universal phenomena discussed."
+    },
+    {
+      "source": "hierarchical-data",
+      "target": "universal-phenomena",
+      "type": "hard",
+      "reason": "The Random Hierarchy Model is the main dataset."
+    },
+    {
+      "source": "silent-alignment",
+      "target": "universal-phenomena",
+      "type": "hard",
+      "reason": "Small-initialization neuron alignment is one of the phenomena."
+    },
+    {
+      "source": "representation-similarity",
+      "target": "universal-phenomena",
+      "type": "soft",
+      "reason": "Converging representations are compared across networks."
     }
   ]
 }

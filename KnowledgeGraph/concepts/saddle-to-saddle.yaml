@@ -1,0 +1,19 @@
+id: saddle-to-saddle
+title: Saddles, Plateaus & Saddle-to-Saddle Dynamics
+summary: Near a saddle point gradient descent stalls on a loss plateau, then escapes exponentially along negative curvature. From small initialization, training hops between saddles, learning one direction per drop in a staircase-shaped loss.
+tags: [optimization]
+prerequisites:
+  - id: hessian-curvature
+    type: hard
+    reason: A saddle is classified by the signs of the Hessian's eigenvalues.
+  - id: deep-linear-networks
+    type: hard
+    reason: The canonical saddle-to-saddle example is a deep linear network.
+content:
+  markdown: content/saddle-to-saddle.md
+goals:
+  - Estimate the escape time from a saddle as $\frac{1}{|\lambda|}\ln\frac1{\delta_0}$
+  - Explain the staircase loss curve as a sequence of saddle escapes
+resources:
+  - title: Jacot et al. (2021) — Saddle-to-saddle dynamics in deep linear networks
+    url: https://arxiv.org/abs/2106.15933

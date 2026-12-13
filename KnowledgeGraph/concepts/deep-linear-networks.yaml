@@ -1,0 +1,23 @@
+id: deep-linear-networks
+title: Deep Linear Network Dynamics
+summary: The exactly solvable model of learning dynamics. With whitened inputs, each singular mode of the input–output correlation matrix is learned independently along a sigmoid, in time proportional to $1/s_\alpha$.
+tags: [ml]
+prerequisites:
+  - id: eigendecomposition-svd
+    type: hard
+    reason: Learning decouples along the singular modes of $\Sigma^{yx}$.
+  - id: gradient-descent
+    type: hard
+    reason: The exact solution is for gradient flow.
+  - id: neural-network-basics
+    type: hard
+    reason: The model is a two-layer network with identity activation.
+content:
+  markdown: content/deep-linear-networks.md
+goals:
+  - Compute $\Sigma^{yx}$ and its SVD for a small dataset
+  - Write the sigmoidal learning curve of a single mode
+  - Explain why stronger modes are learned first
+resources:
+  - title: Saxe, McClelland & Ganguli (2014) — Exact solutions to the nonlinear dynamics of learning in deep linear neural networks
+    url: https://arxiv.org/abs/1312.6120

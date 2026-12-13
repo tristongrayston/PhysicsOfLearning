@@ -308,6 +308,7 @@ def build(concepts: dict[str, dict], out: Path, args: argparse.Namespace) -> Non
     for cid, c in concepts.items():
         content = c["content"]
         href, kind, source, host = None, None, None, None
+        core = False  # a notebook living in Core_Concepts/ sits at the centre of the graph
 
         if "markdown" in content:
             kind = "markdown"
@@ -326,6 +327,7 @@ def build(concepts: dict[str, dict], out: Path, args: argparse.Namespace) -> Non
             kind = "notebook"
             nb = (ROOT / content["notebook"]).resolve()
             rel = nb.relative_to(REPO).as_posix()
+            core = nb.relative_to(REPO).parts[0] == "Core_Concepts"
             if gh_base:
                 source = gh_base + urllib.parse.quote(rel)
             nb_dir = out / "notebooks" / cid
@@ -336,7 +338,7 @@ def build(concepts: dict[str, dict], out: Path, args: argparse.Namespace) -> Non
                 host = "molab"
                 shutil.rmtree(nb_dir, ignore_errors=True)  # drop any earlier local export
                 print(f"- {cid}: linked to molab")
-                nodes.append(node_entry(c, cid, kind, href, source, host, node_size(c, degree[cid])))
+                nodes.append(node_entry(c, cid, kind, href, source, host, node_size(c, degree[cid]), core))
                 continue
 
             mode = "static" if args.static_notebooks else content["export"]
@@ -357,7 +359,7 @@ def build(concepts: dict[str, dict], out: Path, args: argparse.Namespace) -> Non
             elif not index.exists() or (nb_dir / ".placeholder").exists():
                 write_placeholder(nb_dir, c, cid, rel, source)
 
-        nodes.append(node_entry(c, cid, kind, href, source, host, node_size(c, degree[cid])))
+        nodes.append(node_entry(c, cid, kind, href, source, host, node_size(c, degree[cid]), core))
 
     for cid, c in concepts.items():
         for p in c["prerequisites"]:
@@ -375,7 +377,7 @@ def build(concepts: dict[str, dict], out: Path, args: argparse.Namespace) -> Non
 
 
 def node_entry(c: dict, cid: str, kind: str | None, href: str | None,
-               source: str | None, host: str | None, size: float) -> dict:
+               source: str | None, host: str | None, size: float, core: bool = False) -> dict:
     return {
         "id": cid,
         "title": c["title"],
@@ -388,6 +390,7 @@ def node_entry(c: dict, cid: str, kind: str | None, href: str | None,
         "source": source,
         "host": host,
         "size": size,
+        "core": core,
     }
 
 
@@ -403,8 +406,16 @@ def write_placeholder(nb_dir: Path, c: dict, cid: str, rel: str, source: str | N
     print(f"- {cid}: wrote placeholder page")
 
 
+class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
+    """Tell the browser not to cache, so a rebuild shows up on a plain reload."""
+
+    def end_headers(self) -> None:
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+
 def serve(out: Path, port: int) -> None:
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
+    handler = functools.partial(NoCacheHandler, directory=str(out))
     with http.server.ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
         print(f"Serving {out} at http://localhost:{port}  (Ctrl+C to stop)")
         try:

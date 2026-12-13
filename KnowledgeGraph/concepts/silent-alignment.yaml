@@ -1,0 +1,24 @@
+id: silent-alignment
+title: Silent / Early Alignment
+summary: From small initialization, the tangent kernel (or individual neurons) rotates into alignment with the task while the loss is still on its plateau, and only then grows. This is how random initializations reach the decoupled conditions exact theory assumes.
+tags: [ml]
+prerequisites:
+  - id: neural-tangent-kernel
+    type: hard
+    reason: Alignment is a rotation of the tangent kernel.
+  - id: deep-linear-networks
+    type: hard
+    reason: Solved exactly for deep linear networks from small initialization.
+  - id: saddle-to-saddle
+    type: soft
+    reason: Alignment happens during the initial plateau.
+content:
+  markdown: content/silent-alignment.md
+goals:
+  - Describe the two phases of silent alignment (rotate, then grow)
+  - Explain the $O(1)$ offset in learning times from random initialization
+resources:
+  - title: Atanasov, Bordelon & Pehlevan (2022) — Neural Networks as Kernel Learners, The Silent Alignment Effect
+    url: https://arxiv.org/abs/2111.00034
+  - title: Min, Mallada & Vidal (2024) — Early Neuron Alignment in Two-layer ReLU Networks with Small Initialization
+    url: https://arxiv.org/abs/2307.12851

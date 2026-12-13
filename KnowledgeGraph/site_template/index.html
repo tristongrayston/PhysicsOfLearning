@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>Physics of Learning Map</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="map">
 <header class="topbar">
-  <h1>Physics of Learning <span class="muted">— concept map</span></h1>
+  <h1>Physics of Learning <span class="muted">concept map</span></h1>
   <div class="controls">
     <input id="search" type="search" placeholder="Search concepts or tags…" list="concept-list" autocomplete="off" aria-label="Search concepts">
     <datalist id="concept-list"></datalist>
@@ -23,11 +24,12 @@
   <section class="graph-wrap">
     <div id="cy" aria-label="Concept prerequisite graph"></div>
     <div class="legend">
+      <span><i class="sw sw-core"></i>core concept</span>
       <span><i class="sw sw-course"></i>course</span>
-      <span><i class="sw sw-nb"></i>notebook (opens in molab)</span>
       <span><i class="sw sw-math"></i>math</span>
       <span><i class="sw sw-physics"></i>physics</span>
       <span><i class="sw sw-ml"></i>ML / optimization</span>
+      <span><i class="sw sw-nb"></i>notebook (opens in molab)</span>
       <span><i class="ln ln-hard"></i>required</span>
       <span><i class="ln ln-soft"></i>helpful</span>
     </div>
@@ -37,17 +39,19 @@
     <div id="plan" class="panel" hidden></div>
     <div id="details" class="panel">
       <h2>Start anywhere</h2>
-      <p>Each node is a concept; arrows point from a prerequisite to the concept that needs it.
-        Click a node for its summary and content, or choose <strong>Plan to learn this</strong>
-        for an ordered reading list of everything it depends on.</p>
+      <p>The bright nodes in the centre are the <strong>core concepts</strong>; everything around them supports them.
+        Arrows point from a prerequisite to the concept that needs it.</p>
+      <p>Hover a node to see its connections, click it for its summary and content, or choose
+        <strong>Plan to learn this</strong> for an ordered reading list of everything it depends on.</p>
       <p class="muted">Tick <em>I know this</em> on concepts you're comfortable with and they'll be dropped from plans.</p>
     </div>
   </aside>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.4/cytoscape.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/cytoscape-dagre@2.5.0/cytoscape-dagre.min.js"></script>
+<script src="https://unpkg.com/layout-base@2.0.1/layout-base.js"></script>
+<script src="https://unpkg.com/cose-base@2.2.0/cose-base.js"></script>
+<script src="https://unpkg.com/cytoscape-fcose@2.2.0/cytoscape-fcose.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script src="graph.js"></script>

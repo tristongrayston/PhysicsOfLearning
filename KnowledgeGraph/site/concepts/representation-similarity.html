@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparing Representations (RSM, CKA, Principal Angles)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=representation-similarity">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="comparing-representations-rsm-cka-principal-angles">Comparing Representations (RSM, CKA, Principal Angles)</h1>
+<p>A <strong>representation</strong> is the vector of activations a network produces at a layer for each input. Two networks' representations can't be compared neuron by neuron, because neurons can be permuted, rotated or rescaled without changing what is encoded. Similarity measures are built to ignore those transformations.</p>
+<h2 id="representational-similarity-matrix-rsm">Representational similarity matrix (RSM)</h2>
+<p>Stack a layer's activations on $M$ inputs as $H \in \mathbb{R}^{d\times M}$ (neurons × inputs) and center each neuron across inputs to get $H_c$. Then</p>
+<p>$$K = H_c^\top H_c \in \mathbb{R}^{M\times M}$$</p>
+<p>records how similar the layer finds every pair of inputs. $K = \sum_j v_j v_j^\top$ is a sum of one rank-one term per neuron, and it is unchanged by rotating or permuting neurons.</p>
+<h2 id="linear-cka">Linear CKA</h2>
+<p><strong>Centered kernel alignment</strong> compares two RSMs on the same inputs (Kornblith et al. 2019):</p>
+<p>$$\mathrm{CKA}(A, B) = \frac{\langle K_A, K_B\rangle_F}{\lVert K_A\rVert_F\,\lVert K_B\rVert_F}.$$</p>
+<p>It ranges from 0 to 1 and equals 1 when the representations match up to rotation and isotropic scaling. A stricter alternative is to fit a linear map from one layer to the other and score it ($R^2$) on held-out inputs.</p>
+<h2 id="principal-angles">Principal angles</h2>
+<p>To compare <em>subspaces</em>, for example learned singular vectors against the data's, compute the <strong>principal angles</strong> between them. If $Q_A, Q_B$ have orthonormal columns, the cosines of the angles are the singular values of $Q_A^\top Q_B$. Subspaces are the right object when directions inside them are not unique, as in degenerate blocks of modes.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Similar Representations</em>: RSMs, linear CKA and linear-map $R^2$ between networks.</li>
+<li><em>Networks Learn Coarse Concepts First</em>: principal angles between learned and true mode subspaces.</li>
+<li><em>Universal Phenomena</em>.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>
