@@ -18,6 +18,7 @@
   --c-other: #8b8b95;
   --edge: #6b6c75;
   --highlight: #ffd166;
+  --known: #3ee07a;      /* tint for edges leaving a concept marked "I know this" */
   --node-text: #ffffff;
   --radius: 12px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.04) inset;

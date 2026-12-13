@@ -104,9 +104,31 @@ if (typeof document !== "undefined") {
   const SEED_R = 420;        // starting radius for every other concept
   const R_MIN = 290;         // non-core concepts end up at least this far from the centre
 
-  const nodeScale = (n) => Math.max(0.6, Math.min(Number(n.data("size")) || 1, 3));
-  // `size` (from build.py: connections, notebook bump, or YAML override) scales the circle.
-  const diameter = (n) => (n.data("core") ? 1.5 : 1) * (14 + 12 * nodeScale(n));
+  const CORE_D = 48;         // diameter of every core concept
+  const MIN_FRAC = 0.5;      // least-connected other concept, as a fraction of CORE_D
+  const MAX_FRAC = 0.9;      // most-connected other concept
+  const PULL_1 = 0.35;       // dragging a node moves its neighbours this fraction of the drag...
+  const PULL_2 = 0.12;       // ...and neighbours-of-neighbours this much
+  const STIFFNESS = 0.12;    // spring pull towards the target each frame
+  const DAMPING = 0.78;      // velocity kept each frame (lower = less wobble)
+
+  // Edge count per concept; non-core circles scale linearly between MIN_FRAC and MAX_FRAC of a core one.
+  const degree = Object.fromEntries(data.nodes.map((n) => [n.id, 0]));
+  for (const e of data.edges) { degree[e.source]++; degree[e.target]++; }
+  const otherDegrees = data.nodes.filter((n) => !n.core).map((n) => degree[n.id]);
+  const dMin = Math.min(...otherDegrees), dMax = Math.max(...otherDegrees);
+  const diameter = (n) => {
+    if (n.data("core")) return CORE_D;
+    const t = dMax > dMin ? (n.data("deg") - dMin) / (dMax - dMin) : 1;
+    return CORE_D * (MIN_FRAC + (MAX_FRAC - MIN_FRAC) * t);
+  };
+
+  // Colour `hex` blended `amount` of the way towards colour `to` (both "#rrggbb").
+  const mixColor = (hex, to, amount) => {
+    const a = parseInt(hex.replace("#", ""), 16), b = parseInt(to.replace("#", ""), 16);
+    const ch = (shift) => Math.round(((a >> shift) & 255) + (((b >> shift) & 255) - ((a >> shift) & 255)) * amount);
+    return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
+  };
 
   function buildStyle() {
     return [
@@ -174,6 +196,15 @@ if (typeof document !== "undefined") {
         },
       },
       { selector: "edge[?coreEdge]", style: { opacity: 0.6 } },
+      {
+        // Edges leaving a concept you know: tinted green and more opaque.
+        selector: "edge.from-known",
+        style: {
+          opacity: EDGE_REST + 0.35,
+          "line-color": mixColor(css("--edge"), css("--known"), 0.3),
+          "target-arrow-color": mixColor(css("--edge"), css("--known"), 0.3),
+        },
+      },
       { selector: "edge[type = 'soft']", style: { "line-style": "dashed", "line-dash-pattern": [4, 4] } },
       { selector: "node.known", style: { "background-opacity": 0.45, "border-width": 1.5, "border-style": "dashed", "border-color": css("--muted") } },
       { selector: "node.match", style: { "border-width": 3, "border-style": "solid", "border-color": css("--highlight") } },
@@ -218,7 +249,7 @@ if (typeof document !== "undefined") {
     container: $("#cy"),
     elements: [
       ...data.nodes.map((n) => ({
-        data: { id: n.id, label: n.title, group: groupOf(n), size: n.size ?? 1, notebook: n.kind === "notebook", core: !!n.core },
+        data: { id: n.id, label: n.title, group: groupOf(n), deg: degree[n.id], notebook: n.kind === "notebook", core: !!n.core },
       })),
       ...data.edges.map((e, i) => ({
         data: { id: `e${i}`, source: e.source, target: e.target, type: e.type, coreEdge: coreIds.has(e.source) && coreIds.has(e.target) },
@@ -285,6 +316,48 @@ if (typeof document !== "undefined") {
     layout.run();
   }
 
+  /* ---------- Obsidian-style pull: neighbours follow a dragged node on springs ---------- */
+  const followers = new Map(); // node id -> { node, anchor, weight, target, v }
+  let dragStart = null, dragging = false, springing = false;
+
+  cy.on("grab", "node", (evt) => {
+    const node = evt.target;
+    dragStart = { ...node.position() };
+    dragging = true;
+    followers.clear();
+    const add = (n, weight) => {
+      if (n.same(node) || followers.has(n.id())) return;
+      followers.set(n.id(), { node: n, anchor: { ...n.position() }, weight, target: { ...n.position() }, v: { x: 0, y: 0 } });
+    };
+    const near = node.neighborhood().nodes();
+    near.forEach((n) => add(n, PULL_1));
+    near.neighborhood().nodes().forEach((n) => add(n, PULL_2));
+  });
+  cy.on("drag", "node", (evt) => {
+    if (!dragStart) return;
+    const p = evt.target.position();
+    const dx = p.x - dragStart.x, dy = p.y - dragStart.y;
+    for (const f of followers.values()) f.target = { x: f.anchor.x + f.weight * dx, y: f.anchor.y + f.weight * dy };
+    if (!springing) { springing = true; requestAnimationFrame(step); }
+  });
+  cy.on("free", "node", () => { dragging = false; dragStart = null; });
+
+  function step() {
+    let moving = false;
+    cy.batch(() => {
+      for (const f of followers.values()) {
+        if (f.node.grabbed()) continue;
+        const p = f.node.position();
+        f.v.x = (f.v.x + (f.target.x - p.x) * STIFFNESS) * DAMPING;
+        f.v.y = (f.v.y + (f.target.y - p.y) * STIFFNESS) * DAMPING;
+        f.node.position({ x: p.x + f.v.x, y: p.y + f.v.y });
+        if (Math.abs(f.v.x) + Math.abs(f.v.y) > 0.1 || Math.hypot(f.target.x - p.x, f.target.y - p.y) > 0.1) moving = true;
+      }
+    });
+    if (moving || dragging) requestAnimationFrame(step);
+    else springing = false;
+  }
+
   /* ---------- hover / click highlight ---------- */
   let locked = null; // node id whose neighbourhood stays lit after a click
 
@@ -324,6 +397,7 @@ if (typeof document !== "undefined") {
 
   function refreshKnownClasses() {
     cy.nodes().forEach((n) => n.toggleClass("known", known.has(n.id())));
+    cy.edges().forEach((e) => e.toggleClass("from-known", known.has(e.source().id())));
   }
 
   /* ---------- details panel ---------- */
