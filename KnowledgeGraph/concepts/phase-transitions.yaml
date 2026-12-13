@@ -9,9 +9,12 @@ prerequisites:
   - id: symmetry
     type: hard
     reason: The ordered phase spontaneously breaks the free energy's symmetry.
+  - id: ising-model
+    type: soft
+    reason: The ferromagnetic Ising transition is the standard example.
   - id: mean-field-theory
     type: soft
-    reason: Landau theory is the mean-field description of the Ising transition.
+    reason: Expanding the Weiss mean-field free energy near $T_c$ gives a Landau free energy.
 content:
   markdown: content/phase-transitions.md
 goals:

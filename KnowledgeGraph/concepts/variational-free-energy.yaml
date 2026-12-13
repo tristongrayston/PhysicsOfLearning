@@ -1,0 +1,18 @@
+id: variational-free-energy
+title: Variational Free Energy (Gibbs–Bogoliubov–Feynman)
+summary: The Boltzmann distribution is the distribution that minimizes energy minus temperature times entropy. Searching only a tractable family gives an upper bound on the free energy, the Gibbs–Bogoliubov–Feynman inequality; in machine learning, the same bound is the ELBO.
+tags: [physics, ml, math]
+prerequisites:
+  - id: statistical-mechanics-basics
+    type: hard
+    reason: The bound is on the free energy $F = -k_B T \ln Z$ of a Boltzmann distribution.
+  - id: probability-basics
+    type: hard
+    reason: Uses expectations, Jensen's inequality and the KL divergence.
+content:
+  markdown: content/variational-free-energy.md
+goals:
+  - State the Gibbs–Bogoliubov–Feynman inequality and prove it with Jensen's inequality
+  - Show that the gap in the bound is $k_B T \cdot \mathrm{KL}(q \,\|\, p)$
+  - Identify the bound with the negative ELBO of variational inference
+resources: []

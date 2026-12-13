@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variational Free Energy (Gibbs–Bogoliubov–Feynman)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=variational-free-energy">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="variational-free-energy-gibbsbogoliubovfeynman">Variational Free Energy (Gibbs–Bogoliubov–Feynman)</h1>
+<h2 id="a-free-energy-for-any-distribution">A free energy for any distribution</h2>
+<p>Take a system with energy $H(s)$ at temperature $T$, whose true equilibrium distribution is the Boltzmann distribution $p(s) = e^{-\beta H(s)}/Z$, with free energy $F = -k_B T \ln Z$. For <em>any</em> distribution $q$ over microstates, define the score</p>
+<p>$$F[q] = \langle H \rangle_q - T\, S[q], \qquad S[q] = -k_B \sum_s q(s) \ln q(s).$$</p>
+<p>In words: the average energy under $q$, minus the temperature times how spread out $q$ is. Expanding the KL divergence gives</p>
+<p>$$F[q] - F = k_B T \cdot \mathrm{KL}(q \,\|\, p) \;\ge\; 0.$$</p>
+<p>So the Boltzmann distribution is the unique distribution that minimizes $F[q]$, and its minimum value is $F$. This is the <strong>Gibbs variational principle</strong>. Every other distribution scores higher, by an amount that measures how far it is from the truth.</p>
+<h2 id="the-gibbsbogoliubovfeynman-inequality">The Gibbs–Bogoliubov–Feynman inequality</h2>
+<p>Take $q = p_0$, the Boltzmann distribution of a simpler trial energy $H_0$ that we can solve. Using $F_0 = \langle H_0 \rangle_0 - T S_0$:</p>
+<p>$$F \;\le\; F_0 + \langle H - H_0 \rangle_0 .$$</p>
+<p><strong>Direct proof.</strong> $Z = \sum_s e^{-\beta H} = Z_0 \langle e^{-\beta (H - H_0)} \rangle_0 \ge Z_0\, e^{-\beta \langle H - H_0 \rangle_0}$ by Jensen's inequality ($\mathbb{E}[f(X)] \ge f(\mathbb{E}[X])$ for convex $f$, here $f = e^{x}$). Taking $-k_B T \ln$ of both sides gives the inequality.</p>
+<h2 id="the-recipe">The recipe</h2>
+<ol>
+<li>Pick a family of distributions you can calculate with.</li>
+<li>Compute the score $F[q]$ for each member.</li>
+<li>Take the member with the lowest score. It is the closest the family gets to $p$ in KL divergence, and its score is an upper bound on $F$.</li>
+</ol>
+<p><strong>Mean-field theory</strong> is this recipe with independent units, $q(s) = \prod_i q_i(s_i)$. For the Ising model, minimizing over $q$ gives exactly the Weiss self-consistency equation $m = \tanh\big(\beta(h + zJm)\big)$.</p>
+<h2 id="in-machine-learning-the-elbo">In machine learning: the ELBO</h2>
+<p>For a latent-variable model, the posterior $p(z \mid x) = p(x, z)/p(x)$ is a Boltzmann distribution with energy $H(z) = -\ln p(x, z)$, $k_B T = 1$ and partition function $Z = p(x)$. Then $F = -\ln p(x)$ and</p>
+<p>$$F[q] = -\big(\mathbb{E}_q[\ln p(x, z)] + \mathrm{H}[q]\big) = -\mathrm{ELBO}(q).$$</p>
+<p>The inequality $F \le F[q]$ is $\ln p(x) \ge \mathrm{ELBO}(q)$. Maximizing the ELBO minimizes $\mathrm{KL}(q \,\|\, p(z \mid x))$. Choosing a fully factorized $q$ is called <strong>mean-field variational inference</strong> for this reason.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Mean-Field Theory</em>: the inequality justifies the Weiss approximation as the best independent-spin distribution.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

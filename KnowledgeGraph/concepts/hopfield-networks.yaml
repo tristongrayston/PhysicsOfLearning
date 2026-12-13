@@ -12,6 +12,9 @@ prerequisites:
   - id: statistical-mechanics-basics
     type: soft
     reason: Capacity analysis borrows from spin-glass physics.
+  - id: ising-model
+    type: soft
+    reason: A Hopfield network is an Ising model whose couplings $J_{ij}$ are learned (Hebbian) rather than fixed.
 content:
   notebook: ../Week2_3/Hopfield_Networks.py
 goals:

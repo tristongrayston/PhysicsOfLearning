@@ -874,6 +874,24 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
+    ## Physics Analogies
+
+    ### Lens 1: The Gardner volume of solutions
+
+    [Gardner (1988)](https://doi.org/10.1088/0305-4470/21/1/030) asked what fraction of a perceptron's weight space classifies $P$ random patterns correctly. Each pattern is a constraint that cuts away part of the space, so this *Gardner volume* shrinks as $P$ grows and vanishes at the capacity $P = 2N$, where $N$ is the number of weights. The contravariance principle is the same picture with tasks in place of patterns: every added constraint shrinks the set of solutions. The memorization networks in section 1 sit far below capacity, so their solution volume is huge and two networks have no reason to land near each other.
+
+    ### Lens 2: Parameter symmetries as gauge freedom
+
+    In electromagnetism the potential $A$ can be shifted by a gradient, $A \to A + \nabla \chi$, without changing the fields anyone can measure. Only gauge-invariant quantities are physical. Parameter symmetries play the same role here: the network's function is the observable, the weights are the gauge-dependent description, and the RSM is not gauge invariant under ReLU rescaling, which is why CKA moved in the experiment above while the logits did not. Theiss et al.'s essential part is the physical degree of freedom and the auxiliary part is the gauge freedom. Choosing the minimum-norm solution is gauge fixing: the Landau gauge in field theory picks, along each gauge orbit, the potential with the smallest $\int A^2$.
+
+    A caveat links the two lenses. The Gardner volume counts weights, not functions, so symmetries inflate it: each function contributes a whole orbit. Shrinking the set of functions, as the hypothesis requires, is a statement about the volume *modulo* the symmetry group.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     ## Glossary
 
     - **Representation**: the vector of activations a network produces at a given layer for a given input. "Two networks represent data similarly" means these vectors are related by some simple map (for example a rotation or a linear map) across inputs.
@@ -888,6 +906,8 @@ def _(mo):
     - **Synonymic insensitivity**: a layer's representation stays (nearly) unchanged when a production in the input is swapped for a synonym, i.e. the layer encodes the higher-level meaning rather than the surface tokens.
     - **Streaming parity**: the task of reading a binary sequence one bit at a time and outputting the parity (even or odd number of ones) of the sequence so far.
     - **Finite automaton**: a machine with a finite set of states and transition rules between them. A network that generalizes on streaming parity can be read as implementing a two-state automaton.
+    - **Gardner volume**: the fraction of a network's weight space that fits a given set of training constraints exactly; it shrinks as constraints are added.
+    - **Gauge freedom**: a redundancy in a physical description, such as shifting the electromagnetic potential by a gradient, that changes no measurable quantity. Gauge fixing picks one representative from each set of equivalent descriptions.
     - **Parameter symmetry**: a transformation of a network's parameters (e.g. permuting or rescaling hidden units) that leaves the function it computes unchanged, while possibly changing its internal representations.
 
     ## Citations
@@ -899,6 +919,7 @@ def _(mo):
     - van Rossem, L., & Saxe, A. M. (2025). [Algorithm Development in Neural Networks: Insights from the Streaming Parity Task](https://arxiv.org/abs/2507.09897). *ICML 2025*.
     - Park, C. F. (2026). [Convergent World Representations and Divergent Tasks](https://arxiv.org/abs/2602.00533). *ICML 2026*.
     - Theiss, M., Braun, L., Saxe, A. M., & Grant, E. (2026). [Parameter Symmetries Determine Representational Geometry in Overparameterized Nonlinear Networks](https://arxiv.org/abs/2609.39078). *NeurIPS 2026*.
+    - Gardner, E. (1988). [The space of interactions in neural network models](https://doi.org/10.1088/0305-4470/21/1/030). *Journal of Physics A*, 21(1), 257.
     - Kornblith, S., Norouzi, M., Lee, H., & Hinton, G. (2019). [Similarity of Neural Network Representations Revisited](https://arxiv.org/abs/1905.00414). *ICML 2019*.
     """)
     return

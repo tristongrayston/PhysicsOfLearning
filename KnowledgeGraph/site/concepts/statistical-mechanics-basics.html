@@ -18,8 +18,22 @@
 <li>High temperature ($\beta \to 0$): all states are equally likely.</li>
 </ul>
 <p>The <strong>free energy</strong> $F = -\beta^{-1}\log Z$ summarises the system; derivatives of $\log Z$ give averages such as mean energy and magnetisation.</p>
-<h2 id="ising-model">Ising model</h2>
-<p>Spins $s_i \in \{-1, +1\}$ with energy $H(s) = -J\sum_{\langle ij\rangle} s_i s_j - h\sum_i s_i$. It is the canonical example for mean-field theory and the direct ancestor of the Hopfield network.</p>
+<h2 id="symbols">Symbols</h2>
+<ul>
+<li>$s$: a <strong>microstate</strong>, one complete description of the system (for $N$ spins, the value of every spin).</li>
+<li>$H(s)$: the <strong>Hamiltonian</strong>, the energy of microstate $s$.</li>
+<li>$T$: the <strong>temperature</strong>, set by a large environment (a <em>heat bath</em>) the system trades energy with. The temperature is held fixed. The system's energy is not: it fluctuates.</li>
+<li>$k_B$: <strong>Boltzmann's constant</strong>, converting temperature into energy units. Often set to 1.</li>
+<li>$\beta = 1/k_B T$: the <strong>inverse temperature</strong>. Large $\beta$ means cold.</li>
+<li>$Z$: the <strong>partition function</strong>, the normalizer that makes the probabilities sum to 1.</li>
+</ul>
+<h2 id="the-catch">The catch</h2>
+<p>$Z$ sums over every microstate: $2^N$ terms for $N$ two-state units. When the units interact this sum cannot be done directly, which is what <em>Mean-Field Theory</em> and the <em>Variational Free Energy</em> approximate.</p>
+<h2 id="where-it-goes-next">Where it goes next</h2>
+<ul>
+<li><em>Ising Model &amp; Ferromagnets</em>: the simplest interacting system, and the canonical example for everything above.</li>
+<li><em>Variational Free Energy</em>: the Boltzmann distribution as the minimizer of energy minus temperature times entropy.</li>
+</ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>

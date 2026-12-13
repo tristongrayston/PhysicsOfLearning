@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ising Model &amp; Ferromagnets</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=ising-model">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="ising-model-ferromagnets">Ising Model &amp; Ferromagnets</h1>
+<h2 id="the-model">The model</h2>
+<p>$N$ spins sit on a lattice, each pointing up or down: $s_i \in \{-1, +1\}$. The energy of a configuration $s = (s_1, \dots, s_N)$ is</p>
+<p>$$H(s) = -J \sum_{\langle ij \rangle} s_i s_j - h \sum_i s_i,$$</p>
+<p>where $\langle ij \rangle$ runs over pairs of neighbouring sites and $h$ is an external field that pushes every spin the same way. The quantity we track is the <strong>magnetization</strong> $m = \frac1N \sum_i \langle s_i \rangle$, the <em>order parameter</em>: $m = 0$ when the spins are disordered and $m \neq 0$ when they are aligned.</p>
+<h2 id="ferromagnets-and-their-relatives">Ferromagnets and their relatives</h2>
+<p>A <strong>ferromagnet</strong> is a real material (iron, nickel, cobalt) whose atomic magnetic moments line up on their own below a critical temperature, the <em>Curie temperature</em>, making a permanent magnet. Heated above it, the alignment is lost.</p>
+<p>The Ising model is the simplest cartoon of this: each moment can only point up or down, and it interacts only with its nearest neighbours. So the Ising model is a model <em>of</em> ferromagnets, and the ferromagnetic case is a special case <em>of</em> the Ising model, the one with $J &gt; 0$. The sign and structure of the couplings give different physics:</p>
+<table>
+<thead>
+<tr>
+<th>Couplings</th>
+<th>Name</th>
+<th>Low-temperature state</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$J &gt; 0$</td>
+<td>ferromagnet</td>
+<td>all spins aligned</td>
+</tr>
+<tr>
+<td>$J &lt; 0$</td>
+<td>antiferromagnet</td>
+<td>neighbours alternate (a checkerboard)</td>
+</tr>
+<tr>
+<td>random $J_{ij}$ of both signs</td>
+<td>spin glass</td>
+<td>frozen, disordered; many competing minima</td>
+</tr>
+<tr>
+<td>learned $J_{ij}$</td>
+<td>Hopfield network / Boltzmann machine</td>
+<td>the stored patterns</td>
+</tr>
+</tbody>
+</table>
+<p>More realistic models of ferromagnets let each moment point in any direction: the XY model (2D vectors) and the Heisenberg model (3D vectors). The Ising model is the simplest member of this family.</p>
+<h2 id="energy-against-entropy-the-phase-transition">Energy against entropy: the phase transition</h2>
+<p>At temperature $T$ the system minimizes its free energy $F = E - TS$.</p>
+<ul>
+<li><strong>Low $T$:</strong> the energy term wins, so the spins align (for $J &gt; 0$) and $m \neq 0$.</li>
+<li><strong>High $T$:</strong> the entropy term wins. Far more configurations are disordered than aligned, so $m = 0$.</li>
+<li>In between there is a sharp <strong>phase transition</strong> at $T_c$. In 2D, Onsager's exact solution gives $k_B T_c = 2J / \ln(1 + \sqrt 2) \approx 2.27\,J$. In 1D there is no transition at any $T &gt; 0$.</li>
+</ul>
+<h2 id="why-it-is-hard">Why it is hard</h2>
+<p>Each spin's preferred direction depends on its neighbours, which depend on theirs. Nothing factorizes, so the partition function $Z = \sum_s e^{-\beta H(s)}$ is a sum over $2^N$ configurations. Exact solutions exist only in 1D and in 2D at $h = 0$. Everywhere else we approximate, most simply with mean-field theory.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Mean-Field Theory</em>: the worked example for replacing neighbours by their average.</li>
+<li><em>Phase Transitions &amp; Landau Theory</em>: the standard example of an order–disorder transition.</li>
+<li><em>Hopfield Networks</em>: an Ising model whose couplings are learned to store patterns. Its storage capacity is analysed with spin-glass methods.</li>
+<li><em>Criticality at Initialization</em>: the ordered-to-chaotic transition of deep networks behaves like a ferromagnet, with the weight variance playing the role of temperature.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

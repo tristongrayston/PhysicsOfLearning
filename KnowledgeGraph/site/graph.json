@@ -275,7 +275,7 @@
       "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week2_3/Hopfield_Networks.py",
       "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week2_3/Hopfield_Networks.py",
       "host": "molab",
-      "size": 1.49,
+      "size": 1.57,
       "core": false
     },
     {
@@ -367,6 +367,31 @@
       "core": false
     },
     {
+      "id": "ising-model",
+      "title": "Ising Model & Ferromagnets",
+      "summary": "Binary spins on a lattice that prefer to agree with their neighbours. The simplest model of a ferromagnet, the textbook example of a phase transition, and the ancestor of Hopfield networks and Boltzmann machines.",
+      "tags": [
+        "physics"
+      ],
+      "goals": [
+        "Write the Ising energy and say what the sign of $J$ means (ferromagnet, antiferromagnet, spin glass)",
+        "Explain why order appears below $T_c$ as a contest between energy and entropy",
+        "Explain why the partition function cannot be summed directly"
+      ],
+      "resources": [
+        {
+          "title": "Onsager (1944) \u2014 Crystal Statistics. I. A Two-Dimensional Model with an Order-Disorder Transition",
+          "url": "https://doi.org/10.1103/PhysRev.65.117"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/ising-model.html",
+      "source": null,
+      "host": "local",
+      "size": 1.32,
+      "core": false
+    },
+    {
       "id": "limits-of-learning",
       "title": "Limits of Learning \u2014 Rich vs Lazy Training",
       "summary": "Depending on scale and initialization, networks either barely move their features (lazy/NTK regime) or learn them (rich/mean-field regime).",
@@ -444,21 +469,22 @@
     {
       "id": "mean-field-theory",
       "title": "Mean-Field Theory",
-      "summary": "Replace each unit's interactions with all others by its interaction with the average field \u2014 from the Ising model and Weiss theory to Landau theory.",
+      "summary": "Replace each unit's interactions with all the others by its interaction with their average. The resulting self-consistency equation (Weiss) is the best independent-unit approximation (Gibbs\u2013Bogoliubov\u2013Feynman), and near a transition it reduces to Landau theory.",
       "tags": [
         "course",
         "physics"
       ],
       "goals": [
-        "Derive the Weiss self-consistency equation $m = \\tanh(\\beta J z m)$",
-        "State the Gibbs\u2013Bogoliubov\u2013Feynman inequality"
+        "Derive the Weiss self-consistency equation $m = \\tanh\\big(\\beta(h + zJm)\\big)$",
+        "Recover it by minimizing the Gibbs\u2013Bogoliubov\u2013Feynman bound over independent spins",
+        "Find $T_c = zJ/k_B$ from the equation graphically"
       ],
       "resources": [],
       "kind": "notebook",
       "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Mean_field.py",
       "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Mean_field.py",
       "host": "molab",
-      "size": 1.57,
+      "size": 1.73,
       "core": false
     },
     {
@@ -609,7 +635,7 @@
       "href": "concepts/phase-transitions.html",
       "source": null,
       "host": "local",
-      "size": 1.4,
+      "size": 1.48,
       "core": false
     },
     {
@@ -647,7 +673,7 @@
       "href": "concepts/probability-basics.html",
       "source": null,
       "host": "local",
-      "size": 1.56,
+      "size": 1.64,
       "core": false
     },
     {
@@ -896,7 +922,7 @@
       "href": "concepts/statistical-mechanics-basics.html",
       "source": null,
       "host": "local",
-      "size": 1.48,
+      "size": 1.64,
       "core": false
     },
     {
@@ -957,6 +983,28 @@
       "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week12_13/Universal_Representions.py",
       "host": "molab",
       "size": 1.73,
+      "core": false
+    },
+    {
+      "id": "variational-free-energy",
+      "title": "Variational Free Energy (Gibbs\u2013Bogoliubov\u2013Feynman)",
+      "summary": "The Boltzmann distribution is the distribution that minimizes energy minus temperature times entropy. Searching only a tractable family gives an upper bound on the free energy, the Gibbs\u2013Bogoliubov\u2013Feynman inequality; in machine learning, the same bound is the ELBO.",
+      "tags": [
+        "physics",
+        "ml",
+        "math"
+      ],
+      "goals": [
+        "State the Gibbs\u2013Bogoliubov\u2013Feynman inequality and prove it with Jensen's inequality",
+        "Show that the gap in the bound is $k_B T \\cdot \\mathrm{KL}(q \\,\\|\\, p)$",
+        "Identify the bound with the negative ELBO of variational inference"
+      ],
+      "resources": [],
+      "kind": "markdown",
+      "href": "concepts/variational-free-energy.html",
+      "source": null,
+      "host": "local",
+      "size": 1.24,
       "core": false
     }
   ],
@@ -1118,6 +1166,12 @@
       "reason": "Capacity analysis borrows from spin-glass physics."
     },
     {
+      "source": "ising-model",
+      "target": "hopfield-networks",
+      "type": "soft",
+      "reason": "A Hopfield network is an Ising model whose couplings $J_{ij}$ are learned (Hebbian) rather than fixed."
+    },
+    {
       "source": "hessian-curvature",
       "target": "hyperparameter-disentangle",
       "type": "hard",
@@ -1226,6 +1280,12 @@
       "reason": "Weights are random variables, and wide networks are Gaussian processes."
     },
     {
+      "source": "statistical-mechanics-basics",
+      "target": "ising-model",
+      "type": "hard",
+      "reason": "Its behaviour at temperature $T$ is the Boltzmann distribution over spin configurations."
+    },
+    {
       "source": "mean-field-theory",
       "target": "limits-of-learning",
       "type": "soft",
@@ -1265,13 +1325,25 @@
       "source": "statistical-mechanics-basics",
       "target": "mean-field-theory",
       "type": "hard",
-      "reason": "Built on the Boltzmann distribution and the Ising model."
+      "reason": "Solving one unit in a fixed effective field uses the Boltzmann distribution."
     },
     {
       "source": "probability-basics",
       "target": "mean-field-theory",
       "type": "hard",
       "reason": "Uses conditional expectations and averaging."
+    },
+    {
+      "source": "ising-model",
+      "target": "mean-field-theory",
+      "type": "soft",
+      "reason": "The worked example. The method itself applies to any system of interacting units."
+    },
+    {
+      "source": "variational-free-energy",
+      "target": "mean-field-theory",
+      "type": "hard",
+      "reason": "Justifies the Weiss approximation as the best independent-unit distribution."
     },
     {
       "source": "generalization",
@@ -1352,10 +1424,16 @@
       "reason": "The ordered phase spontaneously breaks the free energy's symmetry."
     },
     {
+      "source": "ising-model",
+      "target": "phase-transitions",
+      "type": "soft",
+      "reason": "The ferromagnetic Ising transition is the standard example."
+    },
+    {
       "source": "mean-field-theory",
       "target": "phase-transitions",
       "type": "soft",
-      "reason": "Landau theory is the mean-field description of the Ising transition."
+      "reason": "Expanding the Weiss mean-field free energy near $T_c$ gives a Landau free energy."
     },
     {
       "source": "probability-basics",
@@ -1680,6 +1758,18 @@
       "target": "universal-phenomena",
       "type": "soft",
       "reason": "Converging representations are compared across networks."
+    },
+    {
+      "source": "statistical-mechanics-basics",
+      "target": "variational-free-energy",
+      "type": "hard",
+      "reason": "The bound is on the free energy $F = -k_B T \\ln Z$ of a Boltzmann distribution."
+    },
+    {
+      "source": "probability-basics",
+      "target": "variational-free-energy",
+      "type": "hard",
+      "reason": "Uses expectations, Jensen's inequality and the KL divergence."
     }
   ],
   "papers": [

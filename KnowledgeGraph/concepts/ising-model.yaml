@@ -1,0 +1,17 @@
+id: ising-model
+title: Ising Model & Ferromagnets
+summary: Binary spins on a lattice that prefer to agree with their neighbours. The simplest model of a ferromagnet, the textbook example of a phase transition, and the ancestor of Hopfield networks and Boltzmann machines.
+tags: [physics]
+prerequisites:
+  - id: statistical-mechanics-basics
+    type: hard
+    reason: Its behaviour at temperature $T$ is the Boltzmann distribution over spin configurations.
+content:
+  markdown: content/ising-model.md
+goals:
+  - Write the Ising energy and say what the sign of $J$ means (ferromagnet, antiferromagnet, spin glass)
+  - Explain why order appears below $T_c$ as a contest between energy and entropy
+  - Explain why the partition function cannot be summed directly
+resources:
+  - title: Onsager (1944) — Crystal Statistics. I. A Two-Dimensional Model with an Order-Disorder Transition
+    url: https://doi.org/10.1103/PhysRev.65.117

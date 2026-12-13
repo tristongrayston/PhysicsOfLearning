@@ -1,17 +1,24 @@
 id: mean-field-theory
 title: Mean-Field Theory
-summary: Replace each unit's interactions with all others by its interaction with the average field — from the Ising model and Weiss theory to Landau theory.
+summary: Replace each unit's interactions with all the others by its interaction with their average. The resulting self-consistency equation (Weiss) is the best independent-unit approximation (Gibbs–Bogoliubov–Feynman), and near a transition it reduces to Landau theory.
 tags: [course, physics]
 prerequisites:
   - id: statistical-mechanics-basics
     type: hard
-    reason: Built on the Boltzmann distribution and the Ising model.
+    reason: Solving one unit in a fixed effective field uses the Boltzmann distribution.
   - id: probability-basics
     type: hard
     reason: Uses conditional expectations and averaging.
+  - id: ising-model
+    type: soft
+    reason: The worked example. The method itself applies to any system of interacting units.
+  - id: variational-free-energy
+    type: hard
+    reason: Justifies the Weiss approximation as the best independent-unit distribution.
 content:
   notebook: ../Mean_field.py
 goals:
-  - Derive the Weiss self-consistency equation $m = \tanh(\beta J z m)$
-  - State the Gibbs–Bogoliubov–Feynman inequality
+  - Derive the Weiss self-consistency equation $m = \tanh\big(\beta(h + zJm)\big)$
+  - Recover it by minimizing the Gibbs–Bogoliubov–Feynman bound over independent spins
+  - Find $T_c = zJ/k_B$ from the equation graphically
 resources: []
