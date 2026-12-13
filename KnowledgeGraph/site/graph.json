@@ -50,6 +50,33 @@
       "core": false
     },
     {
+      "id": "descent-lemma",
+      "title": "Descent Lemma & \u03b2-Smoothness",
+      "summary": "If the loss is $\\beta$-smooth (its gradient is $\\beta$-Lipschitz), every gradient descent step with $\\eta < 2/\\beta$ decreases the loss. This is the classical upper bound on the step size, and the guarantee that fails at the edge of stability.",
+      "tags": [
+        "optimization",
+        "math"
+      ],
+      "goals": [
+        "State $\\beta$-smoothness and the descent lemma",
+        "Prove the quadratic upper bound from the Lipschitz gradient, and again from a bound on the Hessian",
+        "Derive the step-size condition $\\eta < 2/\\beta$ for monotone descent",
+        "Explain why the condition is conservative compared with the local condition $\\eta < 2/\\lambda_{\\max}$"
+      ],
+      "resources": [
+        {
+          "title": "Nesterov (2018) \u2014 Lectures on Convex Optimization, Ch. 1\u20132",
+          "url": "https://doi.org/10.1007/978-3-319-91578-4"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/descent-lemma.html",
+      "source": null,
+      "host": "local",
+      "size": 1.32,
+      "core": false
+    },
+    {
       "id": "eigendecomposition-svd",
       "title": "Eigendecomposition & SVD",
       "summary": "Decomposing a matrix into modes. The SVD of the input\u2013output correlation matrix drives deep linear network learning dynamics.",
@@ -119,8 +146,7 @@
         "optimization"
       ],
       "goals": [
-        "Write the update $\\theta_{t+1} = \\theta_t - \\eta \\nabla L(\\theta_t)$",
-        "Explain the gradient-flow (small learning rate) limit"
+        "Write the update $\\theta_{t+1} = \\theta_t - \\eta \\nabla L(\\theta_t)$"
       ],
       "resources": [],
       "kind": "markdown",
@@ -128,6 +154,31 @@
       "source": null,
       "host": "local",
       "size": 1.56,
+      "core": false
+    },
+    {
+      "id": "gradient-flow",
+      "title": "Gradient Flow",
+      "summary": "The continuous-time limit of gradient descent as $\\eta \\to 0$, $\\dot w = -\\nabla L(w)$. It has no step size, decreases the loss monotonically, and is the setting of most exact results on learning dynamics; finite step sizes make gradient descent depart from it.",
+      "tags": [
+        "optimization"
+      ],
+      "goals": [
+        "Derive the gradient-flow ODE as the $\\eta \\to 0$ limit of gradient descent",
+        "Show that the loss decreases monotonically under gradient flow",
+        "Explain when and how gradient descent departs from gradient flow"
+      ],
+      "resources": [
+        {
+          "title": "Barrett & Dherin (2021) \u2014 Implicit Gradient Regularization",
+          "url": "https://arxiv.org/abs/2009.11162"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/gradient-flow.html",
+      "source": null,
+      "host": "local",
+      "size": 1.48,
       "core": false
     },
     {
@@ -170,7 +221,7 @@
       "href": "concepts/hessian-curvature.html",
       "source": null,
       "host": "local",
-      "size": 1.4,
+      "size": 1.56,
       "core": false
     },
     {
@@ -229,7 +280,7 @@
     },
     {
       "id": "hyperparameter-disentangle",
-      "title": "Hyperparameter Disentanglement & Edge of Stability",
+      "title": "Hyperparameters Decide Which Minima Are Reachable",
       "summary": "Full-batch gradient descent drives sharpness up to $2/\\eta$ and then hovers there \u2014 the edge of stability \u2014 coupling the learning rate to the loss geometry.",
       "tags": [
         "course",
@@ -245,10 +296,10 @@
         }
       ],
       "kind": "notebook",
-      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Hyperparameter_Disentangle.py",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Hyperparameter_Disentangle.py",
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Hyperparameters_Decide_Reachable_Minima.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Hyperparameters_Decide_Reachable_Minima.py",
       "host": "molab",
-      "size": 1.73,
+      "size": 1.8,
       "core": true
     },
     {
@@ -278,7 +329,7 @@
       "href": "concepts/implicit-bias.html",
       "source": null,
       "host": "local",
-      "size": 1.56,
+      "size": 1.64,
       "core": false
     },
     {
@@ -348,7 +399,8 @@
       ],
       "goals": [
         "Multiply matrices and interpret a matrix as a linear map",
-        "Compute inner products, norms, and outer products"
+        "Compute inner products, norms, and outer products",
+        "State the Cauchy\u2013Schwarz inequality and the Rayleigh bound $\\lambda_{\\min}\\lVert x\\rVert^2 \\le x^\\top A x \\le \\lambda_{\\max}\\lVert x\\rVert^2$"
       ],
       "resources": [
         {
@@ -361,6 +413,32 @@
       "source": null,
       "host": "local",
       "size": 1.56,
+      "core": false
+    },
+    {
+      "id": "loss-landscape",
+      "title": "Parameter Space, Function Space & the Loss Landscape",
+      "summary": "A network is a point in parameter space, it computes a point in function space, and the loss is a surface over parameter space. The map from parameters to functions is many-to-one, so a loss that is convex in function space has saddles, valleys and flat directions in parameter space.",
+      "tags": [
+        "ml",
+        "math"
+      ],
+      "goals": [
+        "Distinguish parameter space from function space",
+        "Describe minima, saddles, plateaus and flat directions of a loss landscape",
+        "Explain why a loss that is convex in function space can be non-convex in parameter space"
+      ],
+      "resources": [
+        {
+          "title": "Li et al. (2018) \u2014 Visualizing the Loss Landscape of Neural Nets",
+          "url": "https://arxiv.org/abs/1712.09913"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/loss-landscape.html",
+      "source": null,
+      "host": "local",
+      "size": 1.72,
       "core": false
     },
     {
@@ -414,20 +492,21 @@
     {
       "id": "multivariable-calculus",
       "title": "Multivariable Calculus",
-      "summary": "Gradients, the chain rule, and Taylor expansions in many variables \u2014 the machinery behind backpropagation and stability analysis.",
+      "summary": "Gradients, the chain rule, Taylor expansions, and Lipschitz / \u03b2-smooth bounds in many variables \u2014 the machinery behind backpropagation and stability analysis.",
       "tags": [
         "math"
       ],
       "goals": [
         "Compute $\\nabla f$ and apply the multivariable chain rule",
-        "Write a second-order Taylor expansion of a loss"
+        "Write a second-order Taylor expansion of a loss",
+        "Define Lipschitz continuity and $\\beta$-smoothness, and relate $\\beta$ to the Hessian's eigenvalues"
       ],
       "resources": [],
       "kind": "markdown",
       "href": "concepts/multivariable-calculus.html",
       "source": null,
       "host": "local",
-      "size": 1.4,
+      "size": 1.64,
       "core": false
     },
     {
@@ -510,7 +589,7 @@
       "href": "concepts/parameter-symmetries.html",
       "source": null,
       "host": "local",
-      "size": 1.56,
+      "size": 1.72,
       "core": false
     },
     {
@@ -573,7 +652,7 @@
     },
     {
       "id": "representation-similarity",
-      "title": "Comparing Representations (RSM, CKA, Principal Angles)",
+      "title": "Tools for Representational Alignment (RSM, CKA, Principal Angles)",
       "summary": "Tools for comparing what two networks (or a network and the data) represent, built to ignore neuron permutations and rotations. Covers similarity matrices, linear CKA, linear-map fits and principal angles between subspaces.",
       "tags": [
         "ml",
@@ -582,6 +661,7 @@
       "goals": [
         "Build a centered RSM from a layer's activations",
         "Compute linear CKA and state what it is invariant to",
+        "State what linear CKA is *not* invariant to (per-neuron rescaling)",
         "Compute principal angles between two subspaces"
       ],
       "resources": [
@@ -647,12 +727,12 @@
       "href": "concepts/saddle-to-saddle.html",
       "source": null,
       "host": "local",
-      "size": 1.32,
+      "size": 1.4,
       "core": false
     },
     {
       "id": "scaling-laws",
-      "title": "Scaling Laws",
+      "title": "Loss Is Set by Scale",
       "summary": "Test loss falls as a power law in model size, data and compute. The quantization model explains this via a Zipfian distribution of discrete skills.",
       "tags": [
         "course",
@@ -673,8 +753,8 @@
         }
       ],
       "kind": "notebook",
-      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Scaling%20Laws.py",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Scaling%20Laws.py",
+      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Loss_Is_Set_By_Scale.py",
+      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Core_Concepts/Loss_Is_Set_By_Scale.py",
       "host": "molab",
       "size": 1.8,
       "core": true
@@ -816,7 +896,7 @@
       "href": "concepts/statistical-mechanics-basics.html",
       "source": null,
       "host": "local",
-      "size": 1.4,
+      "size": 1.48,
       "core": false
     },
     {
@@ -842,7 +922,7 @@
       "href": "concepts/symmetry.html",
       "source": null,
       "host": "local",
-      "size": 1.32,
+      "size": 1.4,
       "core": false
     },
     {
@@ -894,7 +974,7 @@
       "reason": "Learning decouples along the singular modes of $\\Sigma^{yx}$."
     },
     {
-      "source": "gradient-descent",
+      "source": "gradient-flow",
       "target": "deep-linear-networks",
       "type": "hard",
       "reason": "The exact solution is for gradient flow."
@@ -904,6 +984,24 @@
       "target": "deep-linear-networks",
       "type": "hard",
       "reason": "The model is a two-layer network with identity activation."
+    },
+    {
+      "source": "gradient-descent",
+      "target": "descent-lemma",
+      "type": "hard",
+      "reason": "The lemma bounds the loss after one gradient descent step."
+    },
+    {
+      "source": "multivariable-calculus",
+      "target": "descent-lemma",
+      "type": "hard",
+      "reason": "Defines Lipschitz continuity and $\\beta$-smoothness; the proof uses the chain rule and a Taylor bound."
+    },
+    {
+      "source": "hessian-curvature",
+      "target": "descent-lemma",
+      "type": "soft",
+      "reason": "$\\beta$ bounds the Hessian's eigenvalues, so it caps the sharpness everywhere."
     },
     {
       "source": "linear-algebra",
@@ -943,6 +1041,18 @@
     },
     {
       "source": "gradient-descent",
+      "target": "gradient-flow",
+      "type": "hard",
+      "reason": "Gradient flow is the small-step-size limit of gradient descent."
+    },
+    {
+      "source": "multivariable-calculus",
+      "target": "gradient-flow",
+      "type": "hard",
+      "reason": "The flow is an ODE driven by the gradient, and $dL/dt$ follows from the chain rule."
+    },
+    {
+      "source": "gradient-descent",
       "target": "gradient-noise",
       "type": "hard",
       "reason": "SGD replaces the full gradient with a batch estimate."
@@ -970,6 +1080,12 @@
       "target": "hessian-curvature",
       "type": "hard",
       "reason": "Stability is a property of the gradient descent iteration."
+    },
+    {
+      "source": "loss-landscape",
+      "target": "hessian-curvature",
+      "type": "soft",
+      "reason": "Curvature describes the local shape of the loss landscape."
     },
     {
       "source": "probability-basics",
@@ -1038,6 +1154,36 @@
       "reason": "A two-layer linear student is the batch-size test bed."
     },
     {
+      "source": "gradient-flow",
+      "target": "hyperparameter-disentangle",
+      "type": "hard",
+      "reason": "Small step sizes approximate gradient flow; the edge of stability is where gradient descent leaves it."
+    },
+    {
+      "source": "descent-lemma",
+      "target": "hyperparameter-disentangle",
+      "type": "hard",
+      "reason": "The descent lemma gives the classical upper bound on the step size."
+    },
+    {
+      "source": "loss-landscape",
+      "target": "hyperparameter-disentangle",
+      "type": "hard",
+      "reason": "The claim is about which minima of the loss landscape are reachable."
+    },
+    {
+      "source": "statistical-mechanics-basics",
+      "target": "hyperparameter-disentangle",
+      "type": "soft",
+      "reason": "The physics analogy treats SGD noise as a temperature and uses the Boltzmann distribution."
+    },
+    {
+      "source": "parameter-symmetries",
+      "target": "hyperparameter-disentangle",
+      "type": "soft",
+      "reason": "The dispute uses a rescaling symmetry to change sharpness without changing the function."
+    },
+    {
       "source": "gradient-descent",
       "target": "implicit-bias",
       "type": "hard",
@@ -1054,6 +1200,12 @@
       "target": "implicit-bias",
       "type": "soft",
       "reason": "Random-label fitting shows the bias is not a capacity limit."
+    },
+    {
+      "source": "loss-landscape",
+      "target": "implicit-bias",
+      "type": "soft",
+      "reason": "Many minima of the landscape fit the data equally well."
     },
     {
       "source": "neural-network-basics",
@@ -1096,6 +1248,18 @@
       "target": "limits-of-learning",
       "type": "soft",
       "reason": "Deep linear networks give a solvable example of rich dynamics."
+    },
+    {
+      "source": "neural-network-basics",
+      "target": "loss-landscape",
+      "type": "hard",
+      "reason": "The parameters, the function and the loss are those of a neural network."
+    },
+    {
+      "source": "multivariable-calculus",
+      "target": "loss-landscape",
+      "type": "hard",
+      "reason": "Slopes and curvatures of the landscape are gradients and second derivatives."
     },
     {
       "source": "statistical-mechanics-basics",
@@ -1158,7 +1322,7 @@
       "reason": "Conserved quantities follow from Noether's theorem."
     },
     {
-      "source": "gradient-descent",
+      "source": "gradient-flow",
       "target": "parameter-symmetries",
       "type": "hard",
       "reason": "Conservation holds exactly under gradient flow."
@@ -1168,6 +1332,12 @@
       "target": "parameter-symmetries",
       "type": "hard",
       "reason": "The symmetries act on a network's layer weights."
+    },
+    {
+      "source": "loss-landscape",
+      "target": "parameter-symmetries",
+      "type": "hard",
+      "reason": "A symmetry exists because the map from parameter space to function space is many-to-one."
     },
     {
       "source": "statistical-mechanics-basics",
@@ -1234,6 +1404,12 @@
       "target": "saddle-to-saddle",
       "type": "hard",
       "reason": "The canonical saddle-to-saddle example is a deep linear network."
+    },
+    {
+      "source": "loss-landscape",
+      "target": "saddle-to-saddle",
+      "type": "soft",
+      "reason": "Saddles and plateaus are features of the loss landscape."
     },
     {
       "source": "generalization",
@@ -1338,6 +1514,12 @@
       "reason": "Principal angles compare learned and true mode subspaces."
     },
     {
+      "source": "loss-landscape",
+      "target": "semantic-development",
+      "type": "soft",
+      "reason": "Symmetry breaking happens in parameter space, not in the learned function."
+    },
+    {
       "source": "neural-tangent-kernel",
       "target": "silent-alignment",
       "type": "hard",
@@ -1434,6 +1616,12 @@
       "reason": "The initialization is one source of implicit bias."
     },
     {
+      "source": "loss-landscape",
+      "target": "solution-biases",
+      "type": "hard",
+      "reason": "The notebook is about regions of parameter space and the solutions they lead to."
+    },
+    {
       "source": "probability-basics",
       "target": "statistical-mechanics-basics",
       "type": "hard",
@@ -1450,6 +1638,12 @@
       "target": "symmetry",
       "type": "hard",
       "reason": "Noether's argument uses gradients and the chain rule along a trajectory."
+    },
+    {
+      "source": "gradient-flow",
+      "target": "symmetry",
+      "type": "soft",
+      "reason": "Noether's theorem for learning is stated along gradient-flow trajectories."
     },
     {
       "source": "neural-network-basics",
@@ -1486,6 +1680,690 @@
       "target": "universal-phenomena",
       "type": "soft",
       "reason": "Converging representations are compared across networks."
+    }
+  ],
+  "papers": [
+    {
+      "id": "chizat-2019",
+      "title": "On Lazy Training in Differentiable Programming",
+      "authors": "Chizat, Oyallon & Bach",
+      "year": 2019,
+      "url": "https://arxiv.org/abs/1812.07956",
+      "label": "Chizat, Oyallon & Bach 2019"
+    },
+    {
+      "id": "woodworth-2020",
+      "title": "Kernel and Rich Regimes in Overparametrized Models",
+      "authors": "Woodworth et al.",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2002.09277",
+      "label": "Woodworth et al. 2020"
+    },
+    {
+      "id": "malladi-2023",
+      "title": "A Kernel-Based View of Language Model Fine-Tuning",
+      "authors": "Malladi et al.",
+      "year": 2023,
+      "url": null,
+      "label": "Malladi et al. 2023"
+    },
+    {
+      "id": "saxe-2014",
+      "title": "Exact solutions to the nonlinear dynamics of learning in deep linear neural networks",
+      "authors": "Saxe, McClelland & Ganguli",
+      "year": 2014,
+      "url": "https://arxiv.org/abs/1312.6120",
+      "label": "Saxe, McClelland & Ganguli 2014"
+    },
+    {
+      "id": "saxe-2019",
+      "title": "A mathematical theory of semantic development in deep neural networks",
+      "authors": "Saxe, McClelland & Ganguli",
+      "year": 2019,
+      "url": "https://doi.org/10.1073/pnas.1820226116",
+      "label": "Saxe, McClelland & Ganguli 2019"
+    },
+    {
+      "id": "atanasov-2022",
+      "title": "Neural Networks as Kernel Learners: The Silent Alignment Effect",
+      "authors": "Atanasov, Bordelon & Pehlevan",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2111.00034",
+      "label": "Atanasov, Bordelon & Pehlevan 2022"
+    },
+    {
+      "id": "poole-2016",
+      "title": "Exponential expressivity in deep neural networks through transient chaos",
+      "authors": "Poole et al.",
+      "year": 2016,
+      "url": "https://arxiv.org/abs/1606.05340",
+      "label": "Poole et al. 2016"
+    },
+    {
+      "id": "schoenholz-2017",
+      "title": "Deep Information Propagation",
+      "authors": "Schoenholz et al.",
+      "year": 2017,
+      "url": "https://arxiv.org/abs/1611.01232",
+      "label": "Schoenholz et al. 2017"
+    },
+    {
+      "id": "doshi-2023",
+      "title": "Critical initialization of wide and deep neural networks using partial Jacobians: General theory and applications",
+      "authors": "Doshi, He & Gromov",
+      "year": 2023,
+      "url": null,
+      "label": "Doshi, He & Gromov 2023"
+    },
+    {
+      "id": "halverson-2021",
+      "title": "Neural networks and quantum field theory",
+      "authors": "Halverson, Maiti & Stoner",
+      "year": 2021,
+      "url": "https://doi.org/10.1088/2632-2153/abeca3",
+      "label": "Halverson, Maiti & Stoner 2021"
+    },
+    {
+      "id": "kunin-2021",
+      "title": "Neural Mechanics: Symmetry and Broken Conservation Laws in Deep Learning Dynamics",
+      "authors": "Kunin et al.",
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2012.04728",
+      "label": "Kunin et al. 2021"
+    },
+    {
+      "id": "kunin-2024",
+      "title": "Get Rich Quick: Exact Solutions Reveal How Unbalanced Initializations Promote Rapid Feature Learning",
+      "authors": "Kunin et al.",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2406.06158",
+      "label": "Kunin et al. 2024"
+    },
+    {
+      "id": "roberts-2022",
+      "title": "The Principles of Deep Learning Theory",
+      "authors": "Roberts, Yaida & Hanin",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2106.10165",
+      "label": "Roberts, Yaida & Hanin 2022"
+    },
+    {
+      "id": "arpit-2017",
+      "title": "A Closer Look at Memorization in Deep Networks",
+      "authors": "Arpit et al.",
+      "year": 2017,
+      "url": "https://arxiv.org/abs/1706.05394",
+      "label": "Arpit et al. 2017"
+    },
+    {
+      "id": "augustine-2024",
+      "title": "A Survey on Universal Approximation Theorems",
+      "authors": "Augustine",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2407.12895",
+      "label": "Augustine 2024"
+    },
+    {
+      "id": "kaplan-2020",
+      "title": "Scaling Laws for Neural Language Models",
+      "authors": "Kaplan et al.",
+      "year": 2020,
+      "url": "https://arxiv.org/abs/2001.08361",
+      "label": "Kaplan et al. 2020"
+    },
+    {
+      "id": "hoffmann-2022",
+      "title": "Training Compute-Optimal Large Language Models",
+      "authors": "Hoffmann et al.",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2203.15556",
+      "label": "Hoffmann et al. 2022"
+    },
+    {
+      "id": "michaud-2023",
+      "title": "The Quantization Model of Neural Scaling",
+      "authors": "Michaud et al.",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2303.13506",
+      "label": "Michaud et al. 2023"
+    },
+    {
+      "id": "shalev-shwartz-2017",
+      "title": "Failures of Gradient-Based Deep Learning",
+      "authors": "Shalev-Shwartz, Shamir & Shammah",
+      "year": 2017,
+      "url": "https://arxiv.org/abs/1703.07950",
+      "label": "Shalev-Shwartz, Shamir & Shammah 2017"
+    },
+    {
+      "id": "eldan-2016",
+      "title": "The Power of Depth for Feedforward Neural Networks",
+      "authors": "Eldan & Shamir",
+      "year": 2016,
+      "url": "https://arxiv.org/abs/1512.03965",
+      "label": "Eldan & Shamir 2016"
+    },
+    {
+      "id": "jacot-2021",
+      "title": "Saddle-to-saddle dynamics in deep linear networks: Small initialization training, symmetry, and sparsity",
+      "authors": "Jacot et al.",
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2106.15933",
+      "label": "Jacot et al. 2021"
+    },
+    {
+      "id": "theiss-2026",
+      "title": "Parameter Symmetries Determine Representational Geometry in Overparameterized Nonlinear Networks",
+      "authors": "Theiss, Braun, Saxe & Grant",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2609.39078",
+      "label": "Theiss, Braun, Saxe & Grant 2026"
+    },
+    {
+      "id": "rose-1998",
+      "title": "Deterministic annealing for clustering, compression, classification, regression, and related optimization problems",
+      "authors": "Rose",
+      "year": 1998,
+      "url": null,
+      "label": "Rose 1998"
+    },
+    {
+      "id": "refinetti-2023",
+      "title": "Neural networks trained with SGD learn distributions of increasing complexity",
+      "authors": "Refinetti, Ingrosso & Goldt",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2211.11567",
+      "label": "Refinetti, Ingrosso & Goldt 2023"
+    },
+    {
+      "id": "nakkiran-2019",
+      "title": "SGD on Neural Networks Learns Functions of Increasing Complexity",
+      "authors": "Nakkiran et al.",
+      "year": 2019,
+      "url": "https://arxiv.org/abs/1905.11604",
+      "label": "Nakkiran et al. 2019"
+    },
+    {
+      "id": "zhang-2017",
+      "title": "Understanding Deep Learning Requires Rethinking Generalization",
+      "authors": "Zhang et al.",
+      "year": 2017,
+      "url": "https://arxiv.org/abs/1611.03530",
+      "label": "Zhang et al. 2017"
+    },
+    {
+      "id": "power-2022",
+      "title": "Grokking: Generalization beyond overfitting on small algorithmic datasets",
+      "authors": "Power et al.",
+      "year": 2022,
+      "url": "https://arxiv.org/abs/2201.02177",
+      "label": "Power et al. 2022"
+    },
+    {
+      "id": "geirhos-2020",
+      "title": "Shortcut learning in deep neural networks",
+      "authors": "Geirhos et al.",
+      "year": 2020,
+      "url": null,
+      "label": "Geirhos et al. 2020"
+    },
+    {
+      "id": "schaeffer-2023",
+      "title": "Are emergent abilities of large language models a mirage?",
+      "authors": "Schaeffer, Miranda & Koyejo",
+      "year": 2023,
+      "url": "https://arxiv.org/abs/2304.15004",
+      "label": "Schaeffer, Miranda & Koyejo 2023"
+    },
+    {
+      "id": "nanda-2023",
+      "title": "Progress measures for grokking via mechanistic interpretability",
+      "authors": "Nanda et al.",
+      "year": 2023,
+      "url": null,
+      "label": "Nanda et al. 2023"
+    },
+    {
+      "id": "lampinen-2019",
+      "title": "An analytic theory of generalization dynamics and transfer learning in deep linear networks",
+      "authors": "Lampinen & Ganguli",
+      "year": 2019,
+      "url": null,
+      "label": "Lampinen & Ganguli 2019"
+    },
+    {
+      "id": "liu-2023",
+      "title": "Omnigrok: Grokking beyond algorithmic data",
+      "authors": "Liu, Michaud & Tegmark",
+      "year": 2023,
+      "url": null,
+      "label": "Liu, Michaud & Tegmark 2023"
+    },
+    {
+      "id": "kumar-2024",
+      "title": "Grokking as the transition from lazy to rich training dynamics",
+      "authors": "Kumar et al.",
+      "year": 2024,
+      "url": null,
+      "label": "Kumar et al. 2024"
+    },
+    {
+      "id": "ash-2020",
+      "title": "On warm-starting neural network training",
+      "authors": "Ash & Adams",
+      "year": 2020,
+      "url": null,
+      "label": "Ash & Adams 2020"
+    },
+    {
+      "id": "dohare-2024",
+      "title": "Loss of plasticity in deep continual learning",
+      "authors": "Dohare et al.",
+      "year": 2024,
+      "url": null,
+      "label": "Dohare et al. 2024"
+    },
+    {
+      "id": "huh-2024",
+      "title": "The Platonic Representation Hypothesis",
+      "authors": "Huh et al.",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2405.07987",
+      "label": "Huh et al. 2024"
+    },
+    {
+      "id": "cagnetta-2024",
+      "title": "How Deep Neural Networks Learn Compositional Data: The Random Hierarchy Model",
+      "authors": "Cagnetta et al.",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2307.02129",
+      "label": "Cagnetta et al. 2024"
+    },
+    {
+      "id": "van-rossem-2025",
+      "title": "Algorithm Development in Neural Networks: Insights from the Streaming Parity Task",
+      "authors": "van Rossem & Saxe",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2507.09897",
+      "label": "van Rossem & Saxe 2025"
+    },
+    {
+      "id": "park-2026",
+      "title": "Convergent World Representations and Divergent Tasks",
+      "authors": "Park",
+      "year": 2026,
+      "url": "https://arxiv.org/abs/2602.00533",
+      "label": "Park 2026"
+    },
+    {
+      "id": "kornblith-2019",
+      "title": "Similarity of Neural Network Representations Revisited",
+      "authors": "Kornblith et al.",
+      "year": 2019,
+      "url": "https://arxiv.org/abs/1905.00414",
+      "label": "Kornblith et al. 2019"
+    },
+    {
+      "id": "mccandlish-2018",
+      "title": "An Empirical Model of Large-Batch Training",
+      "authors": "McCandlish et al.",
+      "year": 2018,
+      "url": "https://arxiv.org/abs/1812.06162",
+      "label": "McCandlish et al. 2018"
+    },
+    {
+      "id": "cohen-2021",
+      "title": "Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability",
+      "authors": "Cohen et al.",
+      "year": 2021,
+      "url": "https://arxiv.org/abs/2103.00065",
+      "label": "Cohen et al. 2021"
+    },
+    {
+      "id": "hopfield-1982",
+      "title": "Neural networks and physical systems with emergent collective computational abilities",
+      "authors": "Hopfield",
+      "year": 1982,
+      "url": "https://doi.org/10.1073/pnas.79.8.2554",
+      "label": "Hopfield 1982"
+    },
+    {
+      "id": "jacot-2018",
+      "title": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks",
+      "authors": "Jacot, Gabriel & Hongler",
+      "year": 2018,
+      "url": "https://arxiv.org/abs/1806.07572",
+      "label": "Jacot, Gabriel & Hongler 2018"
+    },
+    {
+      "id": "min-2024",
+      "title": "Early Neuron Alignment in Two-layer ReLU Networks with Small Initialization",
+      "authors": "Min, Mallada & Vidal",
+      "year": 2024,
+      "url": "https://arxiv.org/abs/2307.12851",
+      "label": "Min, Mallada & Vidal 2024"
+    }
+  ],
+  "paperEdges": [
+    {
+      "source": "chizat-2019",
+      "target": "solution-biases"
+    },
+    {
+      "source": "chizat-2019",
+      "target": "semantic-development"
+    },
+    {
+      "source": "chizat-2019",
+      "target": "limits-of-learning"
+    },
+    {
+      "source": "chizat-2019",
+      "target": "rich-lazy-regimes"
+    },
+    {
+      "source": "chizat-2019",
+      "target": "universal-phenomena"
+    },
+    {
+      "source": "woodworth-2020",
+      "target": "solution-biases"
+    },
+    {
+      "source": "woodworth-2020",
+      "target": "semantic-development"
+    },
+    {
+      "source": "woodworth-2020",
+      "target": "rich-lazy-regimes"
+    },
+    {
+      "source": "malladi-2023",
+      "target": "solution-biases"
+    },
+    {
+      "source": "saxe-2014",
+      "target": "solution-biases"
+    },
+    {
+      "source": "saxe-2014",
+      "target": "scaling-laws"
+    },
+    {
+      "source": "saxe-2014",
+      "target": "semantic-development"
+    },
+    {
+      "source": "saxe-2014",
+      "target": "deep-linear-networks"
+    },
+    {
+      "source": "saxe-2019",
+      "target": "solution-biases"
+    },
+    {
+      "source": "saxe-2019",
+      "target": "semantic-development"
+    },
+    {
+      "source": "saxe-2019",
+      "target": "hierarchical-data"
+    },
+    {
+      "source": "atanasov-2022",
+      "target": "solution-biases"
+    },
+    {
+      "source": "atanasov-2022",
+      "target": "silent-alignment"
+    },
+    {
+      "source": "poole-2016",
+      "target": "solution-biases"
+    },
+    {
+      "source": "poole-2016",
+      "target": "initialization-criticality"
+    },
+    {
+      "source": "schoenholz-2017",
+      "target": "solution-biases"
+    },
+    {
+      "source": "schoenholz-2017",
+      "target": "initialization-criticality"
+    },
+    {
+      "source": "doshi-2023",
+      "target": "solution-biases"
+    },
+    {
+      "source": "halverson-2021",
+      "target": "solution-biases"
+    },
+    {
+      "source": "kunin-2021",
+      "target": "solution-biases"
+    },
+    {
+      "source": "kunin-2021",
+      "target": "scaling-laws"
+    },
+    {
+      "source": "kunin-2021",
+      "target": "parameter-symmetries"
+    },
+    {
+      "source": "kunin-2021",
+      "target": "symmetry"
+    },
+    {
+      "source": "kunin-2024",
+      "target": "solution-biases"
+    },
+    {
+      "source": "kunin-2024",
+      "target": "semantic-development"
+    },
+    {
+      "source": "kunin-2024",
+      "target": "parameter-symmetries"
+    },
+    {
+      "source": "roberts-2022",
+      "target": "solution-biases"
+    },
+    {
+      "source": "roberts-2022",
+      "target": "initialization-criticality"
+    },
+    {
+      "source": "arpit-2017",
+      "target": "scaling-laws"
+    },
+    {
+      "source": "arpit-2017",
+      "target": "semantic-development"
+    },
+    {
+      "source": "arpit-2017",
+      "target": "memorization"
+    },
+    {
+      "source": "augustine-2024",
+      "target": "scaling-laws"
+    },
+    {
+      "source": "kaplan-2020",
+      "target": "scaling-laws"
+    },
+    {
+      "source": "hoffmann-2022",
+      "target": "scaling-laws"
+    },
+    {
+      "source": "michaud-2023",
+      "target": "scaling-laws"
+    },
+    {
+      "source": "shalev-shwartz-2017",
+      "target": "scaling-laws"
+    },
+    {
+      "source": "eldan-2016",
+      "target": "scaling-laws"
+    },
+    {
+      "source": "jacot-2021",
+      "target": "semantic-development"
+    },
+    {
+      "source": "jacot-2021",
+      "target": "saddle-to-saddle"
+    },
+    {
+      "source": "theiss-2026",
+      "target": "semantic-development"
+    },
+    {
+      "source": "theiss-2026",
+      "target": "similar-representations"
+    },
+    {
+      "source": "theiss-2026",
+      "target": "parameter-symmetries"
+    },
+    {
+      "source": "rose-1998",
+      "target": "semantic-development"
+    },
+    {
+      "source": "refinetti-2023",
+      "target": "semantic-development"
+    },
+    {
+      "source": "refinetti-2023",
+      "target": "implicit-bias"
+    },
+    {
+      "source": "nakkiran-2019",
+      "target": "semantic-development"
+    },
+    {
+      "source": "nakkiran-2019",
+      "target": "implicit-bias"
+    },
+    {
+      "source": "zhang-2017",
+      "target": "semantic-development"
+    },
+    {
+      "source": "zhang-2017",
+      "target": "similar-representations"
+    },
+    {
+      "source": "zhang-2017",
+      "target": "memorization"
+    },
+    {
+      "source": "power-2022",
+      "target": "semantic-development"
+    },
+    {
+      "source": "geirhos-2020",
+      "target": "semantic-development"
+    },
+    {
+      "source": "schaeffer-2023",
+      "target": "semantic-development"
+    },
+    {
+      "source": "nanda-2023",
+      "target": "semantic-development"
+    },
+    {
+      "source": "lampinen-2019",
+      "target": "semantic-development"
+    },
+    {
+      "source": "liu-2023",
+      "target": "semantic-development"
+    },
+    {
+      "source": "kumar-2024",
+      "target": "semantic-development"
+    },
+    {
+      "source": "ash-2020",
+      "target": "semantic-development"
+    },
+    {
+      "source": "dohare-2024",
+      "target": "semantic-development"
+    },
+    {
+      "source": "huh-2024",
+      "target": "similar-representations"
+    },
+    {
+      "source": "cagnetta-2024",
+      "target": "similar-representations"
+    },
+    {
+      "source": "cagnetta-2024",
+      "target": "hierarchical-data"
+    },
+    {
+      "source": "cagnetta-2024",
+      "target": "universal-phenomena"
+    },
+    {
+      "source": "van-rossem-2025",
+      "target": "similar-representations"
+    },
+    {
+      "source": "park-2026",
+      "target": "similar-representations"
+    },
+    {
+      "source": "kornblith-2019",
+      "target": "similar-representations"
+    },
+    {
+      "source": "kornblith-2019",
+      "target": "representation-similarity"
+    },
+    {
+      "source": "mccandlish-2018",
+      "target": "hyperparameter-disentangle"
+    },
+    {
+      "source": "mccandlish-2018",
+      "target": "critical-batch-size"
+    },
+    {
+      "source": "mccandlish-2018",
+      "target": "gradient-noise"
+    },
+    {
+      "source": "cohen-2021",
+      "target": "hyperparameter-disentangle"
+    },
+    {
+      "source": "hopfield-1982",
+      "target": "hopfield-networks"
+    },
+    {
+      "source": "jacot-2018",
+      "target": "neural-tangent-kernel"
+    },
+    {
+      "source": "min-2024",
+      "target": "silent-alignment"
+    },
+    {
+      "source": "min-2024",
+      "target": "universal-phenomena"
     }
   ]
 }

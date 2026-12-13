@@ -1,0 +1,308 @@
+# Papers shown as optional outer-ring nodes in the concept map ("include papers").
+# Each paper points at the concepts that use it (`used_by`).
+# `url` is optional: leave it out until you have the link and the node simply has no link.
+
+- id: chizat-2019
+  title: On Lazy Training in Differentiable Programming
+  authors: Chizat, Oyallon & Bach
+  year: 2019
+  url: https://arxiv.org/abs/1812.07956
+  used_by: [solution-biases, semantic-development, limits-of-learning, rich-lazy-regimes, universal-phenomena]
+
+- id: woodworth-2020
+  title: Kernel and Rich Regimes in Overparametrized Models
+  authors: Woodworth et al.
+  year: 2020
+  url: https://arxiv.org/abs/2002.09277
+  used_by: [solution-biases, semantic-development, rich-lazy-regimes]
+
+- id: malladi-2023
+  title: A Kernel-Based View of Language Model Fine-Tuning
+  authors: Malladi et al.
+  year: 2023
+  used_by: [solution-biases]
+
+- id: saxe-2014
+  title: Exact solutions to the nonlinear dynamics of learning in deep linear neural networks
+  authors: Saxe, McClelland & Ganguli
+  year: 2014
+  url: https://arxiv.org/abs/1312.6120
+  used_by: [solution-biases, scaling-laws, semantic-development, deep-linear-networks]
+
+- id: saxe-2019
+  title: A mathematical theory of semantic development in deep neural networks
+  authors: Saxe, McClelland & Ganguli
+  year: 2019
+  url: https://doi.org/10.1073/pnas.1820226116
+  used_by: [solution-biases, semantic-development, hierarchical-data]
+
+- id: atanasov-2022
+  title: "Neural Networks as Kernel Learners: The Silent Alignment Effect"
+  authors: Atanasov, Bordelon & Pehlevan
+  year: 2022
+  url: https://arxiv.org/abs/2111.00034
+  used_by: [solution-biases, silent-alignment]
+
+- id: poole-2016
+  title: Exponential expressivity in deep neural networks through transient chaos
+  authors: Poole et al.
+  year: 2016
+  url: https://arxiv.org/abs/1606.05340
+  used_by: [solution-biases, initialization-criticality]
+
+- id: schoenholz-2017
+  title: Deep Information Propagation
+  authors: Schoenholz et al.
+  year: 2017
+  url: https://arxiv.org/abs/1611.01232
+  used_by: [solution-biases, initialization-criticality]
+
+- id: doshi-2023
+  title: "Critical initialization of wide and deep neural networks using partial Jacobians: General theory and applications"
+  authors: Doshi, He & Gromov
+  year: 2023
+  used_by: [solution-biases]
+
+- id: halverson-2021
+  title: Neural networks and quantum field theory
+  authors: Halverson, Maiti & Stoner
+  year: 2021
+  url: https://doi.org/10.1088/2632-2153/abeca3
+  used_by: [solution-biases]
+
+- id: kunin-2021
+  title: "Neural Mechanics: Symmetry and Broken Conservation Laws in Deep Learning Dynamics"
+  authors: Kunin et al.
+  year: 2021
+  url: https://arxiv.org/abs/2012.04728
+  used_by: [solution-biases, scaling-laws, parameter-symmetries, symmetry]
+
+- id: kunin-2024
+  title: "Get Rich Quick: Exact Solutions Reveal How Unbalanced Initializations Promote Rapid Feature Learning"
+  authors: Kunin et al.
+  year: 2024
+  url: https://arxiv.org/abs/2406.06158
+  used_by: [solution-biases, semantic-development, parameter-symmetries]
+
+- id: roberts-2022
+  title: The Principles of Deep Learning Theory
+  authors: Roberts, Yaida & Hanin
+  year: 2022
+  url: https://arxiv.org/abs/2106.10165
+  used_by: [solution-biases, initialization-criticality]
+
+- id: arpit-2017
+  title: A Closer Look at Memorization in Deep Networks
+  authors: Arpit et al.
+  year: 2017
+  url: https://arxiv.org/abs/1706.05394
+  used_by: [scaling-laws, semantic-development, memorization]
+
+- id: augustine-2024
+  title: A Survey on Universal Approximation Theorems
+  authors: Augustine
+  year: 2024
+  url: https://arxiv.org/abs/2407.12895
+  used_by: [scaling-laws]
+
+- id: kaplan-2020
+  title: Scaling Laws for Neural Language Models
+  authors: Kaplan et al.
+  year: 2020
+  url: https://arxiv.org/abs/2001.08361
+  used_by: [scaling-laws]
+
+- id: hoffmann-2022
+  title: Training Compute-Optimal Large Language Models
+  authors: Hoffmann et al.
+  year: 2022
+  url: https://arxiv.org/abs/2203.15556
+  used_by: [scaling-laws]
+
+- id: michaud-2023
+  title: The Quantization Model of Neural Scaling
+  authors: Michaud et al.
+  year: 2023
+  url: https://arxiv.org/abs/2303.13506
+  used_by: [scaling-laws]
+
+- id: shalev-shwartz-2017
+  title: Failures of Gradient-Based Deep Learning
+  authors: Shalev-Shwartz, Shamir & Shammah
+  year: 2017
+  url: https://arxiv.org/abs/1703.07950
+  used_by: [scaling-laws]
+
+- id: eldan-2016
+  title: The Power of Depth for Feedforward Neural Networks
+  authors: Eldan & Shamir
+  year: 2016
+  url: https://arxiv.org/abs/1512.03965
+  used_by: [scaling-laws]
+
+- id: jacot-2021
+  title: "Saddle-to-saddle dynamics in deep linear networks: Small initialization training, symmetry, and sparsity"
+  authors: Jacot et al.
+  year: 2021
+  url: https://arxiv.org/abs/2106.15933
+  used_by: [semantic-development, saddle-to-saddle]
+
+- id: theiss-2026
+  title: Parameter Symmetries Determine Representational Geometry in Overparameterized Nonlinear Networks
+  authors: Theiss, Braun, Saxe & Grant
+  year: 2026
+  url: https://arxiv.org/abs/2609.39078
+  used_by: [semantic-development, similar-representations, parameter-symmetries]
+
+- id: rose-1998
+  title: Deterministic annealing for clustering, compression, classification, regression, and related optimization problems
+  authors: Rose
+  year: 1998
+  used_by: [semantic-development]
+
+- id: refinetti-2023
+  title: Neural networks trained with SGD learn distributions of increasing complexity
+  authors: Refinetti, Ingrosso & Goldt
+  year: 2023
+  url: https://arxiv.org/abs/2211.11567
+  used_by: [semantic-development, implicit-bias]
+
+- id: nakkiran-2019
+  title: SGD on Neural Networks Learns Functions of Increasing Complexity
+  authors: Nakkiran et al.
+  year: 2019
+  url: https://arxiv.org/abs/1905.11604
+  used_by: [semantic-development, implicit-bias]
+
+- id: zhang-2017
+  title: Understanding Deep Learning Requires Rethinking Generalization
+  authors: Zhang et al.
+  year: 2017
+  url: https://arxiv.org/abs/1611.03530
+  used_by: [semantic-development, similar-representations, memorization]
+
+- id: power-2022
+  title: "Grokking: Generalization beyond overfitting on small algorithmic datasets"
+  authors: Power et al.
+  year: 2022
+  url: https://arxiv.org/abs/2201.02177
+  used_by: [semantic-development]
+
+- id: geirhos-2020
+  title: Shortcut learning in deep neural networks
+  authors: Geirhos et al.
+  year: 2020
+  used_by: [semantic-development]
+
+- id: schaeffer-2023
+  title: Are emergent abilities of large language models a mirage?
+  authors: Schaeffer, Miranda & Koyejo
+  year: 2023
+  url: https://arxiv.org/abs/2304.15004
+  used_by: [semantic-development]
+
+- id: nanda-2023
+  title: Progress measures for grokking via mechanistic interpretability
+  authors: Nanda et al.
+  year: 2023
+  used_by: [semantic-development]
+
+- id: lampinen-2019
+  title: An analytic theory of generalization dynamics and transfer learning in deep linear networks
+  authors: Lampinen & Ganguli
+  year: 2019
+  used_by: [semantic-development]
+
+- id: liu-2023
+  title: "Omnigrok: Grokking beyond algorithmic data"
+  authors: Liu, Michaud & Tegmark
+  year: 2023
+  used_by: [semantic-development]
+
+- id: kumar-2024
+  title: Grokking as the transition from lazy to rich training dynamics
+  authors: Kumar et al.
+  year: 2024
+  used_by: [semantic-development]
+
+- id: ash-2020
+  title: On warm-starting neural network training
+  authors: Ash & Adams
+  year: 2020
+  used_by: [semantic-development]
+
+- id: dohare-2024
+  title: Loss of plasticity in deep continual learning
+  authors: Dohare et al.
+  year: 2024
+  used_by: [semantic-development]
+
+- id: huh-2024
+  title: The Platonic Representation Hypothesis
+  authors: Huh et al.
+  year: 2024
+  url: https://arxiv.org/abs/2405.07987
+  used_by: [similar-representations]
+
+- id: cagnetta-2024
+  title: "How Deep Neural Networks Learn Compositional Data: The Random Hierarchy Model"
+  authors: Cagnetta et al.
+  year: 2024
+  url: https://arxiv.org/abs/2307.02129
+  used_by: [similar-representations, hierarchical-data, universal-phenomena]
+
+- id: van-rossem-2025
+  title: "Algorithm Development in Neural Networks: Insights from the Streaming Parity Task"
+  authors: van Rossem & Saxe
+  year: 2025
+  url: https://arxiv.org/abs/2507.09897
+  used_by: [similar-representations]
+
+- id: park-2026
+  title: Convergent World Representations and Divergent Tasks
+  authors: Park
+  year: 2026
+  url: https://arxiv.org/abs/2602.00533
+  used_by: [similar-representations]
+
+- id: kornblith-2019
+  title: Similarity of Neural Network Representations Revisited
+  authors: Kornblith et al.
+  year: 2019
+  url: https://arxiv.org/abs/1905.00414
+  used_by: [similar-representations, representation-similarity]
+
+- id: mccandlish-2018
+  title: An Empirical Model of Large-Batch Training
+  authors: McCandlish et al.
+  year: 2018
+  url: https://arxiv.org/abs/1812.06162
+  used_by: [hyperparameter-disentangle, critical-batch-size, gradient-noise]
+
+- id: cohen-2021
+  title: Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability
+  authors: Cohen et al.
+  year: 2021
+  url: https://arxiv.org/abs/2103.00065
+  used_by: [hyperparameter-disentangle]
+
+- id: hopfield-1982
+  title: Neural networks and physical systems with emergent collective computational abilities
+  authors: Hopfield
+  year: 1982
+  url: https://doi.org/10.1073/pnas.79.8.2554
+  used_by: [hopfield-networks]
+
+- id: jacot-2018
+  title: "Neural Tangent Kernel: Convergence and Generalization in Neural Networks"
+  authors: Jacot, Gabriel & Hongler
+  year: 2018
+  url: https://arxiv.org/abs/1806.07572
+  used_by: [neural-tangent-kernel]
+
+- id: min-2024
+  title: Early Neuron Alignment in Two-layer ReLU Networks with Small Initialization
+  authors: Min, Mallada & Vidal
+  year: 2024
+  url: https://arxiv.org/abs/2307.12851
+  used_by: [silent-alignment, universal-phenomena]

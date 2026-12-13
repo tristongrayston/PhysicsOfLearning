@@ -1,6 +1,6 @@
 id: multivariable-calculus
 title: Multivariable Calculus
-summary: Gradients, the chain rule, and Taylor expansions in many variables — the machinery behind backpropagation and stability analysis.
+summary: Gradients, the chain rule, Taylor expansions, and Lipschitz / β-smooth bounds in many variables — the machinery behind backpropagation and stability analysis.
 tags: [math]
 prerequisites:
   - id: linear-algebra
@@ -11,4 +11,5 @@ content:
 goals:
   - Compute $\nabla f$ and apply the multivariable chain rule
   - Write a second-order Taylor expansion of a loss
+  - Define Lipschitz continuity and $\beta$-smoothness, and relate $\beta$ to the Hessian's eigenvalues
 resources: []

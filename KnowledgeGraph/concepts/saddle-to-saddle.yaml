@@ -9,6 +9,9 @@ prerequisites:
   - id: deep-linear-networks
     type: hard
     reason: The canonical saddle-to-saddle example is a deep linear network.
+  - id: loss-landscape
+    type: soft
+    reason: Saddles and plateaus are features of the loss landscape.
 content:
   markdown: content/saddle-to-saddle.md
 goals:

@@ -8,6 +8,7 @@ content:
 goals:
   - Multiply matrices and interpret a matrix as a linear map
   - Compute inner products, norms, and outer products
+  - State the Cauchy–Schwarz inequality and the Rayleigh bound $\lambda_{\min}\lVert x\rVert^2 \le x^\top A x \le \lambda_{\max}\lVert x\rVert^2$
 resources:
   - title: 3Blue1Brown — Essence of Linear Algebra
     url: https://www.3blue1brown.com/topics/linear-algebra

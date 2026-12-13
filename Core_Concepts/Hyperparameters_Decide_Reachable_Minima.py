@@ -3,7 +3,7 @@
 # dependencies = [
 #     "flax>=0.12.12",
 #     "jax>=0.12.0.1",
-#     "marimo>=0.23.3",
+#     "marimo>=0.23.11",
 #     "matplotlib>=3.11.2",
 #     "numpy>=2.5.5",
 #     "optax>=0.2.9",
@@ -14,12 +14,11 @@
 import marimo
 
 __generated_with = "0.25.2"
-app = marimo.App()
+app = marimo.App(width="medium")
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
-    # requires-python = ">=3.12,<3.15"
     import marimo as mo
     import jax
     import jax.numpy as jnp
@@ -29,19 +28,17 @@ def _():
     import optax
     from jax.flatten_util import ravel_pytree
 
-    return jax, jnp, mo, nnx, np, optax, plt, ravel_pytree
+    return jax, jnp, mo, np, plt, ravel_pytree
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
-    mo.md("""
-    # Hyperparameter Disentanglement
+    mo.md(r"""
+    ## Hyperparameters Decide Which Minima Are Reachable
 
     Are optimization hyperparameters mainly a concern for the engineers who build learning systems, or for the scientists who study them? Put differently, can we roughly separate hyperparameters from the science of how these systems learn and generalize?
 
-    Intuitively, you might assume that hyperparameters account for only a small part of the variation in performance. After all, would you choose a model that was highly sensitive to its hyperparameters?
-
-    Choosing the right range of hyperparameters is probably best left as an engineering practice. Even so, certain hyperparameters can shed light on what happens to a model during optimization. There are two particular hyperparameters we might focus our attention on: step size and batch size.
+    In this notebook we hone in on the two hyperparameters most directly related to the optimization process: the step size $\eta$ and the batch size. We argue that these parameters functionally bias zones of the loss landscape and prevent the model from achieving certain minima.
     """)
     return
 
@@ -49,15 +46,19 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Step Size
+    ## Large Step Sizes Make Sharp Minima Unreachable
 
-    Generally the update regieme across neural networks is something like:
+    ### Stability on a Quadratic
+
+    Generally the update regime across neural networks is something like:
 
     $$w_{t+1} = w_t - \eta \triangledown L(w_t)$$
 
-    where $\eta$ is the step size. In traditional learning this is a value between 0 and 1 and represents a scaling factor of the magnitude of our update step. Because it directly involves our updating policy, it might be reasonable to assume it plays some significant role in our learning dynamics. In fact, we see something quite interesting.
+    where $\eta$ is the step size.
 
-    Suppose we consider the gradient descent algorithm on something like a quadratic function.
+    Traditionally, this value is lower bounded by 0. The closer $\eta$ is to zero the closer you approximate gradient flow dynamics. The upper bound is given to us by the descent lemma. To summarize here quickly, if our loss fits certain criteria, then we can write a sequence of points detailed by the equation above, where the loss for each succeeding point is lower than the previous point. This relies on the movement in the direction of the gradient to be upper bounded, which we can demonstrate with the following graph:
+
+    Suppose we consider the gradient descent algorithm where we define the loss function as a simple quadratic curve.
     """)
     return
 
@@ -108,7 +109,9 @@ def _(np, plt):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    This is an illustrative example as we can see the effect that step size has on generalization. In particular if it is too large, our model overcorrects and diverges. What's interesting here is that the step size is fixed, while in the typical neural network case our step size hyperparameter is a scalar and the magnitude is conditioned on the loss landscape.
+    This is an illustrative example as we can see the effect that step size has on generalization, pretending that quadratic function in fact was some loss landscape. In particular if $\eta$ is too large, our model overcorrects and diverges.
+
+    What happens if we have much more complex loss landscapes? In particular, the value of eta relies on the loss function being $\beta$-smooth, which puts a bound on the sharpness of the loss. The sharpness is the largest eigenvalue of the loss's Hessian: the curvature of the loss along its most sharply curved direction.
 
     For a given curvature $\lambda$, every step size below $2/\lambda$ is in the stable regime, and every step size above it diverges. In a network there is a whole spectrum of curvatures, and the largest one, the sharpness, sets the limit. Classical optimization theory therefore says to pick $\eta$ small enough that the sharpness stays below $2/\eta$ throughout training.
     """)
@@ -130,16 +133,6 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ### Examples of models performing at the Edge of Stability
-
-    ### Modellable trajectory
-    """)
-    return
-
-
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
     A small example is enough to see the whole phenomenon, including the force that holds the sharpness at $2/\eta$. We fit $\sin(2x)$ at 20 points with a two-hidden-layer tanh network (width 16, 320 parameters), using full-batch gradient descent and mean squared error. We train the same initialization with three step sizes: $\eta = 0.05$ as a reference, where $2/\eta = 40$ is never reached, and $\eta = 0.1$ and $0.15$, where it is.
 
     At the Edge of Stability, consecutive iterates bounce back and forth across a valley along the top Hessian eigenvector $u$. So we measure everything at the *centre* of that bounce, $\bar w_t = (w_t + w_{t+1})/2$, and record the bounce amplitude $x_t = u \cdot (w_{t+1} - w_t)/2$. Following Damian et al. (2023), the change in sharpness $S$ per step then splits into two terms:
@@ -151,7 +144,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jax, jnp, np, ravel_pytree):
     # Tiny tanh MLP on 1-D regression, full-batch GD, exact Hessian at the oscillation centre
     eos_x = jnp.linspace(-2, 2, 20)[:, None]
@@ -189,11 +182,26 @@ def _(jax, jnp, np, ravel_pytree):
         correction = -eta * 0.5 * x**2 * (grad_S @ grad_S)
         return jnp.stack([S, x, sharpening, correction])
 
-    def run_eos(eta, T=1500, every=1):
-        """Per-step loss, plus (sharpness, amplitude, sharpening, correction) every `every` steps."""
+    def eos_trajectory(eta, T):
+        """Full-batch GD iterates w_0, ..., w_T from the shared initialization."""
         ws = [_w0]
         for _ in range(T):
             ws.append(ws[-1] - eta * _grad_j(ws[-1]))
+        return ws
+
+    # network outputs for a stack of weight vectors (rows) on inputs x
+    eos_predict = jax.jit(jax.vmap(lambda w, x: _forward(_unravel(w), x)[:, 0], in_axes=(0, None)))
+
+    # for the batch-size experiment: loss on any subset of the data, full-batch sharpness, shared init
+    def eos_loss_on(w, x, y):
+        return 0.5 * jnp.mean((_forward(_unravel(w), x) - y) ** 2)
+
+    eos_sharpness = jax.jit(lambda w: jnp.linalg.eigvalsh(jax.hessian(_loss)(w))[-1])
+    eos_w0 = _w0
+
+    def run_eos(eta, T=1500, every=1):
+        """Per-step loss, plus (sharpness, amplitude, sharpening, correction) every `every` steps."""
+        ws = eos_trajectory(eta, T)
         losses = np.array([float(_loss_j(w)) for w in ws[:-1]])
         steps = np.arange(0, T, every)
         m = np.array([np.asarray(_measure(ws[t], ws[t + 1], eta)) for t in steps])
@@ -204,7 +212,18 @@ def _(jax, jnp, np, ravel_pytree):
     eos_focus = 0.1                                           # run used for the force panels
     eos_runs = {_eta: run_eos(_eta, every=1 if _eta == eos_focus else 5)
                 for _eta in eos_etas}
-    return eos_etas, eos_focus, eos_runs
+    return (
+        eos_etas,
+        eos_focus,
+        eos_loss_on,
+        eos_predict,
+        eos_runs,
+        eos_sharpness,
+        eos_trajectory,
+        eos_w0,
+        eos_x,
+        eos_y,
+    )
 
 
 @app.cell(hide_code=True)
@@ -270,7 +289,13 @@ def _(eos_etas, eos_focus, eos_runs, np, plt):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    All three runs show progressive sharpening, and for $\eta = 0.1$ the bottom two panels show why it stops. Until the sharpness reaches $2/\eta$ (around step 300) the bounce amplitude is tiny, so the self-stabilization term is zero and only sharpening acts. Once $S > 2/\eta$, the 1-D quadratic's instability takes over: the amplitude grows exponentially, by about five orders of magnitude in roughly 150 steps, and the loss spikes. Because the correction scales with $x^2$, it grows just as fast, overwhelms the sharpening term, and drives the sharpness back down. This overshoot-and-correct cycle repeats a few times with shrinking size, and then the two terms settle into balance: the amplitude stays at the level where self-stabilization exactly cancels sharpening, and the net change in sharpness is zero. The oscillation never fully dies out; it is what keeps the sharpness pinned at $2/\eta$ while the loss keeps decreasing.
+    This illustrative example shows progressive sharpening running until it hits a boundary, and the step size determines where that boundary is. With $\eta = 0.05$ the sharpness rises for the whole run, because $2/\eta = 40$ is never reached. With $\eta = 0.1$ and $0.15$ it rises until it reaches $2/\eta$, and stops there.
+
+    The example is limited in scope: after a few overshoots, the sharpness settles onto $2/\eta$ instead of oscillating around it. We see this as the model is converging which shrinks the progressive-sharpening term, and only a small bounce is needed to cancel it. In more complex tasks that take longer to reach ERM, we would see more oscillation around this boundary.
+
+    What does this mean for the solutions that we find? The correcting third-order term changes the trajectory of our model through the loss landscape. In particular, it limits the model from entering regions where the sharpness is above $2/\eta$: whenever the trajectory starts to enter one, the oscillation grows and pushes it back out. Damian et al. (2023) make this precise, showing that gradient descent then follows gradient flow constrained to the region where the sharpness is at most $2/\eta$.
+
+    Fundamentally, this implies that two step sizes, both small enough for training to converge, can lead to different solutions. Until the larger step size reaches its boundary, both follow essentially the same gradient-flow path. After that, the larger step size is confined to a subset of the regions of the model with a smaller step size, in particular the subset of regions which are flatter.
     """)
     return
 
@@ -278,216 +303,95 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Experiment Idea:
+    To see this in action, we train the same initialization with $\eta = 0.1$ and $\eta = 0.05$ and compare the two runs' weights over time.
 
-    Is there a relationship between the modes learned and the sharpness?
+    We compare at equal gradient-flow time $t = k\eta$, so step $k$ of the $\eta = 0.1$ run is paired with step $2k$ of the $\eta = 0.05$ run. If both followed gradient flow exactly, each pair would be the same point.
+
+    We take the cosine between the displacements from initialization, $w_t - w_0$, and the distance between the two runs relative to how far the $\eta = 0.05$ run has travelled. For the oscillating $\eta = 0.1$ run we use the centre of the bounce, $\bar w_t$.
+
+    Different weights can compute the same function, so we also compare the two networks' outputs on a dense grid of inputs. If the argument above is right, the runs should agree until $\eta = 0.1$ reaches $2/\eta = 20$, and separate after it.
     """)
     return
 
 
-@app.cell
-def _(jnp, np):
-    # Data creation, identical to Mathematical Theory of Semantic Dev
-    depth = 3
-    n_nodes = 2**(depth + 1) - 1                 # 15
-    leaves = list(range(2**depth - 1, n_nodes))  # [7, ..., 14]
+@app.cell(hide_code=True)
+def _(eos_predict, eos_runs, eos_trajectory, jnp, np, plt):
+    # Same initialization, eta = 0.1 vs 0.05, compared at equal gradient-flow time t = k * eta
+    _big, _small, _t_max = 0.1, 0.05, 1000
+    _k = round(_t_max / _big)
+    _W_big = np.stack(eos_trajectory(_big, _k + 1))
+    _W_big = 0.5 * (_W_big[:-1] + _W_big[1:])                          # centre of the bounce, k = 0..K
+    _W_small = np.stack(eos_trajectory(_small, 2 * _k))[::2]          # step 2k of eta/2 = same time t
+    _t = _big * np.arange(_k + 1)
+    _w0 = _W_small[0]
 
-    X = jnp.eye(len(leaves))                     # 8 one-hot samples
+    # weight space: cosine between displacements, and distance relative to the eta = 0.05 displacement
+    _d_big, _d_small = _W_big - _w0, _W_small - _w0
+    _n_small = np.linalg.norm(_d_small, axis=1)
+    _cos = np.sum(_d_big * _d_small, axis=1) / np.maximum(np.linalg.norm(_d_big, axis=1) * _n_small, 1e-12)
+    _rel_w = np.linalg.norm(_W_big - _W_small, axis=1) / np.maximum(_n_small, 1e-12)
 
-    F = np.zeros((len(leaves), n_nodes))         # each leaf's root-to-leaf path
-    for i, leaf in enumerate(leaves):
-        node = leaf
-        while True:
-            F[i, node] = 1.0
-            if node == 0: break
-            node = (node - 1) // 2
+    # function space: RMS difference of the outputs on a dense grid, relative to the target's RMS
+    _xg = jnp.linspace(-2, 2, 200)[:, None]
+    _f_big, _f_small = np.asarray(eos_predict(_W_big, _xg)), np.asarray(eos_predict(_W_small, _xg))
+    _rel_f = np.sqrt(np.mean((_f_big - _f_small) ** 2, axis=1)) / np.sqrt(np.mean(np.sin(2 * np.asarray(_xg)) ** 2))
 
-    Y = jnp.asarray(F)                           # 8 x 15 features
-    return X, Y
+    # when the eta = 0.1 run first reaches its boundary 2/eta
+    _r = eos_runs[_big]
+    _onset = _big * _r["steps"][np.argmax(_r["sharp"] >= 2 / _big)]
 
+    _blue, _orange, _green = "#2a78d6", "#eb6834", "#1baf7a"
+    _ink, _muted, _grid = "#2b2b2b", "#6b6b6b", "#e4e3df"
+    _fig, (_ax_c, _ax_d) = plt.subplots(1, 2, figsize=(13, 4.4))
+    _s = slice(1, None)                                                # t = 0: no displacement yet
 
-@app.cell
-def _(jax, jnp, nnx):
-    # Jax model, identical to Math Theory of Semantic Dev
+    _ax_c.plot(_t[_s], _cos[_s], color=_blue, linewidth=2)
+    _ax_c.set_ylabel(r"cosine$(w^{(0.1)}_t - w_0,\; w^{(0.05)}_t - w_0)$")
+    _ax_c.set_title("Direction of travel from the shared initialization", loc="left", fontsize=11)
 
-    class nn(nnx.Module):
-        def __init__(self, input_dims, h_dims, out_dims, rngs: nnx.Rngs, init_std=1e-4):
-            init = jax.nn.initializers.normal(init_std)
-            self.layer1 = nnx.Linear(input_dims, h_dims, use_bias=False, kernel_init=init, rngs=rngs)
-            self.layer2 = nnx.Linear(h_dims, out_dims, use_bias=False, kernel_init=init, rngs=rngs)
+    _ax_d.plot(_t[_s], _rel_w[_s], color=_orange, linewidth=2, label="weights (relative distance)")
+    _ax_d.plot(_t[_s], _rel_f[_s], color=_green, linewidth=2, label="outputs (relative RMS difference)")
+    _ax_d.set_yscale("log")
+    _ax_d.set_ylabel("Gap between the two runs")
+    _ax_d.set_title("How far apart the two runs are", loc="left", fontsize=11)
+    _ax_d.legend(fontsize=9, frameon=False, loc="upper center", bbox_to_anchor=(0.3, 1.0))
 
-        def __call__(self, x):
-            return self.layer2(self.layer1(x))
-
-
-    @nnx.jit
-    def train_step(model, optimizer, X, Y):
-        def loss_fn(m):
-            return 0.5 * jnp.mean(jnp.sum((Y - m(X)) **2, axis=-1))
-
-        loss, grads = nnx.value_and_grad(loss_fn)(model)
-        optimizer.update(model, grads)
-        return loss, grads 
-
-
-
-    return nn, train_step
-
-
-@app.cell
-def _(X, Y, jax, jnp, nn, nnx, optax, ravel_pytree, train_step):
-    # Training, identical to Math theory of semantic dev, SGD
-    losses = []
-    learned_alphas = []
-    delta_eigenvals = []
-
-    def obtained_alphas(model):
-        combined_layers = jnp.dot(model.layer1.kernel.get_value(), model.layer2.kernel.get_value())
-        app_U, app_S, app_Vh = jnp.linalg.svd(combined_layers, full_matrices=False)
-        learned_alphas.append(app_S)
-
-
-    # how do we obtain the eigenvalues of the loss? 
-    # loss landscape is just set of values conditioned on the set of training details
-    # so we can take the gradient vectors, and apply another grad to them
-
-    def hessian_eigs(model, X, Y):
-        graphdef, params = nnx.split(model)
-        flat, unravel = ravel_pytree(params)
-
-        def loss_flat(params):
-            m = nnx.merge(graphdef, unravel(params))
-            return 0.5 * jnp.mean(jnp.sum((Y - m(X)) ** 2, axis = -1))
-
-        hessian = jax.hessian(loss_flat)(flat)
-        return jnp.linalg.eigvalsh(hessian)
-
-    eta = 2
-    hidden_layer = 8
-    model = nn(8, hidden_layer, 15, rngs=nnx.Rngs(0))
-    optimizer = nnx.Optimizer(model, optax.sgd(learning_rate = eta), wrt=nnx.Param) 
-
-    for step in range(100):
-        loss, grads = train_step(model, optimizer, X, Y)
-        delta_eigenvals.append(hessian_eigs(model, X, Y))
-        losses.append(loss)
-        obtained_alphas(model)
-    return delta_eigenvals, eta, learned_alphas, losses
-
-
-@app.cell
-def _(Y, delta_eigenvals, eta, jnp, learned_alphas, losses, np, plt):
-    # Figures
-    loss_arr = np.asarray(losses)                    # (steps,)
-    alpha_arr = np.asarray(jnp.stack(learned_alphas))  # (steps, 8), descending
-    eig_arr = np.asarray(jnp.stack(delta_eigenvals))   # (steps, n_params), ascending
-    steps = np.arange(1, len(loss_arr) + 1)
-
-    # target mode strengths: SVD of the input-output map Y (X is identity)
-    target_alphas = np.linalg.svd(np.asarray(Y), compute_uv=False)
-    stability = 2.0 / eta
-
-    # categorical slots in fixed order; rank k uses the same colour in every panel
-    series = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100",
-              "#e87ba4", "#008300", "#8a5cd1", "#c23b3b"]
-    ink, muted, grid = "#2b2b2b", "#6b6b6b", "#e4e3df"
-
-    def style(ax):
-        ax.grid(True, color=grid, linewidth=0.8)
-        ax.set_axisbelow(True)
-        for side in ("top", "right"):
-            ax.spines[side].set_visible(False)
-        for side in ("left", "bottom"):
-            ax.spines[side].set_color(muted)
-        ax.tick_params(colors=muted, labelsize=9)
-
-    # ---- Figure 1: loss vs modes | loss vs Hessian spectrum ----
-    fig1, axes1 = plt.subplots(2, 2, figsize=(12, 7), sharex=True,
-                               gridspec_kw=dict(height_ratios=[1, 1.6]))
-    (ax_loss_a, ax_loss_h), (ax_alpha, ax_eig) = axes1
-
-    for ax in (ax_loss_a, ax_loss_h):
-        ax.plot(steps, loss_arr, color=ink, linewidth=2)
-        ax.set_ylabel("Loss")
-        ax.set_ylim(bottom=0)
-        style(ax)
-    ax_loss_a.set_title("Loss and learned modes", loc="left", fontsize=11)
-    ax_loss_h.set_title("Loss and Hessian eigenvalues", loc="left", fontsize=11)
-
-    for k in range(alpha_arr.shape[1]):
-        ax_alpha.plot(steps, alpha_arr[:, k], color=series[k], linewidth=2,
-                      label=rf"$\alpha_{k+1}$")
-        ax_alpha.axhline(target_alphas[k], color=series[k], linewidth=1,
-                         linestyle=(0, (4, 3)), alpha=0.6)
-    eps_a = 0.05 * target_alphas.max()
-    ax_alpha.set_ylabel(r"Singular value $\alpha$")
-    ax_alpha.set_xlabel("Step")
-    ax_alpha.legend(ncol=4, fontsize=8, frameon=False, loc="lower right",
-                    title="dashed = target", title_fontsize=8)
-    style(ax_alpha)
-
-    # full spectrum in grey, top 3 in colour
-    ax_eig.plot(steps, eig_arr[:, :-3], color="#c9c8c2", linewidth=0.6)
-    for k in range(3):
-        ax_eig.plot(steps, eig_arr[:, -(k + 1)], color=series[k], linewidth=2,
-                    label=rf"$\lambda_{k+1}$")
-    # cap at the largest eigenvalue reached; draw 2/eta only if it falls in range
-    eig_max = eig_arr.max()
-    eig_top = eig_max + 0.1 * eig_max
-    if stability <= eig_top:
-        ax_eig.axhline(stability, color=ink, linewidth=1.2, linestyle=(0, (4, 3)),
-                       label=rf"$2/\eta = {stability:g}$")
-    else:
-        ax_eig.text(0.99, 0.98, rf"$2/\eta = {stability:g}$ (off scale)",
-                    transform=ax_eig.transAxes, ha="right", va="top",
-                    fontsize=8, color=muted)
-    ax_eig.set_ylim(0, eig_top)
-    ax_eig.set_ylabel(r"Hessian eigenvalue $\lambda$")
-    ax_eig.set_xlabel("Step")
-    ax_eig.legend(fontsize=8, frameon=False, loc="center right")
-    style(ax_eig)
-
-    fig1.tight_layout()
-
-    # ---- Figure 2: top-3 eigenvalues and top-3 modes over the same steps ----
-    fig2, (ax_top_eig, ax_top_alpha) = plt.subplots(2, 1, figsize=(10, 6), sharex=True)
-    for k in range(3):
-        ax_top_eig.plot(steps, eig_arr[:, -(k + 1)], color=series[k], linewidth=2,
-                        label=rf"$\lambda_{k+1}$")
-        ax_top_alpha.plot(steps, alpha_arr[:, k], color=series[k], linewidth=2,
-                          label=rf"$\alpha_{k+1}$")
-        ax_top_alpha.axhline(target_alphas[k], color=series[k], linewidth=1,
-                             linestyle=(0, (4, 3)), alpha=0.6)
-    ax_top_eig.set_title("Top 3 Hessian eigenvalues", loc="left", fontsize=11)
-    ax_top_eig.set_ylabel(r"$\lambda$")
-    ax_top_eig.set_ylim(bottom=0)
-    ax_top_alpha.set_title("Top 3 learned modes (dashed = target)", loc="left", fontsize=11)
-    ax_top_alpha.set_ylabel(r"$\alpha$")
-    ax_top_alpha.set_ylim(0, target_alphas[0] + 0.05 * target_alphas[0])
-    ax_top_alpha.set_xlabel("Step")
-    for ax in (ax_top_eig, ax_top_alpha):
-        ax.legend(fontsize=8, frameon=False, loc="lower right")
-        style(ax)
-    fig2.tight_layout()
-
-    mo_figs = (fig1, fig2)
-    return (mo_figs,)
-
-
-@app.cell
-def _(mo, mo_figs):
-    mo.vstack([mo.as_html(mo_figs[0]), mo.as_html(mo_figs[1])])
+    for _ax in (_ax_c, _ax_d):
+        _ax.axvline(_onset, color=_ink, linewidth=1.2, linestyle=(0, (4, 3)))
+        _ax.text(_onset * 1.08, 0.97, r"$\eta = 0.1$ reaches $2/\eta$", transform=_ax.get_xaxis_transform(),
+                 color=_ink, fontsize=8, va="top")
+        _ax.set_xscale("log")
+        _ax.set_xlabel(r"Gradient-flow time $t = k\eta$")
+        _ax.grid(True, color=_grid, linewidth=0.8)
+        _ax.set_axisbelow(True)
+        for _side in ("top", "right"):
+            _ax.spines[_side].set_visible(False)
+        _ax.tick_params(colors=_muted, labelsize=9)
+    _fig.tight_layout()
+    _fig
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # Batch Size
+    Until $\eta = 0.1$ reaches its boundary (around $t = 30$), the two runs differ only by a small discretization error, about 5% of the distance travelled. They do not separate the moment the boundary is reached, because the oscillation first needs time to grow. Once it has (around $t = 45$), they split abruptly, and the gap keeps growing: by $t = 1000$ the runs are about 40% apart in weight space, and the $\eta = 0.05$ run has sharpened to about 33 while the $\eta = 0.1$ run is held at 20. Both reach the same training loss.
 
-    The batch size of a training regime dictates how many samples are seen by a model before a gradient step is made. Why might we want to vary this? What is the difference between gradient steps at every input versus full visibility of the dataset before any gradients are backpropogated?
+    The outputs tell a different story. They separate briefly after the boundary is reached, then come back together as both networks fit the 20 training points. So the step size picks a different minimum, with a different sharpness, that computes nearly the same function on the training interval. Whether that difference in sharpness matters for generalization is part of the dispute discussed below.
+    """)
+    return
 
-    To motivate the answer, consider the approximation of a distribution. You're given a set of samples and you're attempting approximate some probability law over the samples. What is the upper limit of the amount of samples you would need to see before you had perfect confidence in your approximation? You might respond with something effectively pointing towards the idea that more is better. Now flip the question. Suppose you aren't asked for perfect confidence, only enough confidence to decide which way to move next. The first few samples you see tell you a lot. By the hundredth sample, though, you're mostly being told what the ninety-ninth already told you. The uncertainty in your estimate shrinks with the square root of the number of samples you've seen, so to cut it in half you need four times as many. If every sample costs you something, there comes a point where you're paying full price for samples that barely change your mind. You'd be better off taking a step with what you have and letting the next handful of samples correct you if you were wrong.
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Small Batches Make Sharp Minima Unstable
+
+    The batch size of a training regime dictates how many samples are seen by a model before a gradient step is made. Why might we want to vary this? What is the difference between gradient steps at every input versus full visibility of the dataset before any gradients are backpropagated?
+
+    To motivate the answer, consider the approximation of a distribution. You're given a set of samples and you're attempting approximate some probability law over the samples. What is the upper limit of the amount of samples you would need to see before you had perfect confidence in your approximation? You might respond with something effectively pointing towards the idea that more is better.
+
+    Suppose you aren't asked for perfect confidence, only enough confidence to decide which way to move next. At what point would more samples provide diminishing returns on your confidence? If every sample costs you something, there comes a point where you're paying for samples that barely change your mind. You'd be better off taking a step with what you have and letting the next handful of samples correct you if you were wrong.
 
     This points to the idea that to see how much deviation there is between an approximation and some function, it is better to have more samples from which to compare the two. But if you used the full set to form a step, you'd likely need to review each sample more often. So what is the tradeoff?
     """)
@@ -605,17 +509,31 @@ def _(mo):
     $$B_{\text{noise}} = \frac{\operatorname{tr}(\Sigma)}{\lVert G \rVert^2}$$
 
     Below $B_{\text{noise}}$ each step is dominated by noise, so adding samples really does make the step better, and you get perfect scaling. Above it, the batch gradient is already close to $G$, and extra samples only refine an estimate that is already good enough. McCandlish et al. make this exact on a locally quadratic loss: with the best step size for each batch size, the loss improvement per step is $\Delta L(B) = \Delta L_{\max} / (1 + B_{\text{noise}}/B)$. That gives exactly the form of $S(B)$ above, so $B_{\text{crit}} \approx B_{\text{noise}}$. (Strictly, the quadratic analysis gives a curvature-weighted version, $\operatorname{tr}(H\Sigma) / G^\top H G$. The simple ratio equals it when the Hessian is a multiple of the identity, it's much cheaper to measure, and they find it is a good predictor in practice.)
+    """)
+    return
 
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     ### $B_{\text{crit}}$ grows during training
 
     The noise scale is not a fixed property of the problem. As the loss falls, the full-batch gradient $\lVert G \rVert$ shrinks toward zero. The per-example gradients don't shrink nearly as fast, because individual examples keep disagreeing with each other: label noise, examples the model can't fit, and directions that cancel out only on average. So $\operatorname{tr}(\Sigma)$ stays roughly put while $\lVert G \rVert^2$ collapses, and $B_{\text{noise}}$ climbs. Early in training a small batch is enough to find the downhill direction. Later, when the downhill signal is faint, you need many more samples to hear it over the noise, so larger batches only become worth their cost later in training. This is the reasoning behind batch-size ramps, which start small and grow the batch as training goes on.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Experiment: Measuring the Gradient Noise Scale
 
     We can measure all of this directly. We generate 1024 examples from a random linear teacher with label noise and train a two-layer linear student on them with full-batch gradient descent. We freeze the student at three points (at the start, and once 90% and 99% of the achievable loss drop is done), and at each one we compute every per-example gradient, so $G$ and $\operatorname{tr}(\Sigma)$ are known exactly. Then, for each batch size, we draw 400 random batches and measure how far $g_B$ lands from $G$. Batches are drawn without replacement from a finite dataset, so the theory line includes the correction factor $(N - B)/(N - 1)$, which matters once $B$ is a sizeable fraction of $N$.
     """)
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jax, jnp, np):
     # Teacher-student linear regression: how well does a batch of size B estimate the full-batch gradient?
     bs_N, bs_d_in, bs_hidden, bs_d_out = 1024, 32, 32, 8
@@ -692,7 +610,7 @@ def _(jax, jnp, np):
     return bs_batch_sizes, bs_results, bs_train_loss
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(bs_batch_sizes, bs_results, bs_train_loss, np, plt):
     _series = ["#2a78d6", "#eb6834", "#1baf7a"]
     _ink, _muted, _grid = "#2b2b2b", "#6b6b6b", "#e4e3df"
@@ -750,6 +668,436 @@ def _(bs_batch_sizes, bs_results, bs_train_loss, np, plt):
 
     bs_fig.tight_layout()
     bs_fig
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Experiment: Batch Size and Final Sharpness
+
+    Is the $2/\eta$ boundary from the first chapter the only filter, or does batch size add its own? We reuse the 20-point tanh network from the Edge of Stability experiment, with the same initialization, but train it with SGD: each epoch shuffles the 20 points and steps on batches of size $B$. Every run sees the same number of samples (10,000 epochs), and we record the full-batch sharpness, averaged over the last 20% of training and over three shuffling seeds.
+
+    We run two tests:
+
+    1. **Batch size at a fixed step size.** $\eta = 0.1$ with $B \in \{20, 10, 5, 2, 1\}$. $B = 20$ is full-batch gradient descent, so it should sit at the Edge of Stability, $2/\eta = 20$. If smaller batches end below that, batch size is a second, stricter filter.
+    2. **Fixed $\eta/B$.** If SGD noise acted like a temperature $\propto \eta/B$, only the ratio would matter, and runs with the same $\eta/B$ would end at the same sharpness. We try a weak-noise ratio ($\eta/B = 0.005$) and a strong-noise one ($0.02$). At a fixed ratio, equal samples also means equal gradient-flow time ($t = \eta k = (\eta/B) \times \text{samples}$), so these runs are directly comparable.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(eos_loss_on, eos_sharpness, eos_w0, eos_x, eos_y, jax, jnp, np):
+    # SGD on the Edge of Stability setup: shuffle the 20 points every epoch, step on batches of size B
+    sgd_n_epochs, _n_snap = 10_000, 50
+
+    def _sgd_snapshots(eta, B, seed):
+        """Weights at the start and after every n_epochs / n_snap epochs (sampling without replacement)."""
+        _rng = np.random.default_rng(seed)
+        _idx = np.stack([_rng.permutation(len(eos_x)) for _ in range(sgd_n_epochs)])
+        _idx = _idx.reshape(_n_snap, -1, B)                     # (snapshot, steps per snapshot, batch)
+
+        @jax.jit
+        def _advance(w, batches):
+            def _step(w, i):
+                return w - eta * jax.grad(eos_loss_on)(w, eos_x[i], eos_y[i]), None
+            return jax.lax.scan(_step, w, batches)[0]
+
+        _ws = [eos_w0]
+        for _chunk in _idx:
+            _ws.append(_advance(_ws[-1], jnp.asarray(_chunk)))
+        return _ws
+
+    _cache, _final_w = {}, {}
+
+    def _sharpness_curve(eta, B, seed):
+        if (eta, B, seed) not in _cache:
+            _ws = _sgd_snapshots(eta, B, seed)
+            _final_w[eta, B, seed] = _ws[-1]
+            _cache[eta, B, seed] = np.array([float(eos_sharpness(_w)) for _w in _ws])
+        return _cache[eta, B, seed]
+
+    _seeds = (0, 1, 2)
+
+    # test 1: sharpness over training for each batch size at a fixed step size (mean over seeds)
+    sgd_eta = 0.1
+    sgd_curves = {_B: np.mean([_sharpness_curve(sgd_eta, _B, _s) for _s in _seeds], axis=0)
+                  for _B in (20, 10, 5, 2, 1)}
+    sgd_epochs = np.linspace(0, sgd_n_epochs, _n_snap + 1)
+
+    # test 2: final sharpness (mean over the last 20% of training) at a fixed eta / B
+    def _final(eta, B):
+        _v = [_sharpness_curve(eta, B, _s)[-_n_snap // 5:].mean() for _s in _seeds]
+        return eta, B, np.mean(_v), np.std(_v)
+
+    sgd_ratio_results = {
+        0.005: np.array([_final(_e, _B) for _e, _B in [(0.005, 1), (0.01, 2), (0.025, 5), (0.05, 10), (0.1, 20)]]),
+        0.02: np.array([_final(_e, _B) for _e, _B in [(0.02, 1), (0.04, 2), (0.1, 5), (0.2, 10)]]),
+    }
+    sgd_final_w = {_B: _final_w[sgd_eta, _B, 0] for _B in sgd_curves}   # test-1 endpoints, seed 0
+    return sgd_curves, sgd_epochs, sgd_eta, sgd_final_w, sgd_ratio_results
+
+
+@app.cell(hide_code=True)
+def _(np, plt, sgd_curves, sgd_epochs, sgd_eta, sgd_ratio_results):
+    _batch_colors = {20: "#2b2b2b", 10: "#2a78d6", 5: "#1baf7a", 2: "#eda100", 1: "#eb6834"}
+    _ratio_colors = {0.005: "#2a78d6", 0.02: "#eb6834"}
+    _ink, _muted, _grid = "#2b2b2b", "#6b6b6b", "#e4e3df"
+    _fig, (_ax_t, _ax_r) = plt.subplots(1, 2, figsize=(13, 4.6))
+
+    # test 1: sharpness during training
+    for _B, _S in sgd_curves.items():
+        _ax_t.plot(sgd_epochs, _S, color=_batch_colors[_B], linewidth=2,
+                   label=f"B = {_B}" + (" (full batch)" if _B == 20 else ""))
+    _ax_t.axhline(2 / sgd_eta, color=_ink, linewidth=1.2, linestyle=(0, (4, 3)))
+    _ax_t.text(0.5 * sgd_epochs[-1], 2 / sgd_eta + 0.4, rf"$2/\eta = {2 / sgd_eta:g}$", color=_ink, va="bottom", fontsize=9)
+    _ax_t.set_ylim(0, 1.4 * 2 / sgd_eta)
+    _ax_t.set_xlabel("Epoch")
+    _ax_t.set_ylabel("Full-batch sharpness")
+    _ax_t.set_title(rf"$\eta = {sgd_eta}$: smaller batches settle in flatter minima", loc="left", fontsize=11)
+    _ax_t.legend(fontsize=8, frameon=False, ncol=3, loc="upper right")
+
+    # test 2: final sharpness at fixed eta / B, against the full-batch boundary 2 / eta
+    _eta_grid = np.logspace(np.log10(0.004), np.log10(0.25), 200)
+    _ax_r.plot(_eta_grid, 2 / _eta_grid, color=_muted, linewidth=1.2, linestyle=(0, (4, 3)),
+               label=r"full-batch boundary $2/\eta$")
+    for _ratio, _res in sgd_ratio_results.items():
+        _c = _ratio_colors[_ratio]
+        _ax_r.errorbar(_res[:, 0], _res[:, 2], yerr=_res[:, 3], fmt="o-", color=_c, linewidth=2,
+                       markersize=6, capsize=3, label=rf"$\eta/B = {_ratio}$")
+        for _e, _B, _S, _ in _res:
+            _left = _ratio == 0.02 or _B == 10                 # keep labels off the dashed boundary curve
+            _ax_r.annotate(f"B={_B:g}", (_e, _S), textcoords="offset points", fontsize=8, color=_c,
+                           xytext=(-6 if _left else 5, -12 if _ratio == 0.02 else 6),
+                           ha="right" if _left else "left")
+    _ax_r.set_xscale("log")
+    _ax_r.set_ylim(0, 45)
+    _ax_r.set_xlabel(r"Step size $\eta$")
+    _ax_r.set_ylabel("Final full-batch sharpness")
+    _ax_r.set_title(r"At a fixed $\eta/B$, the sharpness still depends on $\eta$", loc="left", fontsize=11)
+    _ax_r.legend(fontsize=8, frameon=False, loc="lower left")
+
+    for _ax in (_ax_t, _ax_r):
+        _ax.grid(True, color=_grid, linewidth=0.8)
+        _ax.set_axisbelow(True)
+        for _side in ("top", "right"):
+            _ax.spines[_side].set_visible(False)
+        _ax.tick_params(colors=_muted, labelsize=9)
+    _fig.tight_layout()
+    _fig
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The first panel answers the main question: smaller batches end in flatter minima. The full batch is pinned at $2/\eta = 20$, while $B = 1$ ends around 8, well below the boundary the step size alone sets. This isn't from undertraining either: the small-batch runs take more steps per epoch and reach a lower loss than the full-batch run.
+
+    The second panel shows that $\eta/B$ isn't the whole story. With weak noise the runs agree, ending around 32, close to where full-batch training with a small step size ends, except $\eta = 0.1$, which is capped at its $2/\eta$. With strong noise the temperature picture fails outright: at the same ratio, the sharpness falls from about 28 to about 10 as $\eta$ grows. Only the largest step size ends near its own $2/\eta$; the $\eta = 0.04$ run, for example, ends around 26 while its boundary is 50.
+
+    Why? A temperature describes noise accumulated over many steps, and that does scale with $\eta/B$. But whether the model can stay in a minimum is decided step by step, and each step's kick has variance $\propto \eta^2/B$, so at a fixed ratio a larger step size still kicks harder. At a minimum that fits all 20 points the gradient noise vanishes anyway. What's left is the per-example curvatures disagreeing, so a small batch sees a sharper landscape than the full batch does, and the model can only stay where even the batches are stable (Wu, Ma & E 2018). So step size and batch size both decide which minima are reachable, but not only through their ratio.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Physics Analogies
+
+    #### SGD as learning at a temperature
+
+    Minibatch noise makes SGD look like a particle in a heat bath. Over many small steps the update behaves like Langevin dynamics, $dw \approx -\nabla L\, dt + \sqrt{2T}\, dW_t$, with a temperature that increases with the step size and decreases with batch size. Roughly $T \propto \eta/B$ (Mandt, Hoffman & Blei 2017; Smith & Le 2018; Jastrzębski et al. 2017). Langevin dynamics eventually samples the Boltzmann distribution, $p(w) \propto e^{-L(w)/T}$.
+
+    Why would that favour flat minima? A basin's probability depends on its width as well as its depth. Near a minimum with curvature $\lambda$ the Boltzmann weight is a Gaussian of width $\sqrt{T/\lambda}$, so a flat basin holds more probability than a sharp one of the same depth. This is the free energy $F = E - TS$, with the basin's width playing the role of entropy: at low temperature the deepest basin wins, and at high temperature the widest one does. Below is a 1-D loss with a deep, sharp well and a shallower, flat one.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(np, plt):
+    # Boltzmann distribution p(w) ∝ exp(-L(w)/T) on a 1-D loss with a deep sharp well and a shallower flat one
+    _k_sharp, _k_flat, _dE = 40.0, 1.0, 0.5               # well curvatures, and how much higher the flat well sits
+    _w = np.linspace(-3, 6.5, 4000)
+    _L = -np.logaddexp(-0.5 * _k_sharp * (_w + 1) ** 2,    # sharp well at w = -1, depth 0
+                       -(0.5 * _k_flat * (_w - 1.5) ** 2 + _dE))   # flat well at w = 1.5, depth dE
+    _between = (_w > -1) & (_w < 1.5)
+    _flat_side = _w > _w[_between][np.argmax(_L[_between])]  # everything past the barrier
+
+    def _boltzmann(T):
+        _p = np.exp(-(_L - _L.min()) / T)
+        return _p / np.trapezoid(_p, _w)
+
+    _Ts = np.logspace(-2, np.log10(2), 200)
+    _p_flat = np.array([np.trapezoid(_boltzmann(_T)[_flat_side], _w[_flat_side]) for _T in _Ts])
+    _ratio = np.sqrt(_k_sharp / _k_flat) * np.exp(-_dE / _Ts)  # Laplace approximation: width ratio x depth penalty
+    _T_cross = _dE / np.log(np.sqrt(_k_sharp / _k_flat))
+
+    _blue, _orange = "#2a78d6", "#eb6834"
+    _ink, _muted, _grid = "#2b2b2b", "#6b6b6b", "#e4e3df"
+    _fig, (_ax_l, _ax_p) = plt.subplots(1, 2, figsize=(13, 4.3))
+
+    _ax_l.plot(_w, _L, color=_ink, linewidth=2)
+    _ax_l.set_ylim(-0.2, 4)
+    _ax_l.set_xlim(-2.5, 5)
+    _ax_l.set_xlabel("$w$")
+    _ax_l.set_ylabel("$L(w)$")
+    _ax_l.set_title("Boltzmann distribution on a sharp, deep well and a flat, shallow one", loc="left", fontsize=11)
+    _ax_d = _ax_l.twinx()
+    for _T, _c in [(0.1, _blue), (1.0, _orange)]:
+        _ax_d.fill_between(_w, _boltzmann(_T), color=_c, alpha=0.25, linewidth=0)
+        _ax_d.plot(_w, _boltzmann(_T), color=_c, linewidth=1.5, label=f"$T = {_T:g}$")
+    _ax_d.set_ylim(0, None)
+    _ax_d.set_yticks([])
+    _ax_d.spines[["top", "right"]].set_visible(False)
+    _ax_d.legend(fontsize=9, frameon=False, loc="upper center", title=r"$p(w) \propto e^{-L/T}$", title_fontsize=9)
+
+    _ax_p.plot(_Ts, _p_flat, color=_ink, linewidth=2, label="exact")
+    _ax_p.plot(_Ts, _ratio / (1 + _ratio), color=_muted, linewidth=1.2, linestyle=(0, (4, 3)),
+               label="Laplace approximation")
+    _ax_p.axvline(_T_cross, color=_muted, linewidth=1)
+    _ax_p.text(_T_cross * 1.1, 0.05, "width beats depth", color=_muted, fontsize=8)
+    _ax_p.set_xscale("log")
+    _ax_p.set_ylim(0, 1)
+    _ax_p.set_xlabel("Temperature $T$")
+    _ax_p.set_ylabel("Probability of the flat basin")
+    _ax_p.set_title("Higher temperature favours the wider basin", loc="left", fontsize=11)
+    _ax_p.legend(fontsize=9, frameon=False, loc="upper left")
+
+    for _ax in (_ax_l, _ax_p):
+        _ax.grid(True, color=_grid, linewidth=0.8)
+        _ax.set_axisbelow(True)
+        for _side in ("top", "right"):
+            _ax.spines[_side].set_visible(False)
+        _ax.tick_params(colors=_muted, labelsize=9)
+    _fig.tight_layout()
+    _fig
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    That is the analogy's prediction, and the first batch-size test agrees with it: more noise, flatter minima.
+
+    The analogy has it's limitations though. Notably, much of the "temperature" here comes from the fact that the numbers of samples that we have is insufficient to average out the noise, per step. Overtime the model will converge to a minima with high probability, which decreases our "temperature" to zero. As well, each minibatch has its own Hessian, and on average a batch is sharper than the full batch, more so the smaller the batch. SGD can only stay in a minimum that is stable for the batches it actually uses (Wu, Ma & E 2018).
+
+    This is why the fixed-$\eta/B$ test failed: a temperature can't see the step-by-step stability that decides which minima SGD can stay in.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(
+    eos_loss_on,
+    eos_trajectory,
+    eos_x,
+    eos_y,
+    jax,
+    np,
+    plt,
+    sgd_eta,
+    sgd_final_w,
+):
+    # Where the temperature analogy stops: measure the minibatch noise in the 20-point network
+    _per_example = jax.jit(jax.vmap(jax.grad(eos_loss_on), in_axes=(None, 0, 0)))
+    _hess_on = jax.jit(jax.hessian(eos_loss_on))
+    _full_loss = jax.jit(lambda w: eos_loss_on(w, eos_x, eos_y))
+
+    def _noise(w):
+        """Per-example gradients minus their mean (one row per example)."""
+        _G = np.asarray(_per_example(w, eos_x[:, None], eos_y[:, None]))
+        return _G - _G.mean(0)
+
+    def _top_eig(w, idx):
+        return np.linalg.eigvalsh(np.asarray(_hess_on(w, eos_x[idx], eos_y[idx])))[-1]
+
+    # 1. noise size tr(Sigma) along a full-batch run below the Edge of Stability (eta = 0.05)
+    _ws = eos_trajectory(0.05, 3000)[::30]
+    _loss = np.array([float(_full_loss(_w)) for _w in _ws])
+    _trS = np.array([(_noise(_w) ** 2).sum(1).mean() for _w in _ws])
+
+    # 2. share of the noise along the top-k Hessian eigenvectors, at step 300 of that run
+    _D = _noise(_ws[10])
+    _evecs = np.linalg.eigh(np.asarray(_hess_on(_ws[10], eos_x, eos_y)))[1][:, ::-1]   # sharpest first
+    _share = np.cumsum(((_D @ _evecs) ** 2).sum(0)) / (_D ** 2).sum()
+    _k = np.arange(1, len(_share) + 1)
+
+    # 3. full-batch vs average batch sharpness at the SGD endpoints (eta = 0.1)
+    _rng = np.random.default_rng(0)
+    _Bs = sorted(sgd_final_w, reverse=True)
+    _full_S = [_top_eig(sgd_final_w[_B], np.arange(len(eos_x))) for _B in _Bs]
+    _batch_S = [np.mean([_top_eig(sgd_final_w[_B], _rng.choice(len(eos_x), _B, replace=False))
+                         for _ in range(60)]) for _B in _Bs]
+
+    _blue, _orange, _green = "#2a78d6", "#eb6834", "#1baf7a"
+    _ink, _muted, _grid = "#2b2b2b", "#6b6b6b", "#e4e3df"
+    _fig, (_ax_n, _ax_a, _ax_b) = plt.subplots(1, 3, figsize=(15, 4.3))
+
+    _ax_n.plot(_loss, _trS, "o-", color=_blue, linewidth=1.5, markersize=3)
+    _ax_n.set_xscale("log")
+    _ax_n.set_yscale("log")
+    _ax_n.invert_xaxis()
+    _ax_n.set_xlabel("Training loss (training goes left to right)")
+    _ax_n.set_ylabel(r"Gradient noise $\operatorname{tr}(\Sigma)$")
+    _ax_n.set_title("The noise vanishes with the loss", loc="left", fontsize=11)
+
+    _ax_a.plot(_k, _share, color=_blue, linewidth=2, label="measured")
+    _ax_a.plot(_k, _k / len(_k), color=_muted, linewidth=1.2, linestyle=(0, (4, 3)), label="same size in every direction")
+    _ax_a.set_xscale("log")
+    _ax_a.set_ylim(0, 1.02)
+    _ax_a.set_xlabel("Top-$k$ Hessian eigenvectors")
+    _ax_a.set_ylabel("Share of the noise")
+    _ax_a.set_title("The noise points along the sharpest directions", loc="left", fontsize=11)
+    _ax_a.legend(fontsize=8, frameon=False, loc="center")
+
+    _x = np.arange(len(_Bs))
+    _ax_b.plot(_x, _batch_S, "o-", color=_orange, linewidth=2, label="average batch sharpness")
+    _ax_b.plot(_x, _full_S, "o-", color=_ink, linewidth=2, label="full-batch sharpness")
+    _ax_b.axhline(2 / sgd_eta, color=_muted, linewidth=1.2, linestyle=(0, (4, 3)))
+    _ax_b.text(len(_Bs) - 1, 2 / sgd_eta + 0.4, rf"$2/\eta = {2 / sgd_eta:g}$", color=_muted, fontsize=8,
+               va="bottom", ha="right")
+    _ax_b.set_xticks(_x, [f"B = {_B}" for _B in _Bs])
+    _ax_b.set_ylim(0, 1.25 * 2 / sgd_eta)
+    _ax_b.set_ylabel("Sharpness at the SGD endpoint")
+    _ax_b.set_title(rf"$\eta = {sgd_eta}$: small batches see sharper curvature", loc="left", fontsize=11)
+    _ax_b.legend(fontsize=8, frameon=False, loc="lower left")
+
+    for _ax in (_ax_n, _ax_a, _ax_b):
+        _ax.grid(True, color=_grid, linewidth=0.8)
+        _ax.set_axisbelow(True)
+        for _side in ("top", "right"):
+            _ax.spines[_side].set_visible(False)
+        _ax.tick_params(colors=_muted, labelsize=9)
+    _fig.tight_layout()
+    _fig
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Disputes:
+
+    Whether flatter minima generalize better is contested. One problem is that sharpness depends on how the network is parametrized, not just on the function it computes (Dinh et al. 2017). Take the two-layer scalar network $f(x) = abx$ fitting a target of strength $s$. Every point on the valley $ab = s$ computes the same function, but rescaling $(a, b) \to (\alpha a, b/\alpha)$ changes the sharpness at that minimum to $s(\alpha^2 + 1/\alpha^2)$. It is smallest, $2s$, when the two layers are balanced, and grows without bound otherwise.
+
+    So "flat" only means something relative to a parametrization. Gradient descent from a small initialization keeps the layers nearly balanced (the conserved imbalance from `Solution_Biases.py`), so in practice it lands near the flattest point of the valley. But a claim that flatness *causes* generalization needs a measure of flatness that doesn't change under rescalings like this one.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(np, plt):
+    # Dinh et al. (2017) on f(x) = a b x: every point on the valley ab = s computes the same function
+    _s = 1.0
+    _A, _Bm = np.meshgrid(np.linspace(-0.2, 3.2, 400), np.linspace(-0.2, 3.2, 400))
+    _a_valley = np.linspace(_s / 3.2, 3.2, 300)
+    _alphas = np.logspace(np.log10(0.25), np.log10(4), 300)
+    _marks = {0.5: "#2a78d6", 1.0: "#1baf7a", 2.0: "#eb6834"}
+    _sharp = lambda alpha: _s * (alpha ** 2 + 1 / alpha ** 2)     # top Hessian eigenvalue at (alpha sqrt(s), sqrt(s)/alpha)
+    _ink, _muted, _grid = "#2b2b2b", "#6b6b6b", "#e4e3df"
+    _fig, (_ax_v, _ax_s) = plt.subplots(1, 2, figsize=(12, 4.6))
+
+    _ax_v.contour(_A, _Bm, 0.5 * (_s - _A * _Bm) ** 2, levels=[0.02, 0.1, 0.3, 0.8, 2, 4],
+                  colors=_muted, linewidths=0.8)
+    _ax_v.plot(_a_valley, _s / _a_valley, color=_ink, linewidth=2, label=r"minima $ab = s$ (same function)")
+    for _al, _c in _marks.items():
+        _a, _b = _al * np.sqrt(_s), np.sqrt(_s) / _al
+        _ax_v.plot(_a, _b, "o", color=_c, markersize=9, markeredgecolor="white", markeredgewidth=1.5)
+        _ax_v.annotate(f"sharpness {_sharp(_al):.2f}", (_a, _b), textcoords="offset points",
+                       xytext=(10, 8), fontsize=8, color=_c)
+    _ax_v.set_aspect("equal")
+    _ax_v.set_xlabel("$a$")
+    _ax_v.set_ylabel("$b$")
+    _ax_v.set_title(r"Loss landscape of $f(x) = abx$", loc="left", fontsize=11)
+    _ax_v.legend(fontsize=8, frameon=False, loc="upper right")
+
+    _ax_s.plot(_alphas, _sharp(_alphas), color=_ink, linewidth=2)
+    for _al, _c in _marks.items():
+        _ax_s.plot(_al, _sharp(_al), "o", color=_c, markersize=9, markeredgecolor="white", markeredgewidth=1.5)
+    _ax_s.annotate("balanced layers: $2s$", (1, 2 * _s), textcoords="offset points", xytext=(0, -18),
+                   ha="center", fontsize=8, color=_muted)
+    _ax_s.set_xscale("log")
+    _ax_s.set_xticks([0.25, 0.5, 1, 2, 4], ["1/4", "1/2", "1", "2", "4"])
+    _ax_s.minorticks_off()
+    _ax_s.set_ylim(0, None)
+    _ax_s.set_xlabel(r"Rescaling $\alpha$ in $(a, b) \to (\alpha a,\, b/\alpha)$")
+    _ax_s.set_ylabel("Sharpness at the minimum")
+    _ax_s.set_title("Same function, any sharpness above $2s$", loc="left", fontsize=11)
+
+    for _ax in (_ax_v, _ax_s):
+        _ax.grid(True, color=_grid, linewidth=0.8)
+        _ax.set_axisbelow(True)
+        for _side in ("top", "right"):
+            _ax.spines[_side].set_visible(False)
+        _ax.tick_params(colors=_muted, labelsize=9)
+    _fig.tight_layout()
+    _fig
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Glossary
+    - **Step size (learning rate) $\eta$:** the factor multiplying the gradient in each update, $w_{t+1} = w_t - \eta \nabla L(w_t)$.
+    - **Gradient flow:** the continuous-time limit of gradient descent as $\eta \to 0$, $\dot w = -\nabla L(w)$; it has no step size and never oscillates.
+    - **Full-batch gradient descent:** gradient descent in which every step uses the gradient of the loss on the whole training set.
+    - **Minibatch / stochastic gradient descent (SGD):** gradient descent in which each step uses the average gradient over a random subset (a batch) of the training examples.
+    - **Descent lemma:** for a $\beta$-smooth loss, a gradient descent step with $0 < \eta < 2/\beta$ never increases the loss; this is the classical upper bound on the step size.
+    - **$\beta$-smooth:** a loss whose gradient is $\beta$-Lipschitz, $\lVert \nabla L(a) - \nabla L(b) \rVert \le \beta \lVert a - b \rVert$, so its curvature is at most $\beta$ everywhere.
+    - **Parameter space:** the space $\mathbb{R}^n$ of all weight settings of a network; each point is one model, and training traces a path through it.
+    - **Function space:** the space of input–output maps a network can compute; many points in parameter space give the same function.
+    - **Loss landscape:** the training loss viewed as a height over parameter space, with minima, saddles, valleys and flat directions.
+    - **Hessian:** the matrix of second derivatives of the loss with respect to the parameters; its eigenvalues are the curvatures along its eigenvectors.
+    - **Sharpness:** the largest eigenvalue of the Hessian, the curvature along the steepest direction of the loss.
+    - **Stable regime:** the step sizes for which gradient descent on a quadratic with curvature $\lambda$ converges, $\eta < 2/\lambda$; above it the iterates oscillate with growing amplitude and diverge.
+    - **Reachable minimum:** a minimum the optimizer can converge to, which requires it to be dynamically stable under that optimizer's updates; for gradient descent, its sharpness must be at most $2/\eta$.
+    - **Progressive sharpening:** the steady rise in sharpness during the early part of full-batch training.
+    - **Edge of Stability (EoS):** the phase of training in which the sharpness hovers near $2/\eta$ and the loss decreases non-monotonically (Cohen et al. 2021).
+    - **Self-stabilization:** the mechanism by which oscillation along the top Hessian eigenvector, acting through the loss's third derivative, pushes the sharpness back down (Damian et al. 2023).
+    - **Oscillation centre $\bar w_t$ and bounce amplitude $x_t$:** the midpoint of two consecutive iterates, and half their separation along the top Hessian eigenvector.
+    - **Batch size $B$:** the number of training examples averaged into each gradient step.
+    - **Steps $S$ and samples $E$:** the number of optimizer steps and the number of training examples processed to reach a target loss, with $E = BS$.
+    - **$S_{\min}$ and $E_{\min}$:** the fewest steps (in the limit of an infinite batch) and the fewest samples (with very small batches) that can reach a given loss.
+    - **Critical batch size $B_{\text{crit}}$:** $E_{\min}/S_{\min}$, the knee of the steps–samples hyperbola, where both costs are twice their minimum.
+    - **Perfect scaling:** the regime $B \ll B_{\text{crit}}$, where doubling the batch halves the number of steps at almost no extra cost in samples.
+    - **Diminishing returns:** the regime $B \gg B_{\text{crit}}$, where larger batches barely reduce the number of steps but increase the number of samples used.
+    - **Per-example gradient $g_i$:** the gradient of the loss on a single training example; the full-batch gradient $G$ is their mean.
+    - **Gradient covariance $\Sigma$ and $\operatorname{tr}(\Sigma)$:** the covariance of the per-example gradients, and its trace, the total variance of a single-example gradient around $G$.
+    - **Gradient noise scale $B_{\text{noise}}$:** $\operatorname{tr}(\Sigma)/\lVert G \rVert^2$, the batch size at which a batch gradient's expected squared error equals the squared size of the true gradient; it predicts $B_{\text{crit}}$.
+    - **Sampling without replacement:** drawing a batch of distinct examples; from a dataset of $N$ examples, this reduces the batch-gradient variance by the factor $(N - B)/(N - 1)$.
+    - **Batch-size ramp:** a schedule that starts training with small batches and increases the batch size as training goes on.
+    - **Teacher–student setup:** training a "student" network on labels produced by a fixed "teacher" function, so the target is known exactly.
+    - **Label noise:** random noise added to the training targets, which no rule can fit.
+    - **Learned modes $\alpha_k$:** the singular values of the network's end-to-end linear map, compared with the singular values of the target map.
+    - **Langevin dynamics:** gradient flow plus random kicks, $dw = -\nabla L\, dt + \sqrt{2T}\, dW_t$; it ends up sampling the Boltzmann distribution.
+    - **Boltzmann distribution:** $p(w) \propto e^{-L(w)/T}$, which weights a basin by both its depth and its width.
+    - **Free energy:** $F = E - TS$; a basin's depth is its energy and its width its entropy, so high temperature favours wide basins.
+    - **Batch sharpness:** the top Hessian eigenvalue of the loss on one batch; on average it is at least the full-batch sharpness.
+    - **SGD temperature:** the analogy between minibatch noise and thermal noise, with an effective temperature roughly proportional to $\eta/B$.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## References
+    - Cohen, Kaur, Li, Kolter & Talwalkar (2021). [Gradient descent on neural networks typically occurs at the edge of stability](https://arxiv.org/abs/2103.00065). *ICLR*.
+    - Damian, Nichani & Lee (2023). [Self-stabilization: The implicit bias of gradient descent at the edge of stability](https://arxiv.org/abs/2209.15594). *ICLR*.
+    - McCandlish, Kaplan, Amodei & OpenAI Dota Team (2018). [An empirical model of large-batch training](https://arxiv.org/abs/1812.06162). arXiv:1812.06162.
+    - Saxe, McClelland & Ganguli (2019). [A mathematical theory of semantic development in deep neural networks](https://doi.org/10.1073/pnas.1820226116). *PNAS*.
+    - Goyal et al. (2017). [Accurate, large minibatch SGD: Training ImageNet in 1 hour](https://arxiv.org/abs/1706.02677). arXiv:1706.02677.
+    - Mandt, Hoffman & Blei (2017). [Stochastic gradient descent as approximate Bayesian inference](https://arxiv.org/abs/1704.04289). *JMLR*.
+    - Smith & Le (2018). [A Bayesian perspective on generalization and stochastic gradient descent](https://arxiv.org/abs/1710.06451). *ICLR*.
+    - Jastrzębski, Kenton, Arpit, Ballas, Fischer, Bengio & Storkey (2017). [Three factors influencing minima in SGD](https://arxiv.org/abs/1711.04623). arXiv:1711.04623.
+    - Wu, Ma & E (2018). How SGD selects the global minima in over-parameterized learning: A dynamical stability perspective. *NeurIPS*.
+    - Dinh, Pascanu, Bengio & Bengio (2017). [Sharp minima can generalize for deep nets](https://arxiv.org/abs/1703.04933). *ICML*.
+    - Keskar, Mudigere, Nocedal, Smelyanskiy & Tang (2017). [On large-batch training for deep learning: Generalization gap and sharp minima](https://arxiv.org/abs/1609.04836). *ICLR*.
+    - Hoffer, Hubara & Soudry (2017). [Train longer, generalize better: Closing the generalization gap in large batch training of neural networks](https://arxiv.org/abs/1705.08741). *NeurIPS*.
+    - Shallue, Lee, Antognini, Sohl-Dickstein, Frostig & Dahl (2019). [Measuring the effects of data parallelism on neural network training](https://arxiv.org/abs/1811.03600). *JMLR*.
+    """)
     return
 
 

@@ -12,6 +12,9 @@ prerequisites:
   - id: gradient-descent
     type: hard
     reason: Stability is a property of the gradient descent iteration.
+  - id: loss-landscape
+    type: soft
+    reason: Curvature describes the local shape of the loss landscape.
 content:
   markdown: content/hessian-curvature.md
 goals:

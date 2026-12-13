@@ -22,6 +22,10 @@ instead (needs marimo and the notebook's dependencies).
 
 Node size in the graph grows with a concept's connections (plus a bump for
 notebooks); set `size: <number>` in a concept's YAML to override it.
+
+Papers live in papers.yaml: each has an id, title, authors, year, an optional url,
+and `used_by`, the concepts it feeds into. The site shows them as an optional
+outer ring of nodes ("include papers"); they never enter learning plans.
 """
 
 from __future__ import annotations
@@ -48,12 +52,14 @@ import yaml
 ROOT = Path(__file__).resolve().parent  # KnowledgeGraph/
 REPO = ROOT.parent
 CONCEPTS_DIR = ROOT / "concepts"
+PAPERS_FILE = ROOT / "papers.yaml"
 TEMPLATE_DIR = ROOT / "site_template"
 DEFAULT_OUT = ROOT / "site"
 
 EDGE_TYPES = {"hard", "soft"}
 EXPORT_MODES = {"wasm", "static"}
 ALLOWED_KEYS = {"id", "title", "summary", "tags", "prerequisites", "content", "goals", "resources", "size"}
+PAPER_KEYS = {"id", "title", "authors", "year", "url", "used_by"}
 MOLAB = "https://molab.marimo.io/github/"
 
 
@@ -142,6 +148,61 @@ def load_concepts() -> dict[str, dict]:
         raise BuildError(f"prerequisite cycle: {cycle}") from None
 
     return concepts
+
+
+def load_papers(concepts: dict[str, dict]) -> list[dict]:
+    if not PAPERS_FILE.is_file():
+        return []
+    try:
+        data = yaml.safe_load(PAPERS_FILE.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as e:
+        raise BuildError(f"{PAPERS_FILE.name}: invalid YAML: {e}") from None
+    if not isinstance(data, list):
+        raise BuildError(f"{PAPERS_FILE.name}: must be a list of papers")
+
+    errors: list[str] = []
+    papers: list[dict] = []
+    seen: set[str] = set()
+    for i, p in enumerate(data):
+        if not isinstance(p, dict) or not p.get("id"):
+            errors.append(f"{PAPERS_FILE.name}: entry {i + 1} needs an 'id'")
+            continue
+        pid = p["id"]
+        unknown = set(p) - PAPER_KEYS
+        if unknown:
+            errors.append(f"paper {pid}: unknown keys {sorted(unknown)}")
+        if pid in seen:
+            errors.append(f"paper {pid}: listed twice")
+        if pid in concepts:
+            errors.append(f"paper {pid}: id clashes with a concept")
+        seen.add(pid)
+        if not p.get("title"):
+            errors.append(f"paper {pid}: missing 'title'")
+        url = p.get("url")
+        if url is not None and not isinstance(url, str):
+            errors.append(f"paper {pid}: url must be a string")
+        used_by = p.get("used_by") or []
+        if not used_by:
+            errors.append(f"paper {pid}: 'used_by' must list at least one concept")
+        for cid in used_by:
+            if cid not in concepts:
+                errors.append(f"paper {pid}: used_by concept '{cid}' does not exist")
+        if len(set(used_by)) != len(used_by):
+            errors.append(f"paper {pid}: a concept is listed twice in used_by")
+        authors, year = str(p.get("authors") or "").strip(), p.get("year")
+        papers.append({
+            "id": pid,
+            "title": p.get("title", ""),
+            "authors": authors,
+            "year": year,
+            "url": url,
+            "label": " ".join(str(x) for x in (authors, year) if x) or p.get("title", pid),
+            "used_by": list(used_by),
+        })
+
+    if errors:
+        raise BuildError("\n".join(errors))
+    return papers
 
 
 # --------------------------------------------------------------------------- #
@@ -276,7 +337,7 @@ def export_notebook(nb: Path, out_dir: Path, mode: str, marimo: list[str], sandb
 # --------------------------------------------------------------------------- #
 # Build
 # --------------------------------------------------------------------------- #
-def build(concepts: dict[str, dict], out: Path, args: argparse.Namespace) -> None:
+def build(concepts: dict[str, dict], papers: list[dict], out: Path, args: argparse.Namespace) -> None:
     out.mkdir(parents=True, exist_ok=True)
     for item in TEMPLATE_DIR.iterdir():
         if item.is_file():
@@ -369,11 +430,16 @@ def build(concepts: dict[str, dict], out: Path, args: argparse.Namespace) -> Non
     if notebooks_dir.is_dir() and not any(notebooks_dir.iterdir()):
         notebooks_dir.rmdir()
 
-    graph = {"nodes": nodes, "edges": edges}
+    # Papers are kept apart from nodes/edges so learning plans and concept sizes ignore them.
+    paper_edges = [{"source": p["id"], "target": cid} for p in papers for cid in p["used_by"]]
+    paper_nodes = [{k: v for k, v in p.items() if k != "used_by"} for p in papers]
+
+    graph = {"nodes": nodes, "edges": edges, "papers": paper_nodes, "paperEdges": paper_edges}
     (out / "graph.json").write_text(json.dumps(graph, indent=2), encoding="utf-8")
     # Also as a script so index.html works when opened via file:// (no fetch needed).
     (out / "graph.js").write_text("window.KG_DATA = " + json.dumps(graph) + ";\n", encoding="utf-8")
-    print(f"Built {len(nodes)} concepts, {len(edges)} edges -> {out}")
+    print(f"Built {len(nodes)} concepts, {len(edges)} edges, "
+          f"{len(paper_nodes)} papers ({len(paper_edges)} paper edges) -> {out}")
 
 
 def node_entry(c: dict, cid: str, kind: str | None, href: str | None,
@@ -442,16 +508,17 @@ def main() -> None:
 
     try:
         concepts = load_concepts()
+        papers = load_papers(concepts)
     except BuildError as e:
         print(f"Knowledge graph is invalid:\n{e}", file=sys.stderr)
         sys.exit(1)
-    print(f"OK: {len(concepts)} concepts, acyclic")
+    print(f"OK: {len(concepts)} concepts, acyclic; {len(papers)} papers")
     if args.check:
         return
 
     out = args.out.resolve()
     try:
-        build(concepts, out, args)
+        build(concepts, papers, out, args)
     except BuildError as e:
         print(f"Build failed: {e}", file=sys.stderr)
         sys.exit(1)

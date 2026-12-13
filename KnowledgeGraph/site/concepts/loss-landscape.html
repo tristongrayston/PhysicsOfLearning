@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parameter Space, Function Space &amp; the Loss Landscape</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=loss-landscape">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="parameter-space-function-space-the-loss-landscape">Parameter Space, Function Space &amp; the Loss Landscape</h1>
+<h2 id="parameter-space">Parameter space</h2>
+<p>A network with $n$ parameters is a single point $w \in \mathbb{R}^n$ in <strong>parameter space</strong> (also called weight space). Initialization picks a starting point, and training traces a path through the space.</p>
+<h2 id="function-space">Function space</h2>
+<p>Each point $w$ gives a function $f_w$, the input–output map the network computes. <strong>Function space</strong> is the space of these functions. The map $w \mapsto f_w$ is many-to-one: permuting hidden units, or rescaling weights between layers in a linear or ReLU network, changes $w$ without changing $f_w$ (see parameter symmetries). Distances also differ between the two spaces: a small step in parameters can change the function a lot, and a large one can change it not at all.</p>
+<h2 id="the-loss-landscape">The loss landscape</h2>
+<p>The training loss $L(w)$, the average loss of $f_w$ on the training data, is a height over parameter space: the <strong>loss landscape</strong>. Its local shape is described by its slope (the gradient) and its curvature (the Hessian, whose largest eigenvalue is the sharpness). Its notable features are:</p>
+<ul>
+<li><strong>Minima</strong>, which in overparameterized networks are rarely isolated points; they form connected valleys of equally good solutions.</li>
+<li><strong>Saddle points</strong>, where the gradient is zero but the loss decreases in some directions, and the <strong>plateaus</strong> around them.</li>
+<li><strong>Flat directions</strong>, along which the loss does not change at all, often created by parameter symmetries.</li>
+</ul>
+<h2 id="convex-in-function-space-not-in-parameter-space">Convex in function space, not in parameter space</h2>
+<p>With squared error, the loss is convex in the network's outputs. Composing it with $w \mapsto f_w$ breaks this. For a two-layer scalar linear network $f(x) = abx$ fitting a target of strength $s$, the loss $\tfrac12 (s - ab)^2$ is convex in the product $u = ab$. In $(a, b)$, however, the origin is a saddle (Hessian eigenvalues $\pm s$) and the minima form the hyperbola $ab = s$. Which minimum training reaches, how sharp it is, and which path it takes are therefore questions about the parameterization and the optimizer, not only about the task.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Solution Biases</em>: where the network starts in parameter space decides where it ends up.</li>
+<li><em>Hyperparameters Decide Which Minima Are Reachable</em>: step size and batch size decide which minima of the landscape are reachable.</li>
+<li><em>Networks Learn Coarse Concepts First</em>: symmetry breaking happens in parameter space, not in the learned function.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

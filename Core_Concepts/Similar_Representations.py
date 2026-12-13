@@ -34,7 +34,7 @@ def _(mo):
     mo.md(r"""
     # Representations in Neural Networks often Develop Similarly to each other
 
-    _Note: This is a hypothesis on an open question, which has nuances that are not fully understood._
+    _Note: This is currently an open claim, with work both supporting and challenging it. This notebook covers both sides._
     """)
     return
 
@@ -43,9 +43,51 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     ## Core idea:
-    The platonic representation hypothesis [Huh et al, 2024](https://arxiv.org/abs/2405.07987), is a conjecture that sufficiently complex neural network models converge to one common representation. Another, more general statement addressing the core of their claim is that there is only one way to understand information given sufficient complexity of a task. The authors of that paper use a set of examples where neural networks converge to similar representations.
 
-    This paper received a lot of attention. At a surface level it's not only true that this makes intuitive sense but also true that we see evidence of the two tails of this claim:
+    [Cao & Yamins (2021)](https://arxiv.org/abs/2104.01489) call this the *contravariance principle*: the set of solutions to an optimization problem shrinks as the problem gets harder. [Huh et al. (2024)](https://arxiv.org/abs/2405.07987) restate it for representations as the *multitask scaling hypothesis*: fewer representations can solve $N$ tasks than can solve $M < N$ of them.
+    In other words, as a task becomes more demanding, fewer ways of representing its inputs remain compatible with solving it. If that set shrinks far enough, independently trained networks are pushed toward the same representation.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(np, plt):
+    from matplotlib.patches import Ellipse as _Ellipse, Rectangle as _Rectangle
+
+    _fig, _ax = plt.subplots(figsize=(6, 4), constrained_layout=True)
+    _ax.add_patch(_Rectangle((0, 0), 10, 7, fill=False, edgecolor="#6b6b6b", linewidth=1.2))
+    _ax.text(0.25, 6.65, "functions the architecture can express", va="top", color="#6b6b6b")
+    _sets = [((4.1, 3.9), "#2a78d6", "solves task A", (1.0, 5.6)),
+             ((5.9, 3.9), "#eb6834", "solves task B", (7.3, 5.6)),
+             ((5.0, 2.4), "#6b6b6b", "solves task C", (4.0, 0.25))]
+    for _c, _col, _lab, _xy in _sets:
+        _ax.add_patch(_Ellipse(_c, 4.2, 3.0, facecolor=_col, alpha=0.15, edgecolor=_col, linewidth=1.5))
+        _ax.text(*_xy, _lab, color=_col, weight="bold")
+    # shade the triple intersection
+    _xx, _yy = np.meshgrid(np.linspace(0, 10, 600), np.linspace(0, 7, 420))
+    _inside = np.ones_like(_xx, dtype=bool)
+    for (_cx, _cy), *_ in _sets:
+        _inside &= ((_xx - _cx) / 2.1) ** 2 + ((_yy - _cy) / 1.5) ** 2 <= 1
+    _ax.contourf(_xx, _yy, _inside, levels=[0.5, 1.5], colors=["#2b2b2b"], alpha=0.55)
+    _ax.annotate("solves all three", xy=(5.0, 3.4), xytext=(7.2, 1.2), color="#2b2b2b",
+                 arrowprops=dict(arrowstyle="-", color="#2b2b2b", linewidth=0.8))
+    _ax.set(xlim=(-0.2, 10.2), ylim=(-0.2, 7.2), aspect="equal", xticks=[], yticks=[],
+            title="Each added constraint shrinks the set of solutions")
+    for _side in _ax.spines.values():
+        _side.set_visible(False)
+    _fig
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The argument has two halves.
+
+    1. A weakly constrained ("simple") task, such as fitting a small dataset, can be solved in many ways. Nothing forces two networks that solve it to agree, either off the data or inside.
+    2. A demanding task, with many constraints at once, admits few solutions. Networks that solve it well should therefore agree.
+
+    We first cover evidence for each half. Both halves use representations as a stand-in for the function: they assume that two networks computing the same function will represent their inputs similarly. That assumption is disputed (see *Disputes*). A network's weights can often be changed in ways that keep its function and alter its representation.
     """)
     return
 
@@ -268,7 +310,7 @@ def _(X_mem, Y_mem, mem_h, mem_h_init, mo, np, plt, rsm):
     mo.vstack([
         mo.md(
             r"""
-            **Representational similarity matrix (RSM) view.** Stack the hidden activations on the $M$ training inputs as $H \in \mathbb{R}^{d \times M}$: row $j$ is neuron $j$'s response to every input, column $i$ is the representation of input $i$. The RSM $K = H_c^\top H_c$ (with each neuron centered across inputs) is $M \times M$ and records how similar the network finds every pair of inputs. It is also a sum of one rank-one term per neuron, $K = \sum_{j=1}^{d} v_j v_j^\top$ with $v_j^\top$ the $j$-th row of $H_c$. Unlike $H$ itself, $K$ does not depend on how neurons are ordered or rotated, so it can be compared directly across networks: with $K$ scaled to unit Frobenius norm, linear CKA is just $\langle K_A, K_B \rangle_F$. Panels (a–c) show the matrices themselves; in (d–f) each point is one pair of inputs (diagonal removed). Inputs are sorted by label, so a label-driven RSM would show a block pattern.
+            **Representational similarity matrix (RSM) view.** Stack the hidden activations on the $M$ training inputs as $H \in \mathbb{R}^{d \times M}$: row $j$ is neuron $j$'s response to every input, column $i$ is the representation of input $i$. The RSM $K = H_c^\top H_c$ (with each neuron centered across inputs) is $M \times M$ and records how similar the network finds every pair of inputs. (For more on RSMs, Gram matrices and CKA, see *Tools for Representational Alignment* in the knowledge graph.) Panels (a–c) show the matrices themselves; in (d–f) each point is one pair of inputs (diagonal removed). Inputs are sorted by label, so a label-driven RSM would show a block pattern.
             """
         ),
         _fig,
@@ -758,20 +800,73 @@ def _(
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Then lastly, we might look at a bit of a curveball that perhaps may or may not be indicative of this idea.
+    ### Disputes:
 
-    [Loek van Rossem and Saxe (2025)](https://arxiv.org/abs/2507.09897) train recurrent networks on streaming parity: reporting whether an even or odd number of ones has been seen so far. When training lets the network generalize to much longer sequences, its representations become redundant: sequences that leave the task in the same state are merged onto the same representation. They don't show that these networks reduce down to single-bit redundancies, but having merged representations in the first place shortens the set of functions the network can be representing.
+    The hypothesis above rests on the claim that simple tasks have many solutions and demanding tasks have few. If a task had a single solution, every network that solves it would compute the same function.
+    We tested this by comparing representations, and read rising similarity on harder tasks as a sign that the networks had converged on the same function. That step assumes that computing the same function forces a similar representation.
+    A body of work separates the two: the same function can be computed by networks whose representations differ. The clearest source of this is parameter symmetries.
+
+    [Theiss et al. (2026)](https://arxiv.org/abs/2609.39078) make this precise. A *parameter symmetry* is a change of weights that leaves the network's function unchanged. The set of such changes forms a group: permuting hidden units, for example, or for ReLU, scaling a unit's incoming weights by $\alpha > 0$ and its outgoing weights by $1/\alpha$. Theiss et al. show that a broad class of these symmetries act on hidden representations through three primitives: adding, duplicating and scaling neurons. This splits the RSM $H^\top H$ into an *essential* part, fixed by the function, and an *auxiliary* part that can change while the function stays the same, and the room for that change grows with width.
     """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(cnn_params, cnn_reps, jnp, linear_cka, mo, np, plt, rhm_X, rhm_test):
+    def rescale_relu_units(params, sigma, seed=0):
+        """Apply the ReLU positive-scaling symmetry to every conv layer: multiply output
+        channel j by alpha_j = exp(sigma * z_j) and divide the next layer's matching input
+        rows by alpha_j. The network's function is unchanged."""
+        rng = np.random.default_rng(seed)
+        new = [(np.array(W), np.array(b)) for W, b in params]
+        for k in range(len(new) - 1):
+            W, b = new[k]
+            alpha = np.exp(sigma * rng.normal(size=W.shape[1]))
+            new[k] = (W * alpha, b * alpha)
+            W_next, b_next = new[k + 1]
+            # next layer's inputs are (positions merged) x channels, channel index fastest
+            new[k + 1] = (W_next / np.tile(alpha, W_next.shape[0] // len(alpha))[:, None], b_next)
+        return [(jnp.asarray(W), jnp.asarray(b)) for W, b in new]
+
+    _x = jnp.asarray(rhm_X[rhm_test[:4000]])
+    _base = [np.asarray(h) for h in cnn_reps(cnn_params["fully trained"], _x)]
+    _sigmas = np.linspace(0, 2, 9)
+    _cka = np.zeros((len(_sigmas), len(_base)))
+    _max_dlogit = 0.0
+    for _i, _sg in enumerate(_sigmas):
+        _reps = [np.asarray(h) for h in cnn_reps(rescale_relu_units(cnn_params["fully trained"], _sg), _x)]
+        _cka[_i] = [linear_cka(a, b) for a, b in zip(_base, _reps)]
+        _max_dlogit = max(_max_dlogit, float(np.abs(_reps[-1] - _base[-1]).max()))
+
+    _fig, _ax = plt.subplots(figsize=(6.5, 4), constrained_layout=True)
+    _colors = ["#2a78d6", "#eb6834", "#2b2b2b", "#6b6b6b"]
+    _names = ["layer 1 (conv)", "layer 2 (conv)", "layer 3 (conv)", "layer 4 (logits)"]
+    for _k in range(len(_base)):
+        _ax.plot(_sigmas, _cka[:, _k], marker="o", color=_colors[_k], label=_names[_k],
+                 linestyle="--" if _k == len(_base) - 1 else "-")
+    _ax.set(ylim=(0, 1.05), xlabel=r"spread of rescaling factors $\sigma$  ($\alpha_j = e^{\sigma z_j}$)",
+            ylabel="CKA(original, rescaled)", title="Same function, different representation")
+    _ax.grid(True, color="#e4e3df", linewidth=0.8)
+    _ax.set_axisbelow(True)
+    for _side in ("top", "right"):
+        _ax.spines[_side].set_visible(False)
+    _ax.legend(frameon=False)
+
+    mo.vstack([
+        _fig,
+        mo.md(
+            f"Network A from the RHM experiment, with each ReLU unit's incoming weights scaled by $\\alpha_j$ and outgoing weights by $1/\\alpha_j$. "
+            f"The logits never change (largest difference over all $\\sigma$ and 4000 held-out inputs: {_max_dlogit:.1e}), "
+            f"yet linear CKA between the original and rescaled hidden layers falls, because CKA is invariant to rotations and isotropic scaling but not to per-neuron rescaling."
+        ),
+    ])
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ### Disputes:
-    The argument above fundamentally relies on the premise that two identical functions represent information the same. I.e. functionality is not dissociated from representations. There is a relatively large space of works that challenge this premise.
-
-    [Theiss et al. (2026)](https://arxiv.org/abs/2609.39078)
+    This complicates the claim above. Even if a demanding task leaves only one function, that function corresponds to a whole orbit of parameter settings, and points on the orbit can represent the data differently. Theiss et al. point to one way back to uniqueness: if training selects the minimum-norm solution (through weight decay or implicit bias), the auxiliary terms vanish and the RSM is pinned down by the function. The open question is how much of a representation the function fixes, and how much depends on where training lands on the orbit.
     """)
     return
 
@@ -798,6 +893,7 @@ def _(mo):
     ## Citations
 
     - Huh, M., Cheung, B., Wang, T., & Isola, P. (2024). [The Platonic Representation Hypothesis](https://arxiv.org/abs/2405.07987). *ICML 2024*.
+    - Cao, R., & Yamins, D. (2021). [Explanatory models in neuroscience: Part 2 – constraint-based intelligibility](https://arxiv.org/abs/2104.01489). *arXiv:2104.01489*.
     - Zhang, C., Bengio, S., Hardt, M., Recht, B., & Vinyals, O. (2017). [Understanding deep learning requires rethinking generalization](https://arxiv.org/abs/1611.03530). *ICLR 2017*.
     - Cagnetta, F., Petrini, L., Tomasini, U. M., Favero, A., & Wyart, M. (2024). [How Deep Neural Networks Learn Compositional Data: The Random Hierarchy Model](https://arxiv.org/abs/2307.02129). *Physical Review X*, 14, 031001.
     - van Rossem, L., & Saxe, A. M. (2025). [Algorithm Development in Neural Networks: Insights from the Streaming Parity Task](https://arxiv.org/abs/2507.09897). *ICML 2025*.

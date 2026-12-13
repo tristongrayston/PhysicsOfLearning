@@ -1,5 +1,6 @@
 id: hyperparameter-disentangle
-title: Hyperparameter Disentanglement & Edge of Stability
+title: Hyperparameters Decide Which Minima Are Reachable
+# TODO: rewrite summary and goals around the claim "hyperparameters decide which minima are reachable".
 summary: Full-batch gradient descent drives sharpness up to $2/\eta$ and then hovers there — the edge of stability — coupling the learning rate to the loss geometry.
 tags: [course, optimization]
 prerequisites:
@@ -21,8 +22,23 @@ prerequisites:
   - id: deep-linear-networks
     type: soft
     reason: A two-layer linear student is the batch-size test bed.
+  - id: gradient-flow
+    type: hard
+    reason: Small step sizes approximate gradient flow; the edge of stability is where gradient descent leaves it.
+  - id: descent-lemma
+    type: hard
+    reason: The descent lemma gives the classical upper bound on the step size.
+  - id: loss-landscape
+    type: hard
+    reason: The claim is about which minima of the loss landscape are reachable.
+  - id: statistical-mechanics-basics
+    type: soft
+    reason: The physics analogy treats SGD noise as a temperature and uses the Boltzmann distribution.
+  - id: parameter-symmetries
+    type: soft
+    reason: The dispute uses a rescaling symmetry to change sharpness without changing the function.
 content:
-  notebook: ../Core_Concepts/Hyperparameter_Disentangle.py
+  notebook: ../Core_Concepts/Hyperparameters_Decide_Reachable_Minima.py
 goals:
   - Describe progressive sharpening and the edge of stability
 resources:

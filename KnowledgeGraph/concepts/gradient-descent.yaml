@@ -10,5 +10,4 @@ content:
   markdown: content/gradient-descent.md
 goals:
   - Write the update $\theta_{t+1} = \theta_t - \eta \nabla L(\theta_t)$
-  - Explain the gradient-flow (small learning rate) limit
 resources: []

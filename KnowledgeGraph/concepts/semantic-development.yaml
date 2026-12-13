@@ -33,6 +33,9 @@ prerequisites:
   - id: representation-similarity
     type: soft
     reason: Principal angles compare learned and true mode subspaces.
+  - id: loss-landscape
+    type: soft
+    reason: Symmetry breaking happens in parameter space, not in the learned function.
 content:
   notebook: ../Core_Concepts/Networks_Learn_Coarse_Concepts_First.py
 goals:

@@ -80,6 +80,15 @@ if (typeof document !== "undefined") {
   const saveKnown = () => store.set("kg.known", [...known]);
   const softToggle = $("#soft-toggle");
   softToggle.checked = store.get("kg.includeSoft", false);
+  const papersToggle = $("#papers-toggle");
+  papersToggle.checked = store.get("kg.includePapers", false);
+
+  /* ---------- papers: optional outer ring, kept out of plans and concept degrees ---------- */
+  const papers = data.papers || [];
+  const paperEdges = data.paperEdges || [];
+  const paperById = Object.fromEntries(papers.map((p) => [p.id, p]));
+  const paperUsedBy = Object.fromEntries(papers.map((p) => [p.id, []]));
+  for (const e of paperEdges) paperUsedBy[e.source].push(e.target);
 
   let selected = null;
   let planTarget = null;
@@ -103,6 +112,8 @@ if (typeof document !== "undefined") {
   const CORE_R = 110;        // radius of the circle the core concepts sit on
   const SEED_R = 420;        // starting radius for every other concept
   const R_MIN = 290;         // non-core concepts end up at least this far from the centre
+  const PAPER_GAP = 140;     // paper ring sits this far beyond the outermost concept's edge
+  const PAPER_SPACING = 85;  // least arc length per paper on the ring, so labels don't collide
 
   const CORE_D = 48;         // diameter of every core concept
   const MIN_FRAC = 0.5;      // least-connected other concept, as a fraction of CORE_D
@@ -117,9 +128,10 @@ if (typeof document !== "undefined") {
   for (const e of data.edges) { degree[e.source]++; degree[e.target]++; }
   const otherDegrees = data.nodes.filter((n) => !n.core).map((n) => degree[n.id]);
   const dMin = Math.min(...otherDegrees), dMax = Math.max(...otherDegrees);
+  // Papers use the same rule, with their degree = number of concepts they feed (clamped to the range).
   const diameter = (n) => {
     if (n.data("core")) return CORE_D;
-    const t = dMax > dMin ? (n.data("deg") - dMin) / (dMax - dMin) : 1;
+    const t = dMax > dMin ? Math.min(1, Math.max(0, (n.data("deg") - dMin) / (dMax - dMin))) : 1;
     return CORE_D * (MIN_FRAC + (MAX_FRAC - MIN_FRAC) * t);
   };
 
@@ -181,6 +193,7 @@ if (typeof document !== "undefined") {
           "outline-opacity": 0.8,
         },
       },
+      { selector: "node[?paper]", style: { "font-size": 10, "text-max-width": 110 } },
       {
         selector: "edge",
         style: {
@@ -206,6 +219,11 @@ if (typeof document !== "undefined") {
         },
       },
       { selector: "edge[type = 'soft']", style: { "line-style": "dashed", "line-dash-pattern": [4, 4] } },
+      {
+        selector: "edge[?paperEdge]",
+        style: { opacity: 0.25, "line-color": css("--c-paper"), "target-arrow-color": css("--c-paper") },
+      },
+      { selector: ".paper-hidden", style: { display: "none" } },
       { selector: "node.known", style: { "background-opacity": 0.45, "border-width": 1.5, "border-style": "dashed", "border-color": css("--muted") } },
       { selector: "node.match", style: { "border-width": 3, "border-style": "solid", "border-color": css("--highlight") } },
 
@@ -254,6 +272,15 @@ if (typeof document !== "undefined") {
       ...data.edges.map((e, i) => ({
         data: { id: `e${i}`, source: e.source, target: e.target, type: e.type, coreEdge: coreIds.has(e.source) && coreIds.has(e.target) },
       })),
+      ...papers.map((p) => ({
+        data: { id: p.id, label: p.label, group: "paper", deg: paperUsedBy[p.id].length, paper: true },
+        classes: "paper-hidden",
+        grabbable: false,
+      })),
+      ...paperEdges.map((e, i) => ({
+        data: { id: `p${i}`, source: e.source, target: e.target, paperEdge: true },
+        classes: "paper-hidden",
+      })),
     ],
     style: buildStyle(),
     layout: { name: "preset" },
@@ -265,10 +292,21 @@ if (typeof document !== "undefined") {
   });
 
   /* ---------- layout: core concepts in the centre, everything else around them ---------- */
+  const conceptNodes = () => cy.nodes("[!paper]");
+  // Centre of the map: the centroid of the core concepts (the origin if there are none).
+  function graphCentre() {
+    const core = cy.nodes("[?core]");
+    if (core.empty()) return { x: 0, y: 0 };
+    return {
+      x: core.reduce((s, n) => s + n.position("x"), 0) / core.length,
+      y: core.reduce((s, n) => s + n.position("y"), 0) / core.length,
+    };
+  }
+
   function runLayout(done) {
     const byGroupThenId = (a, b) => a.data("group").localeCompare(b.data("group")) || a.id().localeCompare(b.id());
     const core = cy.nodes("[?core]").sort((a, b) => a.id().localeCompare(b.id()));
-    const rest = cy.nodes("[!core]").sort(byGroupThenId);
+    const rest = cy.nodes("[!core][!paper]").sort(byGroupThenId);
     const onCircle = (i, k, r) => k === 1 ? { x: 0, y: 0 }
       : { x: r * Math.cos((2 * Math.PI * i) / k - Math.PI / 2), y: r * Math.sin((2 * Math.PI * i) / k - Math.PI / 2) };
 
@@ -277,7 +315,7 @@ if (typeof document !== "undefined") {
     core.forEach((n, i) => n.position(onCircle(i, core.length, CORE_R)));
     rest.forEach((n, i) => n.position(onCircle(i, rest.length, SEED_R)));
 
-    const layout = cy.layout({
+    const layout = cy.elements().not("[?paper], [?paperEdge]").layout({
       name: "fcose",
       quality: "proof",
       randomize: false,
@@ -297,9 +335,7 @@ if (typeof document !== "undefined") {
     layout.one("layoutstop", () => {
       // Shift every non-core node straight outward by the same amount so the closest one sits at R_MIN.
       // A uniform radial shift never brings two nodes closer, so it can't create overlaps.
-      const c = core.length
-        ? { x: core.reduce((s, n) => s + n.position("x"), 0) / core.length, y: core.reduce((s, n) => s + n.position("y"), 0) / core.length }
-        : { x: 0, y: 0 };
+      const c = graphCentre();
       const radius = (n) => Math.hypot(n.position("x") - c.x, n.position("y") - c.y);
       const minR = rest.length ? Math.min(...rest.map(radius)) : R_MIN;
       const shift = Math.max(0, R_MIN - minR);
@@ -310,10 +346,49 @@ if (typeof document !== "undefined") {
           n.position({ x: c.x + (n.position("x") - c.x) * k, y: c.y + (n.position("y") - c.y) * k });
         }));
       }
-      cy.fit(undefined, 40);
+      applyPapers();
+      cy.fit(cy.elements(":visible"), 40);
       done?.();
     });
     layout.run();
+  }
+
+  /*
+   * Papers sit evenly spaced on one ring outside every concept. Each wants the angle of the
+   * (circular) mean of the concepts it feeds; they keep that order around the ring, and the
+   * ring is rotated to best match those angles, so edges run roughly straight inward.
+   */
+  function placePapers() {
+    const ps = cy.nodes("[?paper]");
+    if (ps.empty()) return;
+    const c = graphCentre();
+    const angle = (n) => Math.atan2(n.position("y") - c.y, n.position("x") - c.x);
+    const outer = Math.max(0, ...conceptNodes().map((n) =>
+      Math.hypot(n.position("x") - c.x, n.position("y") - c.y) + diameter(n) / 2));
+    const R = Math.max(outer + PAPER_GAP, (ps.length * PAPER_SPACING) / (2 * Math.PI));
+
+    const want = ps.map((p) => {
+      let sx = 0, sy = 0;
+      p.outgoers("node").forEach((t) => { const a = angle(t); sx += Math.cos(a); sy += Math.sin(a); });
+      return { node: p, a: Math.atan2(sy, sx) };
+    }).sort((a, b) => a.a - b.a || a.node.id().localeCompare(b.node.id()));
+
+    const step = (2 * Math.PI) / want.length;
+    let ox = 0, oy = 0;
+    want.forEach((w, i) => { ox += Math.cos(w.a - i * step); oy += Math.sin(w.a - i * step); });
+    const offset = Math.atan2(oy, ox);
+    cy.batch(() => want.forEach((w, i) => {
+      const a = offset + i * step;
+      w.node.position({ x: c.x + R * Math.cos(a), y: c.y + R * Math.sin(a) });
+    }));
+  }
+
+  // Show or hide the paper ring to match the checkbox.
+  function applyPapers() {
+    const on = papersToggle.checked;
+    $("#legend-paper").hidden = !on;
+    if (on) placePapers();
+    cy.elements("[?paper], [?paperEdge]").toggleClass("paper-hidden", !on);
   }
 
   /* ---------- Obsidian-style pull: neighbours follow a dragged node on springs ---------- */
@@ -326,7 +401,7 @@ if (typeof document !== "undefined") {
     dragging = true;
     followers.clear();
     const add = (n, weight) => {
-      if (n.same(node) || followers.has(n.id())) return;
+      if (n.same(node) || n.data("paper") || followers.has(n.id())) return;
       followers.set(n.id(), { node: n, anchor: { ...n.position() }, weight, target: { ...n.position() }, v: { x: 0, y: 0 } });
     };
     const near = node.neighborhood().nodes();
@@ -401,7 +476,31 @@ if (typeof document !== "undefined") {
   }
 
   /* ---------- details panel ---------- */
+  function showPaper(id) {
+    const p = paperById[id];
+    selected = id;
+    locked = id;
+    cy.$(":selected").unselect();
+    cy.getElementById(id).select();
+    if (!planTarget) highlight(id);
+
+    const arxiv = /^https?:\/\/(www\.)?arxiv\.org\//i.test(p.url || "");
+    $("#details").innerHTML = `
+      <h2>${esc(p.title)}</h2>
+      <div class="tags"><span class="tag">paper</span></div>
+      <p>${esc(p.authors)}${p.year ? ` (${esc(p.year)})` : ""}</p>
+      <div class="actions">
+        ${p.url ? `<a class="button" href="${esc(p.url)}" target="_blank" rel="noopener">${arxiv ? "Open on arXiv" : "Open paper"}</a>`
+                : `<span class="muted">No link listed yet.</span>`}
+      </div>
+      <h3>Used by</h3>
+      <ul>${paperUsedBy[id].map((cid) => `<li>${conceptLink(cid)}</li>`).join("")}</ul>
+    `;
+    typeset($("#details"));
+  }
+
   function showDetails(id) {
+    if (paperById[id]) return showPaper(id);
     const n = idx.byId[id];
     if (!n) return;
     selected = id;
@@ -529,8 +628,19 @@ if (typeof document !== "undefined") {
     store.set("kg.includeSoft", softToggle.checked);
     if (planTarget) showPlan(planTarget);
   });
+  papersToggle.addEventListener("change", () => {
+    store.set("kg.includePapers", papersToggle.checked);
+    if (!papersToggle.checked && paperById[locked]) {
+      locked = null;
+      selected = null;
+      cy.$(":selected").unselect();
+    }
+    applyPapers();
+    restoreHighlight();
+    cy.animate({ fit: { eles: cy.elements(":visible"), padding: 40 }, duration: 300 });
+  });
   $("#clear-plan").addEventListener("click", clearPlan);
-  $("#fit").addEventListener("click", () => cy.animate({ fit: { padding: 40 }, duration: 250 }));
+  $("#fit").addEventListener("click", () => cy.animate({ fit: { eles: cy.elements(":visible"), padding: 40 }, duration: 250 }));
 
   /* ---------- search ---------- */
   $("#concept-list").innerHTML = data.nodes.map((n) => `<option value="${esc(n.title)}"></option>`).join("");

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient Flow</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=gradient-flow">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="gradient-flow">Gradient Flow</h1>
+<p>Gradient descent takes steps $w_{k+1} = w_k - \eta\, \nabla L(w_k)$. Measure time in units of the step size, $t = k\eta$. As $\eta \to 0$ with $t$ held fixed, the iterates trace out the solution of an ordinary differential equation:</p>
+<p>$$\frac{dw}{dt} = -\nabla L(w).$$</p>
+<p>This is <strong>gradient flow</strong>: gradient descent with infinitely small steps.</p>
+<h2 id="why-it-is-useful">Why it is useful</h2>
+<ul>
+<li><strong>No step size.</strong> The trajectory depends only on $t = k\eta$. While $\eta$ is small, changing it only changes how many steps it takes to cover the same path.</li>
+<li><strong>The loss always decreases.</strong> By the chain rule, $\frac{dL}{dt} = \nabla L \cdot \frac{dw}{dt} = -\lVert \nabla L \rVert^2 \le 0$. There are no oscillations or overshoots.</li>
+<li><strong>Exact results.</strong> ODEs are easier to solve than discrete maps. The exact learning curves of deep linear networks (Saxe et al. 2014) are solutions of gradient flow, and continuous symmetries of the loss give quantities that are exactly conserved along it (Noether's theorem; Kunin et al. 2021).</li>
+</ul>
+<h2 id="when-gradient-descent-departs-from-gradient-flow">When gradient descent departs from gradient flow</h2>
+<p>Each step of gradient descent differs from the flow by an error of order $\eta^2$. Backward error analysis makes this precise: to that order, gradient descent follows the gradient flow of a <em>modified</em> loss, $\tilde L = L + \tfrac{\eta}{4} \lVert \nabla L \rVert^2$, which penalizes regions with large gradients (Barrett &amp; Dherin 2021).</p>
+<p>The approximation holds while $\eta\,\lambda_{\max} \ll 2$, where $\lambda_{\max}$ is the sharpness. At the edge of stability $\eta\,\lambda_{\max} \approx 2$: the iterates oscillate across a valley, while gradient flow would keep sharpening (Cohen et al. 2021). Conservation laws that hold exactly under gradient flow are also broken slightly by finite steps.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Hyperparameters Decide Which Minima Are Reachable</em>: small step sizes approximate gradient flow; the edge of stability is where gradient descent leaves it.</li>
+<li><em>Networks Learn Coarse Concepts First</em>: Saxe et al.'s mode-by-mode solution is for gradient flow.</li>
+<li><em>Solution Biases</em>: conservation laws under gradient flow set rich vs lazy training.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

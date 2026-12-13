@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descent Lemma &amp; β-Smoothness</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=descent-lemma">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="descent-lemma-smoothness">Descent Lemma &amp; β-Smoothness</h1>
+<h2 id="-smoothness">β-smoothness</h2>
+<p>A differentiable loss $L$ is <strong>$\beta$-smooth</strong> (also called $L$-smooth) if its gradient is $\beta$-Lipschitz:</p>
+<p>$$\lVert \nabla L(a) - \nabla L(b) \rVert \le \beta \lVert a - b \rVert \quad \text{for all } a, b.$$</p>
+<p>For a twice-differentiable loss this is the same as saying every eigenvalue of the Hessian lies in $[-\beta, \beta]$ at every point. (Lipschitz continuity and $\beta$-smoothness are introduced in Multivariable Calculus.)</p>
+<h2 id="the-quadratic-upper-bound">The quadratic upper bound</h2>
+<p>If $L$ is $\beta$-smooth, then for any two points $w$ and $v$,</p>
+<p>$$L(v) \le L(w) + \nabla L(w) \cdot (v - w) + \frac{\beta}{2} \lVert v - w \rVert^2.$$</p>
+<p>The right-hand side is the first-order Taylor expansion of $L$ around $w$ plus a quadratic penalty. So around every point, the loss lies below a bowl of curvature $\beta$ that touches it at $w$.</p>
+<p><strong>Proof.</strong> Write $\delta = v - w$ and follow the straight line from $w$ to $v$, $\phi(\tau) = L(w + \tau \delta)$ for $\tau \in [0, 1]$. By the chain rule, $\phi'(\tau) = \nabla L(w + \tau\delta) \cdot \delta$, so by the fundamental theorem of calculus</p>
+<p>$$L(v) - L(w) = \int_0^1 \nabla L(w + \tau\delta) \cdot \delta \, d\tau.$$</p>
+<p>Subtract $\nabla L(w) \cdot \delta = \int_0^1 \nabla L(w) \cdot \delta \, d\tau$ from both sides, then bound the integrand with the Cauchy–Schwarz inequality and the Lipschitz condition:</p>
+<p>$$L(v) - L(w) - \nabla L(w) \cdot \delta = \int_0^1 \big(\nabla L(w + \tau\delta) - \nabla L(w)\big) \cdot \delta \, d\tau \le \int_0^1 \lVert \nabla L(w + \tau\delta) - \nabla L(w) \rVert \, \lVert \delta \rVert \, d\tau \le \int_0^1 \beta \tau \lVert \delta \rVert^2 \, d\tau = \frac{\beta}{2} \lVert \delta \rVert^2.$$</p>
+<p><strong>Through the Hessian.</strong> If $L$ is twice differentiable, Taylor's theorem with remainder gives $L(v) = L(w) + \nabla L(w) \cdot \delta + \tfrac12 \delta^\top H(\xi)\, \delta$ for some point $\xi$ on the segment from $w$ to $v$. Since $\delta^\top H \delta \le \lambda_{\max}(H) \lVert \delta \rVert^2$ and $\lambda_{\max} \le \beta$ everywhere, the same bound follows. This version shows directly that the bound is about the sharpness.</p>
+<h2 id="the-descent-lemma">The descent lemma</h2>
+<p>Apply the quadratic upper bound to one gradient descent step, $v = w_t - \eta\, g$ with $g = \nabla L(w_t)$, so $\delta = -\eta\, g$. Then $\nabla L(w_t) \cdot \delta = -\eta \lVert g \rVert^2$ and $\tfrac{\beta}{2} \lVert \delta \rVert^2 = \tfrac{\beta \eta^2}{2} \lVert g \rVert^2$, giving</p>
+<p>$$L(w_{t+1}) \le L(w_t) - \eta \left(1 - \frac{\beta \eta}{2}\right) \lVert \nabla L(w_t) \rVert^2.$$</p>
+<p>So for any $0 &lt; \eta &lt; 2/\beta$, every step decreases the loss unless the gradient is already zero. The guaranteed decrease is largest at $\eta = 1/\beta$, where it equals $\lVert \nabla L \rVert^2 / (2\beta)$.</p>
+<h2 id="relation-to-sharpness">Relation to sharpness</h2>
+<p>$\beta$ is a <em>global</em> bound on curvature: the sharpness $\lambda_{\max}(w)$ is at most $\beta$ at every $w$. On a quadratic with curvature $\lambda$ the lemma's condition $\eta &lt; 2/\beta$ is exactly the stability condition $\eta &lt; 2/\lambda$. On a general loss it is conservative, because what matters locally is the sharpness where the iterates actually are.</p>
+<p>Neural network losses are not $\beta$-smooth with any useful $\beta$. In practice, full-batch training raises the sharpness until it reaches $2/\eta$ (the edge of stability). There the lemma no longer guarantees descent, and the loss becomes non-monotone, yet it keeps decreasing over longer timescales (Cohen et al. 2021).</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><em>Hyperparameters Decide Which Minima Are Reachable</em>: the descent lemma gives the classical upper bound on the step size, which the edge of stability violates.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

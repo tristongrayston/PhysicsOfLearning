@@ -24,6 +24,9 @@ prerequisites:
   - id: implicit-bias
     type: soft
     reason: The initialization is one source of implicit bias.
+  - id: loss-landscape
+    type: hard
+    reason: The notebook is about regions of parameter space and the solutions they lead to.
 content:
   notebook: ../Core_Concepts/Solution_Biases.py
 goals:

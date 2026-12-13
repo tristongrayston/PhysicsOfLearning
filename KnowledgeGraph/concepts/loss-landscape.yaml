@@ -1,0 +1,20 @@
+id: loss-landscape
+title: Parameter Space, Function Space & the Loss Landscape
+summary: A network is a point in parameter space, it computes a point in function space, and the loss is a surface over parameter space. The map from parameters to functions is many-to-one, so a loss that is convex in function space has saddles, valleys and flat directions in parameter space.
+tags: [ml, math]
+prerequisites:
+  - id: neural-network-basics
+    type: hard
+    reason: The parameters, the function and the loss are those of a neural network.
+  - id: multivariable-calculus
+    type: hard
+    reason: Slopes and curvatures of the landscape are gradients and second derivatives.
+content:
+  markdown: content/loss-landscape.md
+goals:
+  - Distinguish parameter space from function space
+  - Describe minima, saddles, plateaus and flat directions of a loss landscape
+  - Explain why a loss that is convex in function space can be non-convex in parameter space
+resources:
+  - title: Li et al. (2018) — Visualizing the Loss Landscape of Neural Nets
+    url: https://arxiv.org/abs/1712.09913

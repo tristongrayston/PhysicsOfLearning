@@ -27,24 +27,19 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # Scaling Laws
+    ## Loss Is Set by Scale, Not Architectural Detail
 
-    ## Why do we care about neural networks?
-    Neural networks are one tool in a plethora of methods that were made to find patterns from data. People often forget that simpler methods of linear regression, random forests, and markov models are all extremely useful (and oft more robust) in the same domain that neural networks find themselves in. In fact, statisticians have and will continue to achieve novel and insightful findings whilst steering clear of neural networks entirely. Why then has this particular tool captured the attention of the world? What exactly makes it different?
+    [Intro: state the claim; define the macroscopic variables $N$, $D$, $C$; scope it to "within an architecture family"; say we measure population loss, not the train/test gap.]
+    """)
+    return
 
-    ### Generalization
 
-    There's likely more than one reason for this focus, but for the purposes of this deck we can highlight the generalization components of neural networks. What do we mean by generalization?
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Motivation: Many Functions Fit an Easy Problem
 
-    Suppose we have a set of data $D = \{(x_i, y_i)\}_{i=0}^N$ that originated from some unknown distribution $P$. We can define a function $f: X \to Y$, and some metric loss $L: Y \times Y \to \mathbb{R}_{\geq 0}$. Then we can define two terms:
-
-    *Empirical Risk Minimization*: Consider the set of functions $F$. We can define a risk metric $\hat{R}(f) = \frac{1}{N} \sum_{i=0}^N L(f(x_i), y_i)$. The empirical risk minimizing functions are the set of functions $F^e = \{f^* = \argmin_{f \in F} \hat{R}(f^* )\}$.
-
-    *Population Risk Minimization*: We can define another risk metric: $R(f) = \mathbb{E}_{(x, y) \sim P }[L(f(x_i), y)]$. A function that minimizes population loss is the set of functions $\{f^* = \argmin_{f \in F} R(f^*)\}$
-
-    An optimal function is one that minimizes population risk, and a generalizing function is one where the gap between it's empirical risk and population risk is small.
-
-    Now, many functions can do this, or approximately do this, for certain classes of data. For example, if our data is linearly seperable, we can model this with a boundary condition via linear regression.
+    [This demo does not argue the claim. Cut, shrink to one line, or move to another notebook.]
     """)
     return
 
@@ -223,11 +218,11 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    ## Effects on Transformer Generalization via Scaling Model Size and Datasize
+    ## The Empirical Law: Loss Falls as a Power Law in Model Size and Data
 
     Language makes a good test domain for scaling. Text is effectively unlimited, next-token cross-entropy gives one loss that can be measured the same way at every scale, and the task is rich enough that even very large models don't saturate it.
 
-    The results in this section come mainly from Kaplan et al. (2020), *Scaling Laws for Neural Language Models* (Resources, 4). They trained decoder-only Transformers with 768 to 1.5 billion non-embedding parameters on WebText2.
+    The results in this section come mainly from Kaplan et al. (2020), *Scaling Laws for Neural Language Models*. They trained decoder-only Transformers with 768 to 1.5 billion non-embedding parameters on WebText2.
     """)
     return
 
@@ -261,7 +256,6 @@ def _(mo):
 
     1. The difference between embedding parameters and non embedding parameters is mostly a convenience that the authors have to highlight the power law present. It's reasonable to do as the scale of embedding parameters is not strongly related to performance and can be scaled up or down to some degree without meaningfully impacting test loss.
     2. Early stopping is set as we would rather not scale the model to train into the range where we experience diminishing returns. Because the models are modelled with power laws, if we have a limited amount of compute it makes less sense to use this compute to squeeze the last little bit out of learning rather than make stronger / larger models
-    3. The pure power law implies $L \to 0$ as $N \to \infty$, which is impossible because natural language has nonzero entropy. The trend must eventually flatten
     """)
     return
 
@@ -285,6 +279,46 @@ def _(mo):
     return
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Shape Barely Matters
+
+    [Missing, and it is the core evidence: Kaplan et al. (2020) Fig. 5, where loss changes by only a few percent over a ~40× range of aspect ratio at fixed $N$.]
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Compute
+
+    [Add $L(C)$ and the Chinchilla compute-optimal split between $N$ and $D$ (Hoffmann et al. 2022, already in References).]
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ### Testing the Claim: Data Collapse
+
+    [Train MLPs of different width/depth at matched $N$ on one task and plot loss against $N$. If the curves collapse onto one, that is the claim shown directly. Reuse `train_parity` / `DeepMLP`.]
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## So Then What's Happening? A Mental Model
+
+    [Present quantization as one proposed explanation of why loss depends only on scale. For the *ordering* of what is learned, point to `Networks_Learn_Coarse_Concepts_First.py` rather than re-deriving it.]
+    """)
+    return
+
+
 @app.cell
 def _(mo):
     mo.md(r"""
@@ -292,7 +326,7 @@ def _(mo):
 
     The paper above was one of the first papers to launch the development of truly huge models, inspiring GPT-3 and onwards. These are companies that have the budget to consider these scale of models, but what would we see in models that you or I could whip up?
 
-    ## The Quantization Model
+    ### The Quantization Model
 
     In physics, quantization means energy comes only in discrete chunks. Michaud et al. borrow the idea for learning. They argue that the structure of the dataset is that such that certain 'skills' are discrete and learned in order. They call these pieces quanta and state the idea as three hypotheses:
 
@@ -315,7 +349,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ### Power laws
+    ### Experiment: Multi-Task Sparse Parity
 
     [Briefly explain the math/the fitting of power laws here in simple language.]
 
@@ -517,7 +551,9 @@ def _(eval_every, np, plt, sweep, zipf_alpha):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ##
+    ## Where the Law Breaks Down
+
+    [Frame this section as the boundary of the claim: architecture family plays the role of the "substance", and a qualitative change in architecture (too few layers for the function) can move the curve by orders of magnitude, not percent.]
     """)
     return
 
@@ -525,7 +561,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Scaling Width of models Versus Depth
+    ### Scaling Width of Models Versus Depth
 
     - From the result above, we know that neural networks are universal function approximators. Kaplan et al finds that the shape of a model doesn't seem to impact performance all too much. Is that true of just transformers or is that true in general? It might be the case that we see tangible benefits from wide models compared to deep models, or the other way around?
 
@@ -705,27 +741,105 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## What does this all mean?
+    ### The Entropy Floor
 
-    This notebook has highlighted three findings/insights within scaling laws, the first two empirical and the third analytical. These provide some insight for those interested in a theory of deep learning, as each of these findings pinpoint phenomena that further narrow our search over the domain of all possible theories that could explain deep learning.
+    3. The pure power law implies $L \to 0$ as $N \to \infty$, which is impossible because natural language has nonzero entropy. The trend must eventually flatten
+
+    [Other candidates: transformers vs LSTMs (Kaplan et al. 2020); overfitting when $N \gg D$; Broken Neural Scaling Laws (Caballero et al. 2022); data pruning beating power-law scaling (Sorscher et al. 2022); emergence as a metric artifact (Schaeffer, Miranda & Koyejo 2023).]
     """)
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    ## Resources
+    ## Physics Analogies
 
-    1. Arpit et al. 2017, [A Closer Look at Memorization in Deep Networks](https://arxiv.org/abs/1706.05394)
-    2. Augustine 2024, [A Survey on Universal Approximation Theorems](https://arxiv.org/abs/2407.12895)
-    3. Kaplan et al. 2020, [Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)
-    4. Hoffmann et al. 2022, [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)
-    5. Michaud et al. 2023, [The Quantization Model of Neural Scaling](https://arxiv.org/abs/2303.13506)
-    6. Saxe, McClelland and Ganguli 2014, [Exact solutions to the nonlinear dynamics of learning in deep linear neural networks](https://arxiv.org/abs/1312.6120)
-    7. Shalev-Shwartz, Shamir and Shammah 2017, [Failures of Gradient-Based Deep Learning](https://arxiv.org/abs/1703.07950)
-    8. Eldan and Shamir 2016, [The Power of Depth for Feedforward Neural Networks](https://arxiv.org/abs/1512.03965)
-    9. Kunin et al. 2021, [Neural Mechanics: Symmetry and Broken Conservation Laws in Deep Learning Dynamics](https://arxiv.org/abs/2012.04728)
+    ### Lens 1: An Equation of State
+
+    [An equation of state such as $PV = nRT$ predicts a gas's behaviour from a few macroscopic variables, with the material setting only the constants. $L(N, D)$ plays the same role; the architecture family sets $N_c$, $D_c$ and possibly the exponents.]
+
+    ### Lens 2: Universality and Data Collapse
+
+    [Near a critical point, very different systems share the same exponents because only a few properties matter. Connect this to curves from different model shapes collapsing onto one $L(N)$ curve.]
+
+    ### Where the Analogies Stop
+
+    [Equations of state are derived from microscopic theory (statistical mechanics); scaling laws are fits. Depth separation has no clean analogue in a single substance.]
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## What does this all mean?
+
+    This notebook has highlighted three findings/insights within scaling laws, the first two empirical and the third analytical. These provide some insight for those interested in a theory of deep learning, as each of these findings pinpoint phenomena that further narrow our search over the domain of all possible theories that could explain deep learning.
+
+    [Says "three findings"; rewrite around the claim.]
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Connection to Other Ideas
+
+    [Flag: add links to these notebooks.]
+
+    - `Networks_Learn_Coarse_Concepts_First.py`: that notebook is about the *order* in which structure is learned; this one is about *how much* loss remains at a given scale. Quanta ↔ Saxe's singular modes is the bridge.
+    - `Similar_Representations.py`: scale as the driver of convergent representations (platonic representation hypothesis).
+    - `Hyperparameters_Decide_Reachable_Minima.py`: critical batch size and step size as the hyperparameters that do not set the loss.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## Glossary
+    - **Test loss / population loss:** the model's average loss on fresh samples from the data distribution rather than on its training set; when every training step uses fresh samples, as in this notebook's experiments, test loss estimates population loss directly.
+    - **Generalization gap:** the difference between population loss and training loss, $R - \hat R$; the opening OLS/SGD demo plots it.
+    - **Cross-entropy:** the loss $-\log p(\text{correct label})$ averaged over samples; for a language model, the average negative log-probability it assigns to the true next token.
+    - **Power law:** a relation $y \propto x^{-\alpha}$, which appears as a straight line with slope $-\alpha$ on a log-log plot.
+    - **Scaling exponent:** the $\alpha$ in a power law; for example, $\alpha_N \approx 0.076$ says how fast loss falls as the parameter count grows.
+    - **Non-embedding parameters ($N$):** a model's parameter count excluding its token and position embedding matrices; Kaplan et al. use it because it gives cleaner power laws.
+    - **Dataset size ($D$):** the number of training tokens (or samples) the model sees.
+    - **Compute ($C$):** the total floating-point operations used in training, roughly $6ND$ for a transformer.
+    - **Critical batch size ($B_{\text{crit}}$):** the batch size beyond which larger batches give little further reduction in the number of steps needed.
+    - **Early stopping:** ending training when test loss stops improving, rather than training to convergence.
+    - **Macroscopic variable:** a quantity describing a whole system, such as pressure and temperature for a gas or $N$ and $D$ for a model, that predicts its behaviour without reference to microscopic details.
+    - **Equation of state:** a relation among macroscopic variables that holds for a given substance, such as the ideal gas law $PV = nRT$; here, $L(N, D)$ plays this role.
+    - **Universality:** in statistical physics, the finding that very different systems share the same large-scale behaviour (such as critical exponents), because only a few of their properties matter.
+    - **Data collapse:** curves from systems that differ in their details falling onto a single curve once plotted against the right variables; evidence that those variables are all that matter.
+    - **Entropy floor:** the lowest loss any model can reach, set by the randomness of the data itself; for language, the entropy of text keeps loss above zero at any scale.
+    - **Quantum (plural quanta):** in the quantization model, a discrete skill that a network either has or lacks, such as solving one subtask.
+    - **Zipfian distribution:** a power-law distribution over ranked items, $p_k \propto k^{-(\alpha+1)}$, in which a few items are very common and most are rare.
+    - **Sparse parity:** the task of outputting the XOR (sum mod 2) of a fixed small subset of $k$ input bits; in *multi-task* sparse parity, a one-hot control code selects which subset applies.
+    - **Universal approximation:** the theorem that a wide enough network with one hidden layer can approximate any continuous function on a bounded domain to any accuracy.
+    - **Depth separation:** a function that a deeper network represents with few units but a shallower network needs exponentially many units to approximate.
+    - **Radial function:** a function that depends on its input only through its distance from the origin, $f(x) = g(\lVert x \rVert)$.
+    - **Positive homogeneity:** the property $f(cx) = c\,f(x)$ for $c > 0$, which a ReLU network without biases has.
+    - **Ordinary least squares (OLS):** fitting a linear model by minimizing squared error, which has a closed-form solution and needs no iterative training.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    ## References
+    - Arpit et al. (2017). [A closer look at memorization in deep networks](https://arxiv.org/abs/1706.05394). *ICML*.
+    - Augustine (2024). [A survey on universal approximation theorems](https://arxiv.org/abs/2407.12895). arXiv:2407.12895.
+    - Kaplan et al. (2020). [Scaling laws for neural language models](https://arxiv.org/abs/2001.08361). arXiv:2001.08361.
+    - Hoffmann et al. (2022). [Training compute-optimal large language models](https://arxiv.org/abs/2203.15556). *NeurIPS*.
+    - Michaud, Liu, Girit & Tegmark (2023). [The quantization model of neural scaling](https://arxiv.org/abs/2303.13506). *NeurIPS*.
+    - Saxe, McClelland & Ganguli (2014). [Exact solutions to the nonlinear dynamics of learning in deep linear neural networks](https://arxiv.org/abs/1312.6120). *ICLR*.
+    - Shalev-Shwartz, Shamir & Shammah (2017). [Failures of gradient-based deep learning](https://arxiv.org/abs/1703.07950). *ICML*.
+    - Eldan & Shamir (2016). [The power of depth for feedforward neural networks](https://arxiv.org/abs/1512.03965). *COLT*.
+    - Kunin, Sagastuy-Brena, Ganguli, Yamins & Tanaka (2021). [Neural mechanics: Symmetry and broken conservation laws in deep learning dynamics](https://arxiv.org/abs/2012.04728). *ICLR*.
     """)
     return
 

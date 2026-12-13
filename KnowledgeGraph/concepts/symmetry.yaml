@@ -9,6 +9,9 @@ prerequisites:
   - id: multivariable-calculus
     type: hard
     reason: Noether's argument uses gradients and the chain rule along a trajectory.
+  - id: gradient-flow
+    type: soft
+    reason: Noether's theorem for learning is stated along gradient-flow trajectories.
 content:
   markdown: content/symmetry.md
 goals:

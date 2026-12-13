@@ -1,5 +1,6 @@
 id: scaling-laws
-title: Scaling Laws
+title: Loss Is Set by Scale
+# TODO: rewrite summary and goals around the claim "loss is set by scale, not architectural detail".
 summary: Test loss falls as a power law in model size, data and compute. The quantization model explains this via a Zipfian distribution of discrete skills.
 tags: [course, scaling]
 prerequisites:
@@ -25,7 +26,7 @@ prerequisites:
     type: soft
     reason: Structured data with discrete parts underlies the quantization model.
 content:
-  notebook: ../Core_Concepts/Scaling Laws.py
+  notebook: ../Core_Concepts/Loss_Is_Set_By_Scale.py
 goals:
   - Fit a scaling exponent from a loss-vs-parameters sweep
   - Explain the quantization model of neural scaling

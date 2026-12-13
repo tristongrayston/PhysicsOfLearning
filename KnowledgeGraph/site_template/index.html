@@ -15,6 +15,7 @@
     <input id="search" type="search" placeholder="Search concepts or tags…" list="concept-list" autocomplete="off" aria-label="Search concepts">
     <datalist id="concept-list"></datalist>
     <label class="toggle"><input type="checkbox" id="soft-toggle"> include soft prerequisites</label>
+    <label class="toggle"><input type="checkbox" id="papers-toggle"> include papers</label>
     <button id="clear-plan" type="button" hidden>Clear plan</button>
     <button id="fit" type="button" title="Fit graph to view">Fit</button>
   </div>
@@ -30,6 +31,7 @@
       <span><i class="sw sw-physics"></i>physics</span>
       <span><i class="sw sw-ml"></i>ML / optimization</span>
       <span><i class="sw sw-nb"></i>notebook (opens in molab)</span>
+      <span id="legend-paper" hidden><i class="sw sw-paper"></i>paper</span>
       <span><i class="ln ln-hard"></i>required</span>
       <span><i class="ln ln-soft"></i>helpful</span>
     </div>

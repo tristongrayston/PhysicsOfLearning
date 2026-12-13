@@ -12,6 +12,9 @@ prerequisites:
   - id: memorization
     type: soft
     reason: Random-label fitting shows the bias is not a capacity limit.
+  - id: loss-landscape
+    type: soft
+    reason: Many minima of the landscape fit the data equally well.
 content:
   markdown: content/implicit-bias.md
 goals:

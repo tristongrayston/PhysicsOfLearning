@@ -1,4 +1,4 @@
-# Comparing Representations (RSM, CKA, Principal Angles)
+# Tools for Representational Alignment (RSM, CKA, Principal Angles)
 
 A **representation** is the vector of activations a network produces at a layer for each input. Two networks' representations can't be compared neuron by neuron, because neurons can be permuted, rotated or rescaled without changing what is encoded. Similarity measures are built to ignore those transformations.
 
@@ -8,7 +8,7 @@ Stack a layer's activations on $M$ inputs as $H \in \mathbb{R}^{d\times M}$ (neu
 
 $$K = H_c^\top H_c \in \mathbb{R}^{M\times M}$$
 
-records how similar the layer finds every pair of inputs. $K = \sum_j v_j v_j^\top$ is a sum of one rank-one term per neuron, and it is unchanged by rotating or permuting neurons.
+records how similar the layer finds every pair of inputs. $K = \sum_j v_j v_j^\top$ is a sum of one rank-one term per neuron, and it is unchanged by rotating or permuting neurons. $K$ is the (centered) **Gram matrix** of the inputs' representations, i.e. a linear kernel.
 
 ## Linear CKA
 
@@ -16,7 +16,7 @@ records how similar the layer finds every pair of inputs. $K = \sum_j v_j v_j^\t
 
 $$\mathrm{CKA}(A, B) = \frac{\langle K_A, K_B\rangle_F}{\lVert K_A\rVert_F\,\lVert K_B\rVert_F}.$$
 
-It ranges from 0 to 1 and equals 1 when the representations match up to rotation and isotropic scaling. A stricter alternative is to fit a linear map from one layer to the other and score it ($R^2$) on held-out inputs.
+It ranges from 0 to 1 and equals 1 when the representations match up to rotation and isotropic scaling. It is *not* invariant to rescaling individual neurons, which ReLU networks allow without changing their function (see *Parameter Symmetries*), so networks computing the same function can have CKA well below 1. A stricter alternative is to fit a linear map from one layer to the other and score it ($R^2$) on held-out inputs.
 
 ## Principal angles
 

@@ -1,5 +1,5 @@
 id: representation-similarity
-title: Comparing Representations (RSM, CKA, Principal Angles)
+title: Tools for Representational Alignment (RSM, CKA, Principal Angles)
 summary: Tools for comparing what two networks (or a network and the data) represent, built to ignore neuron permutations and rotations. Covers similarity matrices, linear CKA, linear-map fits and principal angles between subspaces.
 tags: [ml, math]
 prerequisites:
@@ -14,6 +14,7 @@ content:
 goals:
   - Build a centered RSM from a layer's activations
   - Compute linear CKA and state what it is invariant to
+  - State what linear CKA is *not* invariant to (per-neuron rescaling)
   - Compute principal angles between two subspaces
 resources:
   - title: Kornblith et al. (2019) — Similarity of Neural Network Representations Revisited

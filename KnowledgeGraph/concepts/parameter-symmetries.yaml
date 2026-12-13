@@ -6,12 +6,15 @@ prerequisites:
   - id: symmetry
     type: hard
     reason: Conserved quantities follow from Noether's theorem.
-  - id: gradient-descent
+  - id: gradient-flow
     type: hard
     reason: Conservation holds exactly under gradient flow.
   - id: neural-network-basics
     type: hard
     reason: The symmetries act on a network's layer weights.
+  - id: loss-landscape
+    type: hard
+    reason: A symmetry exists because the map from parameter space to function space is many-to-one.
 content:
   markdown: content/parameter-symmetries.md
 goals:

@@ -1,0 +1,24 @@
+id: descent-lemma
+title: Descent Lemma & β-Smoothness
+summary: If the loss is $\beta$-smooth (its gradient is $\beta$-Lipschitz), every gradient descent step with $\eta < 2/\beta$ decreases the loss. This is the classical upper bound on the step size, and the guarantee that fails at the edge of stability.
+tags: [optimization, math]
+prerequisites:
+  - id: gradient-descent
+    type: hard
+    reason: The lemma bounds the loss after one gradient descent step.
+  - id: multivariable-calculus
+    type: hard
+    reason: Defines Lipschitz continuity and $\beta$-smoothness; the proof uses the chain rule and a Taylor bound.
+  - id: hessian-curvature
+    type: soft
+    reason: $\beta$ bounds the Hessian's eigenvalues, so it caps the sharpness everywhere.
+content:
+  markdown: content/descent-lemma.md
+goals:
+  - State $\beta$-smoothness and the descent lemma
+  - Prove the quadratic upper bound from the Lipschitz gradient, and again from a bound on the Hessian
+  - Derive the step-size condition $\eta < 2/\beta$ for monotone descent
+  - Explain why the condition is conservative compared with the local condition $\eta < 2/\lambda_{\max}$
+resources:
+  - title: Nesterov (2018) — Lectures on Convex Optimization, Ch. 1–2
+    url: https://doi.org/10.1007/978-3-319-91578-4

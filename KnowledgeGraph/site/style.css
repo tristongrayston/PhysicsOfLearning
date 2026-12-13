@@ -16,6 +16,7 @@
   --c-physics: #b18cff;
   --c-ml: #4fd1a0;
   --c-other: #8b8b95;
+  --c-paper: #c4c4cc;
   --edge: #6b6c75;
   --highlight: #ffd166;
   --known: #3ee07a;      /* tint for edges leaving a concept marked "I know this" */
@@ -98,12 +99,14 @@ body.map .layout {
   backdrop-filter: blur(14px);
 }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend span[hidden] { display: none; }
 .sw { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .sw-core { background: var(--c-course); width: 12px; height: 12px; box-shadow: 0 0 0 3px rgba(255, 138, 92, 0.25), 0 0 10px 2px rgba(255, 138, 92, 0.55); margin: 0 2px; }
 .sw-course { background: var(--c-course); }
 .sw-math { background: var(--c-math); }
 .sw-physics { background: var(--c-physics); }
 .sw-ml { background: var(--c-ml); }
+.sw-paper { background: var(--c-paper); opacity: 0.7; }
 .sw-nb { background: var(--muted); box-shadow: 0 0 0 2px var(--surface-solid), 0 0 0 3.5px var(--muted); margin: 0 2px; }
 .ln { width: 20px; height: 0; display: inline-block; border-top: 2px solid var(--edge); }
 .ln-soft { border-top-style: dashed; }

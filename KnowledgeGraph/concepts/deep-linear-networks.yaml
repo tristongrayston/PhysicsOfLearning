@@ -6,7 +6,7 @@ prerequisites:
   - id: eigendecomposition-svd
     type: hard
     reason: Learning decouples along the singular modes of $\Sigma^{yx}$.
-  - id: gradient-descent
+  - id: gradient-flow
     type: hard
     reason: The exact solution is for gradient flow.
   - id: neural-network-basics
