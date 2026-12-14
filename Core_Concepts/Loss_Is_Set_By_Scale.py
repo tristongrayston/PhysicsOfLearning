@@ -30,17 +30,15 @@ def _(mo):
     mo.md(r"""
     ## Loss Is Set by Scale, Not Architectural Detail
 
-    A gas has trillions of molecules, yet three numbers, pressure, volume and temperature, predict how it behaves. This notebook argues that trained neural networks have a similar small set of **macroscopic variables**:
+    A gas has trillions of molecules, yet three numbers, pressure, volume and temperature, predict how it behaves. This notebook argues that trained neural networks have a similar small set of macroscopic variables. Specifically, we're referring to:
 
     - $N$, the number of parameters;
     - $D$, the amount of training data;
     - $C$, the compute spent on training (for transformers, roughly $C \approx 6ND$ floating-point operations).
 
-    **The claim.** Within one architecture family (say, transformers), the loss a well-trained model reaches is set almost entirely by $N$, $D$ and $C$, and falls as a power law in each. The details of the architecture, such as depth versus width, number of attention heads or layer shapes, change it only by a few percent.
+    The claim is that within one architecture family (say, transformers), the loss a well-trained model reaches is set almost entirely by $N$, $D$ and $C$, and falls as a power law in each. The details of the architecture, such as depth versus width, number of attention heads or layer shapes, change it only by a few percent.
 
-    Two scoping notes. First, "loss" here is the **population loss**, the loss on fresh data from the same distribution (see *Generalization*). We are asking how good the model is, not how big the train/test gap is. Second, the claim holds within a family and away from extremes. *Where the Law Breaks Down* shows how a qualitative change of architecture can move the curve by far more than a few percent.
-
-    The notebook runs as follows: the empirical laws (Kaplan et al. 2020; Hoffmann et al. 2022), a small test of the claim on our own networks, one proposed explanation (the quantization model), and the limits of the claim.
+    Two scoping notes. First, "loss" here is the population loss, the loss on fresh data from the same distribution (see *Generalization*). Second, the claim holds within a family and away from extremes. We then later show how a qualitative change of architecture can move the curve by far more than a few percent.
     """)
     return
 
@@ -398,7 +396,16 @@ def _(mo):
 
 
 @app.cell(hide_code=True)
-def _(jax, make_parity_tasks, mo, np, run_collapse, train_shaped, width_for_params, zipf_probs):
+def _(
+    jax,
+    make_parity_tasks,
+    mo,
+    np,
+    run_collapse,
+    train_shaped,
+    width_for_params,
+    zipf_probs,
+):
     mo.stop(not run_collapse.value, mo.md("*Press the button to train the shape sweep.*"))
 
     _n_tasks, _n_bits, _k, _alpha = 100, 50, 3, 0.4
@@ -904,11 +911,11 @@ def _(mo):
     mo.md(r"""
     ## Physics Analogies
 
-    ### Lens 1: An Equation of State
+    ### An Equation of State
 
     The ideal gas law $PV = nRT$ predicts a gas's behaviour from a few macroscopic variables, without tracking a single molecule. Different gases differ only in small corrections. $L(N, D)$ is the same kind of statement: it predicts a model's loss from its size and data without reference to its individual weights or the details of its shape. The architecture family plays the role of the substance. It sets the constants $N_c$ and $D_c$, and possibly the exponents, the way each gas has its own corrections to the ideal law.
 
-    ### Lens 2: Universality and Data Collapse
+    ### Universality and Data Collapse
 
     Near a critical point, systems as different as a magnet and a fluid share the same critical exponents, because only a few properties (dimension, symmetry) matter at large scales (see *Phase Transitions & Landau Theory*). Physicists test universality with a **data collapse**: plot measurements from different systems against the right rescaled variables and check that they fall on one curve. Kaplan et al.'s shape experiment, and our MLP sweep above, are data collapses. Models of different shapes fall onto a single $L(N)$ curve, which suggests that $N$ is the variable that matters and the shape is an irrelevant detail. The power-law form itself, with no characteristic scale, is also the hallmark of systems near criticality.
 
