@@ -23,7 +23,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     Given this, could you draw the rest of the image? If you have a particular lack of talent in drawing, could you at least imagine the other half? Odds are, you could both imagine the rest of the snowman and do so instantly. More than that, you could likely understand that it was about a snowman, and that snowmen are made of snow and sticks and rocks. Maybe you can remember the first time you built a snowman!
@@ -320,7 +320,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Question 1: are stored patterns stable?** Suppose the network sits exactly at stored pattern $x^{\nu}$. The local field on neuron $i$ is
@@ -339,7 +339,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     **Question 2: does the network always settle?** Define the energy of a state as
@@ -362,7 +362,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The energy is bounded below, $E \ge -\frac{1}{2}\sum_{i \neq j} \lvert W_{ij} \rvert$, and there are only $2^N$ states, so it cannot keep decreasing forever. The dynamics must stop at a state where no single flip lowers the energy: a **local minimum** of $E$, also called an **attractor**. Question 1 showed that the stored patterns are fixed points, so they are among these minima, and a corrupted pattern close enough to one of them rolls downhill into it. This is the same energy as the Ising model's, with learned couplings $W_{ij}$ in place of a uniform $J$.

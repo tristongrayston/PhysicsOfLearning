@@ -16,7 +16,7 @@ __generated_with = "0.25.2"
 app = marimo.App()
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import marimo as mo
     import jax
@@ -350,7 +350,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     run_world = mo.ui.run_button(label="Run task sweep (about a minute on CPU)")
     run_world

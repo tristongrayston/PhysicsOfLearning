@@ -15,14 +15,14 @@ __generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import marimo as mo
 
     return (mo,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import jax
     jax.config.update("jax_enable_x64", True)   # immediately after importing jax
@@ -78,7 +78,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jax, jnp, nnx):
     class nn(nnx.Module):
         '''
@@ -125,7 +125,7 @@ def _(jax, jnp, nnx):
     return loss_fn, nn
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jax, jnp, nn, nnx):
     # Build a dataset
     k_teacher, k_train, k_test, k_student = jax.random.split(jax.random.PRNGKey(0), 4)
@@ -162,7 +162,7 @@ def _(jax, jnp, nn, nnx):
     return X_test, X_train, Y_test, Y_train, input_dims, k_student
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(input_dims, jax, jnp, k_student, loss_fn, nn, nnx):
     h_dims = 50
 
@@ -197,7 +197,7 @@ def _(input_dims, jax, jnp, k_student, loss_fn, nn, nnx):
     return (run,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(X_test, X_train, Y_test, Y_train, jnp, run):
     n_steps = 50000
     lr0 = 5e-3
@@ -212,7 +212,7 @@ def _(X_test, X_train, Y_test, Y_train, jnp, run):
     return alphas, res
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(alphas, plt, res):
     _fig, _ax = plt.subplots(1, 3, figsize=(10, 4))
     _ax[0].semilogx(alphas, [r["train"] for r in res], "o-", label="end of training")
@@ -274,7 +274,7 @@ def _(mo):
     return (aniso_switch,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jax, jnp, np):
     sa_d, sa_h, sa_n = 20, 100, 200
     _kx, _kb, _kW, _ka = jax.random.split(jax.random.PRNGKey(1), 4)
@@ -336,7 +336,7 @@ def _(jax, jnp, np):
     return sa_X_aniso, sa_X_white, sa_train
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(aniso_switch, np, plt, sa_X_aniso, sa_X_white, sa_train):
     _X = sa_X_aniso if aniso_switch.value else sa_X_white
     _runs = {r"small init ($\sigma=10^{-3}$)": sa_train(1e-3, _X),
@@ -403,7 +403,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(np):
     crit_sb2 = 0.05
     _z, _wq = np.polynomial.hermite_e.hermegauss(101)  # nodes/weights for E over N(0, 1)
@@ -432,7 +432,7 @@ def _(np):
     return crit_chi1, crit_sb2, crit_sw2_c
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(crit_chi1, crit_sb2, crit_sw2_c, jax, jnp, np, plt):
     _N, _L = 1000, 60
 

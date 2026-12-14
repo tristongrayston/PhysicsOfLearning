@@ -17,7 +17,7 @@ __generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import marimo as mo
     from pathlib import Path
@@ -215,7 +215,7 @@ def _(X, history, np, ols_acc, ols_b, ols_w, plt, step, y):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     So if many functions can achieve some generalization properties, what is so special about neural networks? Among a few things, we can point at their expressivity as universal function approximators$^1$. While an existance proof exist that neural networks can approximate true functions over domains in the infinite parameter limit, we don't know how this happens in practice. An approach, then, is to look at functions that appear to have generalized and connect them via some patterns. How might parameters scale with generalization capabilities? What about the amount of data? Does it matter if the data is fed into the model in some batch or is that an independant factor to performance? We briefly cover that in this notebook.
@@ -226,7 +226,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ## The Empirical Law: Loss Falls as a Power Law in Model Size and Data
@@ -238,7 +238,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### Scaling N
@@ -271,7 +271,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(Path, mo):
     mo.vstack([
         mo.md("### Loss vs. $N$ and $D$ (Kaplan et al. 2020)"),
@@ -339,7 +339,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jax, jnp, nnx, optax, sample_parity_batch):
     class ShapedMLP(nnx.Module):
         """ReLU MLP with 2 output logits; hidden=(w,) has one hidden layer, (w, w) two, and so on."""
@@ -390,14 +390,14 @@ def _(jax, jnp, nnx, optax, sample_parity_batch):
     return train_shaped, width_for_params
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     run_collapse = mo.ui.run_button(label="Run shape sweep (15 models, ~4 min on CPU)")
     run_collapse
     return (run_collapse,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jax, make_parity_tasks, mo, np, run_collapse, train_shaped, width_for_params, zipf_probs):
     mo.stop(not run_collapse.value, mo.md("*Press the button to train the shape sweep.*"))
 
@@ -415,7 +415,7 @@ def _(jax, make_parity_tasks, mo, np, run_collapse, train_shaped, width_for_para
     return (collapse_sweep,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(collapse_sweep, np, plt):
     _fig, _ax = plt.subplots(figsize=(7, 4.5))
     for _depth, _color, _marker in ((1, "tab:blue", "o"), (2, "tab:green", "s"), (3, "tab:red", "^")):
@@ -456,7 +456,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     ### How does this compare to normal neural mechanics?
@@ -511,7 +511,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(Path, mo):
     mo.vstack([
         mo.md("### The Quantization Model of Neural Scaling (Michaud et al. 2023)"),
@@ -532,7 +532,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import jax
     import jax.numpy as jnp
@@ -573,7 +573,7 @@ def _():
     )
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jax, jnp, nnx, optax, sample_parity_batch):
     class ParityMLP(nnx.Module):
         def __init__(self, d_in, width, rngs):
@@ -622,14 +622,14 @@ def _(jax, jnp, nnx, optax, sample_parity_batch):
     return (train_parity,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     run_parity = mo.ui.run_button(label="Run width sweep (a few minutes on CPU)")
     run_parity
     return (run_parity,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jax, make_parity_tasks, mo, np, run_parity, train_parity, zipf_probs):
     mo.stop(not run_parity.value, mo.md("*Press the button to train the sweep.*"))
 
@@ -655,7 +655,7 @@ def _(jax, make_parity_tasks, mo, np, run_parity, train_parity, zipf_probs):
     return eval_every, sweep, zipf_alpha
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(eval_every, np, plt, sweep, zipf_alpha):
     _fig, (_ax1, _ax2, _ax3) = plt.subplots(1, 3, figsize=(16, 4.5))
 
@@ -738,7 +738,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jax, jnp, nnx, optax):
     def _spread_bias(key, shape, dtype=jnp.float32):
         return jax.random.uniform(key, shape, dtype, -1.0, 1.0)
@@ -798,7 +798,7 @@ def _(jax, jnp, nnx, optax):
     return (train_radial,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     depth_d = mo.ui.dropdown(options={"2": 2, "4": 4, "8": 8, "16": 16}, value="16", label="input dim $d$")
     depth_freq = mo.ui.dropdown(options={"1": 1.0, "2": 2.0, "3": 3.0}, value="2", label="oscillations")
@@ -807,7 +807,7 @@ def _(mo):
     return depth_d, depth_freq, run_depth
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(depth_d, depth_freq, mo, np, run_depth, train_radial):
     mo.stop(not run_depth.value, mo.md("*Pick $d$ and press the button to train.*"))
 
@@ -826,7 +826,7 @@ def _(depth_d, depth_freq, mo, np, run_depth, train_radial):
     return depth_eval_every, depth_sweep
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(depth_d, depth_eval_every, depth_freq, depth_sweep, np, plt):
     _fig, (_ax1, _ax2, _ax3) = plt.subplots(1, 3, figsize=(16, 4.5))
     _deep = [r for r in depth_sweep if r["kind"] == "3-layer"]

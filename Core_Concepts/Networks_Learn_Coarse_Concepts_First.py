@@ -18,7 +18,7 @@ __generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _():
     import marimo as mo
     import jax 
@@ -40,7 +40,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
     The statistics of an arbitrary data system isn't easy to parse, so instead we opt for a more specific structure.
@@ -50,7 +50,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jnp):
     import random as rnd 
     import networkx as nx
@@ -97,7 +97,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jnp, leaves, n_nodes, np, plt):
     # Obtaining our dataset
     X = jnp.eye(8) # The 8x8 identity matrix
@@ -125,7 +125,7 @@ def _(jnp, leaves, n_nodes, np, plt):
     return X, Y
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(X, Y, jnp):
     sum_yx = jnp.dot(jnp.transpose(Y), X)
     U, S, Vh = jnp.linalg.svd(sum_yx, full_matrices=False)
@@ -133,7 +133,7 @@ def _(X, Y, jnp):
     return S, U, Vh, adj_mat_Y
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(S, Vh, adj_mat_Y, jnp, plt):
     fig1, ax1 = plt.subplots(1, 3, gridspec_kw={'wspace': 0.8})
 
@@ -164,7 +164,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jax):
     from flax import nnx
     import optax
@@ -181,7 +181,7 @@ def _(jax):
     return nn, nnx, optax
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(jnp, nnx):
     @nnx.jit 
     def train_step(model, optimizer, X, Y):
@@ -194,7 +194,7 @@ def _(jnp, nnx):
     return (train_step,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(S, Y, np):
     learning_rate = 0.2
     tau = 1/learning_rate*len(Y)
@@ -214,7 +214,7 @@ def _(S, Y, np):
     return (learning_rate,)
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(X, Y, jnp, learning_rate, nn, nnx, np, optax, plt, train_step):
     def run_training(model, optimizer, X, Y, steps=1000):
         losses, alphas, V_in, U_out = [], [], [], []
@@ -240,7 +240,7 @@ def _(X, Y, jnp, learning_rate, nn, nnx, np, optax, plt, train_step):
     return Uout_hist, Vin_hist, alpha_hist
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     get_alpha_step, set_alpha_step = mo.state(1)
     alpha_playing = mo.ui.switch(label="Play")
@@ -258,13 +258,13 @@ def _(mo):
     )
 
 
-@app.cell(disabled=True)
+@app.cell(disabled=True, hide_code=True)
 def _(alpha_playing, alpha_step, alpha_timer, mo):
     mo.hstack([alpha_playing, alpha_step, alpha_timer], align="center", widths=[0, 1, 0])
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(
     S,
     alpha_hist,
@@ -292,7 +292,7 @@ def _(
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(S, U, Uout_hist, Vh, Vin_hist, np):
     from scipy.linalg import subspace_angles
 
@@ -318,7 +318,7 @@ def _(S, U, Uout_hist, Vh, Vin_hist, np):
     return V_data_rows, ang_V, blocks
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo):
     get_rot_step, set_rot_step = mo.state(1)
     rot_playing = mo.ui.switch(label="Play")
@@ -328,13 +328,13 @@ def _(mo):
     return get_rot_step, rot_playing, rot_step, rot_timer, set_rot_step
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo, rot_playing, rot_step, rot_timer):
     mo.hstack([rot_playing, rot_step, rot_timer], align="center", widths=[0, 1, 0])
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(mo, rot_playing, rot_timer, set_rot_step):
     rot_timer
     mo.stop(not rot_playing.value)
@@ -343,7 +343,7 @@ def _(mo, rot_playing, rot_timer, set_rot_step):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(V_data_rows, Vin_hist, ang_V, blocks, get_rot_step, np, plt):
     plt.close("all")
     _t = get_rot_step()
@@ -365,7 +365,7 @@ def _(V_data_rows, Vin_hist, ang_V, blocks, get_rot_step, np, plt):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(alpha_hist, jnp, plt):
     x_1 = jnp.arange(len(alpha_hist[0]))
 
@@ -464,7 +464,7 @@ def _(mo):
     return
 
 
-@app.cell
+@app.cell(hide_code=True)
 def _(S, X, Y, jax, jnp, learning_rate, np, plt):
     _P = X.shape[0]
     _S = np.asarray(S)
