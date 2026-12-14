@@ -7,7 +7,7 @@ app = marimo.App(width="full")
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    This is a blogpost about hopfield networks. Created by John Hopfield, shared winner of the Physics nobel prize for the creation of this model and inspiring the subsequent Boltzmann machines. This blog post is about motivating and explaining the algorithm that is attributed to taking us out of an AI winter.
+    This is a blog post about Hopfield networks. John Hopfield introduced the model in 1982, and in 2024 he shared the Nobel Prize in Physics with Geoffrey Hinton, whose Boltzmann machine builds on it ([Hopfield network, Wikipedia](https://en.wikipedia.org/wiki/Hopfield_network)). Hopfield's paper is widely credited with reviving interest in neural networks in the early 1980s, after the first [AI winter](https://en.wikipedia.org/wiki/AI_winter) of the 1970s. This post motivates and explains the algorithm.
 
     # Motivation
 
@@ -18,14 +18,15 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
-    mo.image(src="Week2_3/public/half_snowman.png", width=400)
+    from pathlib import Path as _Path
+    mo.image(src=str((mo.notebook_dir() or _Path(".")) / "public" / "half_snowman.png"), width=400)
     return
 
 
 @app.cell
 def _(mo):
     mo.md(r"""
-    Given this, could you draw the rest of the image? If you have a particular lack of talent in drawing, could you atleast imagine the other half? Odds are, you could both imagine the rest of the snowman and do so instantly. More than that, you could likely understand that it was about a snowman, and that snowmen are made of snow and sticks and rocks. Maybe you can remember the first time you built a snowman!
+    Given this, could you draw the rest of the image? If you have a particular lack of talent in drawing, could you at least imagine the other half? Odds are, you could both imagine the rest of the snowman and do so instantly. More than that, you could likely understand that it was about a snowman, and that snowmen are made of snow and sticks and rocks. Maybe you can remember the first time you built a snowman!
 
     This process is called associative memory, the recollection of a whole set of facts or features of a given artifact given some subset of those facts.
 
@@ -39,7 +40,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Take any piece of data you like. Noting that no matter what that data is. We can recognize that information as a binary string, but it will be mathematically convenient for us to view these states as -1 and 1.
+    Take any piece of data you like. Whatever it is, we can write it as a binary string, and it will be mathematically convenient to write the two values as $-1$ and $+1$ instead of $0$ and $1$.
 
     Something like:
 
@@ -49,7 +50,7 @@ def _(mo):
 
     So we have a string that is n digits long that we would like to memorize. Let's call this string $x^{p}$, or an idealized pattern of x, where $p \in [1, P]$.
 
-    For the sake of example (and for reasons we'll build up to later) let $n = 30$ and let $P = 3$. We also assume that the patterns of p are pulled i.i.d. from Bern($\frac{1}{2}$).
+    For the sake of example (and for reasons we'll build up to later) let $n = 30$ and let $P = 3$. We also assume every entry of every pattern is independently $+1$ or $-1$ with probability $\frac{1}{2}$ each.
     """)
     return
 
@@ -127,7 +128,7 @@ def _(bits, np, vertices):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    To be clear, the first photo is our hopfield network after it's just been initialized. It is a graph with 30 vertices; each vertex can take the value of -1 or 1. We want to use this graph to model associative memory, storing the three ideal states (to the right of the first image) in such a way that they would be recoverable if some subset of these states were recieved. Well how do we do that?
+    To be clear, the first photo is our hopfield network after it's just been initialized. It is a graph with 30 vertices; each vertex can take the value of -1 or 1. We want to use this graph to model associative memory, storing the three ideal states (to the right of the first image) in such a way that they would be recoverable if only part of one of them were received. Well how do we do that?
 
     Right now, all of the weights are zero'd out, meaning we have no information whatsoever capturing the relationship of the vertices. Ideally we'd want to embed something that tells us 'okay, these two vertices are related: when vertex i is 1, vertex j is probably 1 as well.' To use fun neuroscience phrases, "Neurons that fire together, wire together!"
 
@@ -135,9 +136,9 @@ def _(mo):
 
     $$W_{ij} = \sum_{x^p}x^p_ix^p_j$$
 
-    with $W_ii$ = 0 for all i.
+    with $W_{ii} = 0$ for all $i$.
 
-    In english, we're modelling the weights (edges) between any two given vertices i and j to be the multiplication of the aforementioned vertices across all states. If the two vertices are mostly congruent for all p, the weight between them will be positive indicating that if one fires (i.e. value 1) the other is likely to fire as well. On the flip size, if the two vertices disagree with each other, the weight will be negative, indicating a negative relationship.
+    In english, we're modelling the weights (edges) between any two given vertices i and j to be the multiplication of the aforementioned vertices across all states. If the two vertices are mostly congruent for all p, the weight between them will be positive indicating that if one fires (i.e. value 1) the other is likely to fire as well. On the flip side, if the two vertices disagree with each other, the weight will be negative, indicating a negative relationship.
 
     So a fully realized hopfield network would look like this
     """)
@@ -158,7 +159,7 @@ def _(np):
                 "fx": float(cx + radius * np.cos(a)),
                 "fy": float(cy + radius * np.sin(a)),
                 "size": 17 if i == focus else 11,   # focus shown by radius, not colour
-                "color": "#2563eb" if state[i] else "#ffffff",
+                "color": "#2563eb" if state[i] > 0 else "#ffffff",
                 "data": {"state": int(state[i])},
             }
             for i, a in enumerate(ang)
@@ -224,18 +225,18 @@ def _(mo):
     x_i \leftarrow
     \begin{cases}
     1 & \text{if } \sum_{j \neq i} W_{ij}x_j \geq 0 \\
-    0 & \text{otherwise}
+    -1 & \text{otherwise}
     \end{cases}
     $$
 
-    This updates each of the vertices in accordance to all the other vertices, either activating them or deactivating them depending on the surrounding neurons. So you can imagine, within some [hamming distance](https://en.wikipedia.org/wiki/Hamming_distance), the correct surrounding neurons should be able to recover these states.
+    In words, $x_i \leftarrow \operatorname{sgn}(h_i)$, where $h_i = \sum_{j \neq i} W_{ij} x_j$ is the *local field* on neuron $i$. Each vertex follows the weighted vote of all the others: it switches on ($+1$) or off ($-1$) depending on its neighbours. So you can imagine, within some [hamming distance](https://en.wikipedia.org/wiki/Hamming_distance), the correct surrounding neurons should be able to recover these states.
 
     We do this update for every neuron until we've fallen to our idealized states or memories.
 
-    See the graph for an example
+    The graph below starts from the first stored pattern with 8 of its 30 bits flipped and runs this update one neuron at a time (the enlarged node is the one being updated).
 
     ---
-    * In the paper, the update equation is actually $\sum_{j \neq i} W_{ij}x_j \geq u_i$, where $u_i$ is a fixed threshold meant to model the neurons own output threshold. We state that it's equal to 0 for convenience.
+    * In the paper, the update equation is actually $\sum_{j \neq i} W_{ij}x_j \geq u_i$, where $u_i$ is a fixed threshold meant to model the neuron's own firing threshold. We state that it's equal to 0 for convenience.
     """)
     return
 
@@ -250,8 +251,8 @@ def _(np, rng):
             curr_bs = bit_string.copy()
 
             for i in rng.permutation(range(bit_string.size)):
-                val = np.maximum(0, np.sign(np.dot(bit_string, edges[i])))
-                bit_string[i] = val
+                # x_i <- sgn(h_i), with ties going to +1 (W_ii = 0, so neuron i does not vote for itself)
+                bit_string[i] = 1 if np.dot(bit_string, edges[i]) >= 0 else -1
 
                 history.append({"state": bit_string.copy(), "neuron": int(i)})
 
@@ -264,10 +265,10 @@ def _(np, rng):
 
 
 @app.cell(hide_code=True)
-def _(hopfield_vertices_update, np, rng, updated_edges, vertices):
-    rng_1 = np.random.default_rng(seed=4)
-    corrupted = rng.integers(0, 2, size=vertices)
-    corrupted = 2*corrupted - 1
+def _(bits, hopfield_vertices_update, rng, updated_edges, vertices):
+    # Start from stored pattern 0 with 8 of its bits flipped
+    corrupted = bits[0].copy()
+    corrupted[rng.choice(vertices, size=8, replace=False)] *= -1
     bit, history = hopfield_vertices_update(updated_edges, corrupted)
     return corrupted, history
 
@@ -313,8 +314,8 @@ def _(mo):
 
     To calculate why these models work, we want to calculate two things.
 
-    1. What is the predicted local movement for a given neuron i (i.e. will it return to $s^p_i$)?
-    2. Does the global movement of the network, and will it return to the ideal states?
+    1. **Locally:** if the network sits at a stored pattern, does each neuron stay put?
+    2. **Globally:** from any starting state, does the network settle down, and does it settle into a stored pattern?
     """)
     return
 
@@ -322,23 +323,18 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    To answer 1, we want to look at the local energy field around $x_i$ when we're at a particular memory. In other words, are the idealized memories that we've created stable points within our network? To check this, we look at our local field around any given neuron $h_i$. This should give us some value corresponding to the movement of $x_i$. So, supposing we're at a given pattern $x^{'}$, what is our movement of vertex i? Well it's the following:
+    **Question 1: are stored patterns stable?** Suppose the network sits exactly at stored pattern $x^{\nu}$. The local field on neuron $i$ is
 
-    $$h_i = \sum_{i\neq j}W_{ij}x_j^{s'} = \sum_j(\sum_{s}x_i^sx_j^s))x_j^{s'} = \sum_{s}x_i^s\sum_jx_j^sx_j^{s'}$$
+    $$h_i = \sum_{j \neq i} W_{ij} x^\nu_j = \sum_{j \neq i} \sum_{\mu} x^\mu_i x^\mu_j x^\nu_j = \sum_{\mu} x^\mu_i \sum_{j \neq i} x^\mu_j x^\nu_j .$$
 
-    We simplify by calculating the expected movement around $h_i$. So
-    $$E[h_i] = E[\sum_{s}x_i^s\sum_jx_j^sx_j^{s'}] = \sum_{s}x_i^sE[\sum_jx_j^sx_j^{s'}]$$
+    Split the sum over patterns into the term $\mu = \nu$ and the rest. When $\mu = \nu$, every product $x^\nu_j x^\nu_j = 1$, so the inner sum is exactly $N - 1$. When $\mu \neq \nu$, the patterns are independent, so each product $x^\mu_j x^\nu_j$ is $\pm 1$ with equal probability$^1$:
 
-    Using the independence of our patterns, we note that on average the values for the vertex $x_i$ is indistinguishable from random noise$^1$ and thereforethe expected sum between them is 0 unless $s = s^{'}$. In which case the expected sum will be $\frac{N}{2}$. This simplifies this whole term into:
+    $$h_i = \underbrace{(N-1)\, x^\nu_i}_{\text{signal}} \; + \; \underbrace{\sum_{\mu \neq \nu} x^\mu_i \sum_{j \neq i} x^\mu_j x^\nu_j}_{\text{crosstalk}} .$$
 
-    $$h_i = \sum_{s}x_i^sE[\sum_jx_j^sx_j^{s'}] \approx x_i^{s'} \frac{N}{2}$$
-
-    So given this, we've shown that for any particular neuron i, if the rest of our states are centered around a pattern, then i will collapse to that pattern$^{2}$. This creates a situation where if all of your neurons are in a particular pattern, the neurons will no longer update.
-
+    The signal has the same sign as $x^\nu_i$ and size $N - 1$. The crosstalk is a sum of $(P-1)(N-1)$ random $\pm 1$ terms, so it has mean $0$ and typical size $\sqrt{(P-1)(N-1)}$. The update $x_i \leftarrow \operatorname{sgn}(h_i)$ therefore leaves neuron $i$ where it is unless the crosstalk happens to outweigh the signal. Here $N = 30$ and $P = 3$, so the signal is $29$ against a typical crosstalk of $\sqrt{58} \approx 7.6$: each stored pattern is, with high probability, a fixed point of the dynamics. Since the crosstalk grows like $\sqrt{PN}$ and the signal like $N$, errors only become common once $P$ is a sizeable fraction of $N$. That is the storage capacity, measured below.
 
     ---
-    1. This assumption is a mathematical convenience that breaks down on significant overlap between the stored patterns. Some papers future do look into softening this assumption and thereby creating new bounds on the number of memories you could have.
-    2. $h_2$ is equivalent to the update rule, in the derivation above it is given that we're at a specific pattern but that's not nessessarily the case when evaluating for $h_i$.
+    1. This independence is what makes the calculation easy. Real data has correlated patterns, which raise the crosstalk and lower the capacity.
     """)
     return
 
@@ -346,35 +342,22 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    To answer question 2, we see the following:
+    **Question 2: does the network always settle?** Define the energy of a state as
 
-    We set the energy function of our hopfield network to the following:
+    $$E(x) = -\frac{1}{2}\sum_{i}\sum_{j \neq i} W_{ij}\, x_i x_j .$$
 
-    $$E = -\frac{1}{2}\sum_{i}\sum_{j \neq i} W_{ij}x_ix_j$$
+    Update one neuron $i$ from $x_i$ to $x_i' = \operatorname{sgn}(h_i)$. Only the terms containing $x_i$ change. Because $W$ is symmetric ($W_{ij} = W_{ji}$), $x_i$ appears twice in the double sum, as $W_{ij} x_i x_j$ and as $W_{ji} x_j x_i$, so the part of $E$ that depends on $x_i$ is $-x_i \sum_{j \neq i} W_{ij} x_j = -x_i h_i$. The change in energy is therefore
 
-    By symmetry of the weights (i.e. $W_{ij} = W_{ji}$, we can see that $W_{ij}v_iv_j = W_{ji}v_jv_i$, therefore we can simplify the expression above.
+    $$\Delta E = E(\text{new}) - E(\text{old}) = -(x_i' - x_i)\, h_i .$$
 
-    $$E = -\sum_{i}\sum_{j < i} W_{ij}x_ix_j$$
+    There are two cases:
 
-    Fundamentally, we want to calculate $\triangle E$, which can be defined as the change in the energy of a state given a flip of any given neuron x, i.e. $\triangle E = E(s) - E(s')$ where $E(s) = \sum_{j \neq i} W_{ij}x_ix_j$
+    - **The neuron does not flip** ($x_i' = x_i$): $\Delta E = 0$.
+    - **The neuron flips:** then $x_i' = \operatorname{sgn}(h_i)$ and $x_i = -\operatorname{sgn}(h_i)$, so $x_i' - x_i = 2\operatorname{sgn}(h_i)$ and
 
-    Thus:
+    $$\Delta E = -2\operatorname{sgn}(h_i)\, h_i = -2\,\lvert h_i \rvert \le 0 .$$
 
-    $$\triangle E = E(s) - E(s') = \sum_{j \neq i} W_{ij}x_ix_j - - \sum_{j \neq i} W_{ij} x^{'}_i x_j$$
-
-    $$= -(x_i^{'} - x_i)\sum_{j \neq i} W_{ij}x_j$$
-
-    We hope that this function will always be negative if we stick to the update rule. We note that $h_i(x) = W_{ij} x^{'}_i x_j$, and that our update rule of $x_i$ is distinctly $sgn(h_i(x))$.
-
-    It is then clear that if we are following our update rule, $s^{'} = sgn(h_i(x))$. We let $h_i(x) = |h_i(x)|sgn(h_i(x))$ and see the following:
-
-    $$\triangle E =  -(x_i^{'} - x_i)\sum_{j \neq i} W_{ij}x_j = -(sgn(h_i(x))-x_i)|h_i(x)|sgn(h_i(x))$$
-
-    $$= -(sgn(h_i(x))-x_i)|h_i(x)|sgn(h_i(x)) = -|h_i(x)|(sgn(h_i(x))^2 - x^isgn(h_i(x)))$$
-
-    $$= -|h_i(x)|(1-x^isgn(h_i(x)))$$
-
-    Which is at most 0
+    Every update leaves the energy unchanged or lowers it.
     """)
     return
 
@@ -382,7 +365,7 @@ def _(mo):
 @app.cell
 def _(mo):
     mo.md(r"""
-    Given this, and the fact that $|E| < \sum |W|$ we can say that the hopfield network monotonically decreases to some value, and that at each of the memorized states there is no movement according to our update rule (i.e. each of our memorized states is a critical point).
+    The energy is bounded below, $E \ge -\frac{1}{2}\sum_{i \neq j} \lvert W_{ij} \rvert$, and there are only $2^N$ states, so it cannot keep decreasing forever. The dynamics must stop at a state where no single flip lowers the energy: a **local minimum** of $E$, also called an **attractor**. Question 1 showed that the stored patterns are fixed points, so they are among these minima, and a corrupted pattern close enough to one of them rolls downhill into it. This is the same energy as the Ising model's, with learned couplings $W_{ij}$ in place of a uniform $J$.
     """)
     return
 
@@ -390,9 +373,153 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Possible extensions:
+    # Limitations
 
-    Limitations of the hopfield network (i.e. the above does not nessessarily mean that we will decrease to the memorized states, there are other minima formed in the energy landscape by virtue of forming multiple critical points.
+    The argument above shows that the stored patterns are minima of the energy. It does not show that they are the *only* minima. Two things go wrong.
+
+    **Spurious states.** The energy has other minima the network was never taught:
+
+    - **Inverted patterns.** $E(-x) = E(x)$, so if $x^\mu$ is a minimum then so is $-x^\mu$. The weights $W_{ij} = \sum_\mu x^\mu_i x^\mu_j$ cannot tell a pattern from its negative.
+    - **Mixture states.** The majority vote of three stored patterns, $x^{\text{mix}}_i = \operatorname{sgn}(x^1_i + x^2_i + x^3_i)$, is also a fixed point. It overlaps about $50\%$ with each of the three patterns and equals none of them, a "blend" of memories. The cell below checks both.
+
+    **Limited capacity.** The crosstalk in Question 1 grows like $\sqrt{PN}$ while the signal grows like $N$, so storing more patterns eventually makes recall fail. Amit, Gutfreund & Sompolinsky (1985) computed exactly where, using the replica method from spin-glass physics. For random patterns and large $N$, recall breaks down abruptly at
+
+    $$P_{\max} \approx 0.138\, N .$$
+
+    Below this load, a network started at a stored pattern stays very close to it. Above it, the crosstalk overwhelms the signal and the network wanders off into a spin-glass state unrelated to any memory. The experiment below measures this with $N = 300$ neurons.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo, np):
+    def _settle(W, x, rng, max_sweeps=30):
+        """Asynchronous updates x_i <- sgn(h_i) until no neuron changes."""
+        x = x.copy()
+        for _ in range(max_sweeps):
+            changed = False
+            for i in rng.permutation(len(x)):
+                new = 1 if W[i] @ x >= 0 else -1
+                if new != x[i]:
+                    x[i] = new
+                    changed = True
+            if not changed:
+                break
+        return x
+
+    _rng = np.random.default_rng(1)
+    _N = 200
+    _xi = _rng.choice([-1, 1], size=(3, _N))
+    _W = _xi.T @ _xi.astype(float)
+    np.fill_diagonal(_W, 0)
+
+    _mix = np.sign(_xi.sum(axis=0))
+    _mix_out = _settle(_W, _mix, _rng)
+    _inv_out = _settle(_W, -_xi[0], _rng)
+    _overlaps = ", ".join(f"{o:.2f}" for o in _mix_out @ _xi.T / _N)
+
+    mo.md(f"""
+    **Check, with $N = {_N}$ and 3 stored patterns:**
+
+    - The inverted pattern $-x^1$ is a fixed point: **{np.array_equal(_inv_out, -_xi[0])}**.
+    - The mixture state is a fixed point: **{np.array_equal(_mix_out, _mix)}**. Its overlaps $\\frac{{1}}{{N}} x^{{\\text{{mix}}}} \\cdot x^\\mu$ with the three stored patterns are {_overlaps}.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(np):
+    import matplotlib.pyplot as _plt
+
+    def _settle(W, x, rng, max_sweeps=30):
+        x = x.copy()
+        for _ in range(max_sweeps):
+            changed = False
+            for i in rng.permutation(len(x)):
+                new = 1 if W[i] @ x >= 0 else -1
+                if new != x[i]:
+                    x[i] = new
+                    changed = True
+            if not changed:
+                break
+        return x
+
+    _rng = np.random.default_rng(0)
+    _N = 300
+    _loads = np.arange(3, 91, 4)
+    _mean_overlap = []
+    for _P in _loads:
+        _ov = []
+        for _trial in range(3):
+            _xi = _rng.choice([-1, 1], size=(_P, _N))
+            _W = _xi.T @ _xi.astype(float)
+            np.fill_diagonal(_W, 0)
+            for _mu in range(min(_P, 8)):
+                _ov.append(_settle(_W, _xi[_mu], _rng) @ _xi[_mu] / _N)
+        _mean_overlap.append(np.mean(_ov))
+
+    _fig, _ax = _plt.subplots(figsize=(7, 4))
+    _ax.plot(_loads / _N, _mean_overlap, "o-", color="#2563eb")
+    _ax.axvline(0.138, color="#dc2626", ls="--", label=r"$P/N = 0.138$ (Amit et al. 1985)")
+    _ax.set_xlabel("load $P/N$ (patterns stored per neuron)")
+    _ax.set_ylabel("overlap with the starting pattern after settling")
+    _ax.set_title(f"Recall of a stored pattern, N = {_N}")
+    _ax.set_ylim(0, 1.05)
+    _ax.legend()
+    _fig.tight_layout()
+    _fig
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Each point starts the network exactly at a stored pattern, lets it settle, and reports the overlap $\frac{1}{N} x \cdot x^\mu$ with that pattern ($1$ = perfect recall). Up to a load of about $0.12$ the patterns are recalled almost perfectly. Around $0.14$ recall falls sharply, and beyond it the network settles about halfway to the pattern it started at. At finite $N$ the drop is smoothed out. It sharpens into a true jump as $N \to \infty$, a phase transition in the number of stored memories.
+
+    The 30-neuron network at the top of this notebook stores $P = 3$ patterns, a load of $0.1$, which is why it sits safely below the transition.
+
+    # Physics Analogies
+
+    ### Lens 1: an Ising model with learned couplings
+
+    The energy $E = -\frac12 \sum_{i \neq j} W_{ij} x_i x_j$ is the Ising energy $-J\sum_{\langle ij \rangle} s_i s_j$, with three changes. Every pair of neurons interacts, not just neighbours. The couplings $W_{ij}$ are learned from data instead of being one constant $J$. And the update rule is the Ising model at zero temperature: each spin aligns with its local field. Adding temperature, so that each neuron flips to $+1$ with probability $\frac{1}{1 + e^{-2\beta h_i}}$, turns the network into a sampler of the Boltzmann distribution $p(x) \propto e^{-\beta E(x)}$. With hidden units added, that is the Boltzmann machine.
+
+    ### Lens 2: memories as valleys in an energy landscape
+
+    Storing a pattern carves a valley into the energy landscape, and recall is a ball rolling downhill into the nearest valley. The set of starting states that roll into a given memory is its **basin of attraction**. Spurious states are valleys nobody dug on purpose, created where the dug valleys overlap.
+
+    ### Lens 3: the capacity limit as a spin-glass transition
+
+    With random patterns, the crosstalk acts like random couplings of both signs, the defining feature of a **spin glass**. As the load $P/N$ grows, the landscape fills with many shallow, disordered minima. At $P/N \approx 0.138$ the memory valleys stop being stable, and the system crosses from a "retrieval phase" into a "spin-glass phase". The load plays the role that temperature plays in a magnet.
+
+    ### Where the analogies stop
+
+    Real magnets have fixed couplings and are studied at finite temperature in equilibrium. A Hopfield network's couplings are designed, it is usually run at zero temperature, and what matters is which minimum it reaches from a given start, not the equilibrium average.
+
+    # Glossary
+
+    - **Associative (content-addressable) memory:** recalling a whole stored item from a partial or corrupted piece of it.
+    - **Pattern / memory $x^\mu$:** one of the $P$ binary vectors of $\pm 1$ entries the network stores.
+    - **Hebbian rule:** $W_{ij} = \sum_\mu x^\mu_i x^\mu_j$; neurons that are often equal get a positive weight ("fire together, wire together").
+    - **Local field $h_i$:** $\sum_{j \neq i} W_{ij} x_j$, the weighted vote of all other neurons on neuron $i$.
+    - **Asynchronous update:** updating one neuron at a time, $x_i \leftarrow \operatorname{sgn}(h_i)$; this is what guarantees the energy never increases.
+    - **Energy:** $E(x) = -\frac12 \sum_{i \neq j} W_{ij} x_i x_j$; it never increases under asynchronous updates.
+    - **Attractor / fixed point:** a state that the update rule leaves unchanged; here, a local minimum of the energy.
+    - **Basin of attraction:** the set of starting states that settle into a given attractor.
+    - **Crosstalk:** the contribution of the other stored patterns to the local field, which acts as noise when recalling one pattern.
+    - **Spurious state:** an attractor that is not a stored pattern, such as an inverted pattern or a mixture of three patterns.
+    - **Storage capacity:** the largest number of patterns that can be stored and recalled; about $0.138\,N$ for random patterns.
+    - **Overlap:** $\frac{1}{N} x \cdot x^\mu$, which is $1$ when the state equals pattern $\mu$ and near $0$ when it is unrelated.
+    - **Spin glass:** a magnetic system with random couplings of both signs, which has many competing disordered minima.
+    - **Boltzmann machine:** a stochastic, finite-temperature version of the Hopfield network with hidden units, trained to model a probability distribution.
+
+    # References
+
+    - Hopfield, J. J. (1982). [Neural networks and physical systems with emergent collective computational abilities](https://doi.org/10.1073/pnas.79.8.2554). *PNAS*, 79(8), 2554–2558.
+    - Amit, D. J., Gutfreund, H., & Sompolinsky, H. (1985). [Storing infinite numbers of patterns in a spin-glass model of neural networks](https://doi.org/10.1103/PhysRevLett.55.1530). *Physical Review Letters*, 55, 1530.
+    - Ackley, D. H., Hinton, G. E., & Sejnowski, T. J. (1985). A learning algorithm for Boltzmann machines. *Cognitive Science*, 9(1), 147–169.
+    - Wikipedia: [Hopfield network](https://en.wikipedia.org/wiki/Hopfield_network).
+    - Wikipedia: [AI winter](https://en.wikipedia.org/wiki/AI_winter).
     """)
     return
 

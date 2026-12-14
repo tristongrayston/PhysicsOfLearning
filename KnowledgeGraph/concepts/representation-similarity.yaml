@@ -2,13 +2,17 @@ id: representation-similarity
 title: Tools for Representational Alignment (RSM, CKA, Principal Angles)
 summary: Tools for comparing what two networks (or a network and the data) represent, built to ignore neuron permutations and rotations. Covers similarity matrices, linear CKA, linear-map fits and principal angles between subspaces.
 tags: [ml, math]
+aliases: [Representational Alignment]
 prerequisites:
   - id: linear-algebra
     type: hard
     reason: RSMs, Frobenius inner products and subspaces are linear-algebraic.
   - id: eigendecomposition-svd
-    type: soft
+    type: hard
     reason: Principal angles are computed with an SVD.
+  - id: kernel-methods
+    type: soft
+    reason: An RSM is the Gram matrix of a linear kernel, and CKA compares kernels.
 content:
   markdown: content/representation-similarity.md
 goals:

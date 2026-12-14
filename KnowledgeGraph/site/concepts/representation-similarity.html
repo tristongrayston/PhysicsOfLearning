@@ -19,14 +19,13 @@
 <h2 id="linear-cka">Linear CKA</h2>
 <p><strong>Centered kernel alignment</strong> compares two RSMs on the same inputs (Kornblith et al. 2019):</p>
 <p>$$\mathrm{CKA}(A, B) = \frac{\langle K_A, K_B\rangle_F}{\lVert K_A\rVert_F\,\lVert K_B\rVert_F}.$$</p>
-<p>It ranges from 0 to 1 and equals 1 when the representations match up to rotation and isotropic scaling. It is <em>not</em> invariant to rescaling individual neurons, which ReLU networks allow without changing their function (see <em>Parameter Symmetries</em>), so networks computing the same function can have CKA well below 1. A stricter alternative is to fit a linear map from one layer to the other and score it ($R^2$) on held-out inputs.</p>
+<p>It ranges from 0 to 1 and equals 1 when the representations match up to rotation and isotropic scaling. It is <em>not</em> invariant to rescaling individual neurons, which ReLU networks allow without changing their function (see <a class="xref" href="parameter-symmetries.html"><em>Parameter Symmetries</em></a>), so networks computing the same function can have CKA well below 1. A stricter alternative is to fit a linear map from one layer to the other and score it ($R^2$) on held-out inputs.</p>
 <h2 id="principal-angles">Principal angles</h2>
 <p>To compare <em>subspaces</em>, for example learned singular vectors against the data's, compute the <strong>principal angles</strong> between them. If $Q_A, Q_B$ have orthonormal columns, the cosines of the angles are the singular values of $Q_A^\top Q_B$. Subspaces are the right object when directions inside them are not unique, as in degenerate blocks of modes.</p>
 <h2 id="where-it-shows-up">Where it shows up</h2>
 <ul>
-<li><em>Similar Representations</em>: RSMs, linear CKA and linear-map $R^2$ between networks.</li>
-<li><em>Networks Learn Coarse Concepts First</em>: principal angles between learned and true mode subspaces.</li>
-<li><em>Universal Phenomena</em>.</li>
+<li><a class="xref" href="../index.html#concept=similar-representations"><em>Similar Representations</em></a>: RSMs, linear CKA and linear-map $R^2$ between networks.</li>
+<li><a class="xref" href="../index.html#concept=semantic-development"><em>Networks Learn Coarse Concepts First</em></a>: principal angles between learned and true mode subspaces.</li>
 </ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

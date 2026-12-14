@@ -13,5 +13,8 @@ content:
   markdown: content/generalization.md
 goals:
   - Define empirical risk $\hat R(f)$ and population risk $R(f)$
-  - Explain the generalization gap $R(f) - \hat R(f)$
-resources: []
+  - Explain the generalization gap $R(f) - \hat R(f)$ and why held-out data estimates $R$
+  - Recognize underfitting, overfitting, and why double descent challenges the classical picture
+resources:
+  - title: Belkin et al. (2019) — Reconciling modern machine learning practice and the bias–variance trade-off
+    url: https://arxiv.org/abs/1812.11118

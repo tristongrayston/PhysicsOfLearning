@@ -11,15 +11,37 @@
 <nav class="doc-nav"><a href="../index.html#concept=neural-network-basics">&larr; Back to graph</a></nav>
 <article class="doc-body">
 <h1 id="neural-network-basics">Neural Network Basics</h1>
-<p>A two-layer network computes</p>
-<p>$$f(x) = W_2\, \sigma(W_1 x),$$</p>
-<p>where $\sigma$ is an elementwise nonlinearity (ReLU, tanh, …). With $\sigma(z) = z$ it becomes a <strong>deep linear network</strong> $f(x) = W_2 W_1 x$: linear as a function, but with nonlinear learning dynamics.</p>
-<h2 id="training">Training</h2>
-<p>Pick a loss, e.g. squared error $L = \frac{1}{2N}\sum_i \|f(x_i) - y_i\|^2$, and minimise it by gradient descent. <strong>Backpropagation</strong> is the chain rule applied layer by layer to compute $\nabla_{W_1} L$ and $\nabla_{W_2} L$ efficiently.</p>
+<h2 id="the-model">The model</h2>
+<p>A two-layer (one-hidden-layer) network computes</p>
+<p>$$f(x) = W_2\, \sigma(W_1 x + b_1) + b_2,$$</p>
+<p>where $W_1, W_2$ are weight matrices, $b_1, b_2$ are bias vectors, and $\sigma$ is an elementwise nonlinearity such as ReLU, $\max(0, z)$, or $\tanh$. The intermediate vector $h = \sigma(W_1 x + b_1)$ is the <strong>hidden layer</strong>, or the network's <strong>representation</strong> of $x$. Its length is the network's <strong>width</strong>. Stacking more hidden layers gives a deeper network; the number of layers is its <strong>depth</strong>. Without biases and with $\sigma(z) = z$ the model is a <strong>deep linear network</strong> $f(x) = W_2 W_1 x$: linear as a function, but with nonlinear learning dynamics.</p>
+<p><strong>Worked forward pass.</strong> With $x = (1, 2)$, $W_1 = \begin{pmatrix} 1 &amp; -1 \\ 0 &amp; 1 \end{pmatrix}$, $b_1 = 0$, ReLU, and $W_2 = (1 \;\; 1)$, $b_2 = 0$:</p>
+<p>$$W_1 x = (-1, 2), \quad h = \mathrm{ReLU}(-1, 2) = (0, 2), \quad f(x) = 0 + 2 = 2 .$$</p>
+<p>The first hidden unit is "off" for this input, so its weights get no gradient from it.</p>
+<h2 id="losses">Losses</h2>
+<p>Training minimizes a <strong>loss</strong> averaged over the training set $\{(x_i, y_i)\}_{i=1}^N$:</p>
+<ul>
+<li><strong>Regression, squared error (MSE):</strong> $L = \frac{1}{2N}\sum_i \lVert f(x_i) - y_i\rVert^2$.</li>
+<li><strong>Classification, cross-entropy:</strong> the network outputs one score per class, the <strong>logits</strong> $z_1, \dots, z_C$. The <strong>softmax</strong> turns them into probabilities, $q_c = e^{z_c} / \sum_{c'} e^{z_{c'}}$. The loss is the average surprise of the correct class, $L = -\frac1N \sum_i \log q_{y_i}(x_i)$ (see <a class="xref" href="entropy-information.html"><em>Entropy, KL Divergence &amp; Cross-Entropy</em></a>). Class labels are usually written as <strong>one-hot</strong> vectors: all zeros except a $1$ at the correct class.</li>
+</ul>
+<h2 id="backpropagation">Backpropagation</h2>
+<p>Gradient descent needs $\nabla_W L$ for every weight. <strong>Backpropagation</strong> computes them all with the chain rule, working backward from the loss. Take the scalar network $f(x) = w_2\,\sigma(w_1 x)$ and one example with loss $\ell = \frac12 (f(x) - y)^2$. Write $z = w_1 x$, $h = \sigma(z)$ and $e = f(x) - y$:</p>
+<p>$$\frac{\partial \ell}{\partial w_2} = e\, h, \qquad \frac{\partial \ell}{\partial w_1} = e\, w_2\, \sigma'(z)\, x .$$</p>
+<p>The error $e$ is computed once at the output and passed backward, multiplied by each layer's local derivative. That reuse is why backpropagation costs about as much as one forward pass, however many weights there are.</p>
+<h2 id="the-training-loop">The training loop</h2>
+<ul>
+<li><strong>Epoch:</strong> one pass through the whole training set.</li>
+<li><strong>Minibatch:</strong> each gradient step averages the gradient over a random batch of $B$ examples (stochastic gradient descent). $B = N$ is full-batch gradient descent.</li>
+<li><strong>Initialization:</strong> weights start random, typically Gaussian with variance $\propto 1/\text{width}$ so activations neither blow up nor vanish.</li>
+<li><strong>Optimizers:</strong> plain gradient descent uses the step $-\eta\nabla L$. <strong>Adam</strong>, the most common alternative, rescales each parameter's step by a running estimate of its gradient's size, so all parameters move at similar speeds.</li>
+<li><strong>Train/test split:</strong> the network is evaluated on held-out examples it never trained on (see <a class="xref" href="generalization.html"><em>Generalization</em></a>).</li>
+</ul>
 <h2 id="parameter-space">Parameter space</h2>
-<p>The <strong>parameter space</strong> (or weight space) is the space of all weight settings. Each point is one model, and training traces a path through it. Different points can compute the same function (see parameter symmetries).</p>
+<p>The <strong>parameter space</strong> (or weight space) is the space of all weight settings. Each point is one model, and training traces a path through it. Different points can compute the same function (see <a class="xref" href="parameter-symmetries.html"><em>Parameter Symmetries &amp; Conserved Quantities</em></a>).</p>
 <h2 id="width-depth-initialization">Width, depth, initialization</h2>
-<p>How wide the layers are and how the weights are scaled at initialization decide whether the network learns features (rich regime) or stays near its initial linearization (lazy regime).</p>
+<p>How wide the layers are and how the weights are scaled at initialization decide whether the network learns features (rich regime) or stays near its initial linearization (lazy regime). Convolutional layers, residual connections, embeddings and transformers are covered in <a class="xref" href="architectures.html"><em>Network Architectures</em></a>.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<p>Every notebook trains networks of this kind. The <a class="xref" href="../index.html#concept=semantic-development"><em>Networks Learn Coarse Concepts First</em></a> notebook uses the deep linear case, and <a class="xref" href="../index.html#concept=hyperparameter-disentangle"><em>Hyperparameters Decide Which Minima Are Reachable</em></a> uses a small tanh network.</p>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>

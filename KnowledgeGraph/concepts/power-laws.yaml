@@ -10,5 +10,8 @@ content:
   markdown: content/power-laws.md
 goals:
   - Read an exponent off a log–log plot
+  - Compute the tail sum $\sum_{k>n} k^{-(\alpha+1)} \approx n^{-\alpha}/\alpha$
   - Explain why a Zipfian mixture of tasks gives a power-law loss
-resources: []
+resources:
+  - title: Newman (2005) — Power laws, Pareto distributions and Zipf's law
+    url: https://arxiv.org/abs/cond-mat/0412004

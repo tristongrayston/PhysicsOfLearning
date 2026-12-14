@@ -11,12 +11,45 @@
 <nav class="doc-nav"><a href="../index.html#concept=probability-basics">&larr; Back to graph</a></nav>
 <article class="doc-body">
 <h1 id="probability-basics">Probability Basics</h1>
+<h2 id="random-variables-and-distributions">Random variables and distributions</h2>
+<p>A <strong>random variable</strong> $X$ is a quantity whose value is uncertain, described by a <strong>distribution</strong> $P$: the probability $P(x)$ of each value (or a density $p(x)$ for continuous $X$). Two distributions appear everywhere in this course:</p>
 <ul>
-<li><strong>Random variable</strong> $X$ with distribution $P$.</li>
-<li><strong>Expectation:</strong> $\mathbb{E}[X] = \sum_x x\, P(x)$ (or an integral for continuous $X$).</li>
-<li><strong>Law of total expectation:</strong> $\mathbb{E}[\mathbb{E}[X \mid Y]] = \mathbb{E}[X]$ — the idea behind replacing interactions with averages in mean-field theory.</li>
-<li><strong>Sample vs population:</strong> given samples $x_1,\dots,x_N \sim P$, the sample mean $\frac1N\sum_i x_i$ estimates $\mathbb{E}[X]$. The gap between these is the root of the generalization question.</li>
-<li><strong>Independence:</strong> $P(X, Y) = P(X)P(Y)$.</li>
+<li><strong>Bernoulli / coin flip:</strong> $X = +1$ or $-1$ with probability $\frac12$ each. Hopfield patterns are built from these.</li>
+<li><strong>Gaussian (normal):</strong> $X \sim \mathcal{N}(\mu, \sigma^2)$ with density $p(x) = \frac{1}{\sqrt{2\pi\sigma^2}} e^{-(x-\mu)^2/2\sigma^2}$, a bell curve centred on $\mu$ with width $\sigma$. Random weights at initialization are drawn from Gaussians.</li>
+</ul>
+<h2 id="expectation-variance-covariance">Expectation, variance, covariance</h2>
+<ul>
+<li><strong>Expectation (mean):</strong> $\mathbb{E}[X] = \sum_x x\,P(x)$, or $\int x\,p(x)\,dx$. It is linear: $\mathbb{E}[aX + bY] = a\,\mathbb{E}[X] + b\,\mathbb{E}[Y]$, always.</li>
+<li><strong>Variance:</strong> $\operatorname{Var}(X) = \mathbb{E}\big[(X - \mathbb{E}X)^2\big] = \mathbb{E}[X^2] - (\mathbb{E}X)^2$, the average squared spread. The <strong>standard deviation</strong> $\sigma = \sqrt{\operatorname{Var} X}$ is the typical size of a fluctuation.</li>
+<li><strong>Covariance:</strong> $\operatorname{Cov}(X, Y) = \mathbb{E}\big[(X - \mathbb{E}X)(Y - \mathbb{E}Y)\big]$, positive when $X$ and $Y$ tend to be large together. For a random vector $X \in \mathbb{R}^n$, the <strong>covariance matrix</strong> $\Sigma_{ij} = \operatorname{Cov}(X_i, X_j)$ collects them all. Its diagonal holds the variances, and its trace $\operatorname{tr}\Sigma = \sum_i \operatorname{Var}(X_i)$ is the total variance.</li>
+</ul>
+<p><strong>Whitened data</strong> has mean $0$ and covariance $\Sigma = I$: every direction has the same variance and no two are correlated.</p>
+<h2 id="independence-and-conditioning">Independence and conditioning</h2>
+<ul>
+<li><strong>Independence:</strong> $P(X, Y) = P(X)\,P(Y)$. Then $\operatorname{Cov}(X, Y) = 0$, and variances add: $\operatorname{Var}(X + Y) = \operatorname{Var}X + \operatorname{Var}Y$.</li>
+<li><strong>i.i.d.:</strong> samples that are independent and identically distributed, all drawn from the same $P$.</li>
+<li><strong>Conditional probability:</strong> $P(X \mid Y) = P(X, Y)/P(Y)$, the distribution of $X$ once $Y$ is known.</li>
+<li><strong>Bayes' rule:</strong> $P(Y \mid X) = \dfrac{P(X \mid Y)\,P(Y)}{P(X)}$, which turns a model of how data arise into a belief about hidden causes.</li>
+<li><strong>Law of total expectation:</strong> $\mathbb{E}[\mathbb{E}[X \mid Y]] = \mathbb{E}[X]$. Averaging in stages gives the same answer, the idea behind replacing interactions with averages in mean-field theory.</li>
+</ul>
+<h2 id="averages-of-many-samples">Averages of many samples</h2>
+<p>Given i.i.d. samples $x_1, \dots, x_N$ with mean $\mu$ and variance $\sigma^2$, the sample mean $\bar x = \frac1N \sum_i x_i$ has</p>
+<p>$$\mathbb{E}[\bar x] = \mu, \qquad \operatorname{Var}(\bar x) = \frac{\sigma^2}{N}.$$</p>
+<p>(The variances of the $N$ independent terms add to $N\sigma^2$, and dividing by $N$ divides the variance by $N^2$.)</p>
+<ul>
+<li><strong>Law of large numbers:</strong> $\bar x \to \mu$ as $N \to \infty$.</li>
+<li><strong>Central limit theorem:</strong> for large $N$, $\bar x$ is approximately Gaussian, $\mathcal{N}(\mu, \sigma^2/N)$, whatever the distribution of each sample. The error shrinks like $1/\sqrt N$.</li>
+</ul>
+<p><strong>Worked example.</strong> A minibatch gradient averages $B$ per-example gradients, so its squared error around the true gradient is $\operatorname{tr}(\Sigma)/B$: four times the batch, half the error. The gap between a sample average and the true expectation is also the root of the generalization question.</p>
+<h2 id="jensens-inequality">Jensen's inequality</h2>
+<p>For a convex function $f$ (curving upward, like $x^2$ or $e^x$), $\mathbb{E}[f(X)] \ge f(\mathbb{E}[X])$. Take $f(x) = x^2$: it says $\mathbb{E}[X^2] \ge (\mathbb{E}X)^2$, which is just $\operatorname{Var} X \ge 0$. Jensen proves that KL divergence is non-negative and gives the Gibbs–Bogoliubov–Feynman bound.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><a class="xref" href="gradient-noise.html"><em>Minibatch Gradient Noise</em></a>: variance of a batch average.</li>
+<li><a class="xref" href="generalization.html"><em>Generalization</em></a>: sample average vs. population expectation.</li>
+<li><a class="xref" href="initialization-criticality.html"><em>Criticality at Initialization</em></a>: Gaussian weights and the variance of activations.</li>
+<li><a class="xref" href="entropy-information.html"><em>Entropy, KL Divergence &amp; Cross-Entropy</em></a> and <a class="xref" href="variational-free-energy.html"><em>Variational Free Energy</em></a>: Jensen's inequality.</li>
+<li><a class="xref" href="../index.html#concept=hopfield-networks"><em>Hopfield Networks</em></a>: crosstalk as a sum of independent $\pm1$ terms.</li>
 </ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

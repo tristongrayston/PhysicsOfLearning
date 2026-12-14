@@ -18,9 +18,15 @@ $$u_\alpha(t) = \frac{s_\alpha\, e^{2 s_\alpha t/\tau}}{e^{2 s_\alpha t/\tau} - 
 
 rising from $u_0 \approx 0$ to $s_\alpha$ in a time $t_\alpha \sim \frac{\tau}{s_\alpha}\ln\frac{s_\alpha}{u_0}$. Stronger modes are learned first and each switches on almost all-or-nothing, which gives the staircase loss curve.
 
+**Where the sigmoid comes from.** Restricted to one mode, the network is a scalar product $u = ab$ fitting strength $s$ with loss $\frac12(s - ab)^2$. Gradient flow with time constant $\tau$ gives $\tau\dot a = b(s - ab)$ and $\tau\dot b = a(s - ab)$, so
+
+$$\tau\,\frac{du}{dt} = (a^2 + b^2)(s - u) = 2u\,(s - u) \quad \text{(balanced, } a = b\text{)}.$$
+
+This is the logistic equation of *ODEs & Dynamical Systems*, with carrying capacity $s$ and rate $2s/\tau$. Its solution is the sigmoid above. The factor $a^2 + b^2 = 2u$ is why learning starts slowly: a mode that is barely learned has a tiny effective learning rate and must grow exponentially out of the plateau.
+
 ## Where it shows up
 
 - *Networks Learn Coarse Concepts First*: hierarchical data puts coarse distinctions in the largest modes, so they are learned first.
-- *Scaling Laws*: the modes behave like the "quanta" of the quantization model, giving decomposability and ordering.
+- *Loss Is Set by Scale*: the modes behave like the "quanta" of the quantization model, giving decomposability and ordering.
 - *Solution Biases*: the decoupled, balanced initial conditions the exact solution assumes.
-- *Hyperparameter Disentanglement*: a two-layer linear student is the test bed for measuring gradient noise.
+- *Hyperparameters Decide Which Minima Are Reachable*: a two-layer linear student is the test bed for measuring gradient noise.

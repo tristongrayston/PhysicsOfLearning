@@ -1,0 +1,23 @@
+id: langevin-dynamics
+title: Langevin Dynamics
+summary: Gradient flow plus Brownian-motion noise, $dw = -\nabla L\,dt + \sqrt{2T}\,dW_t$. It samples the Boltzmann distribution $e^{-L/T}$, which favours wide basins at high temperature, and is the standard (approximate) model of SGD with temperature $\propto \eta/B$.
+tags: [physics, optimization]
+prerequisites:
+  - id: statistical-mechanics-basics
+    type: hard
+    reason: Its stationary distribution is the Boltzmann distribution.
+  - id: gradient-noise
+    type: hard
+    reason: Minibatch noise is what the analogy models.
+  - id: gradient-flow
+    type: hard
+    reason: Langevin dynamics is gradient flow with added noise.
+content:
+  markdown: content/langevin-dynamics.md
+goals:
+  - Describe Brownian motion as the limit of a random walk, with variance growing linearly in time
+  - Show that Langevin dynamics on a quadratic has a Gaussian stationary distribution of variance $T/\lambda$
+  - Explain the SGD-as-temperature analogy and two ways it fails
+resources:
+  - title: Mandt, Hoffman & Blei (2017) — Stochastic Gradient Descent as Approximate Bayesian Inference
+    url: https://arxiv.org/abs/1704.04289

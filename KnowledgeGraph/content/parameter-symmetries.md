@@ -14,6 +14,16 @@ By Noether's theorem, a continuous symmetry gives a quantity conserved under gra
 
 $$Q = W_1 W_1^\top - W_2^\top W_2, \qquad \frac{dQ}{dt} = 0.$$
 
+**Derivation for one mode.** Take $f(x) = abx$, so the loss depends on $a$ and $b$ only through $u = ab$: $L = \ell(ab)$. Gradient flow gives
+
+$$\frac{da}{dt} = -\ell'(u)\, b, \qquad \frac{db}{dt} = -\ell'(u)\, a .$$
+
+Then $\frac{d}{dt}a^2 = 2a\frac{da}{dt} = -2\ell'(u)\,ab$ and $\frac{d}{dt}b^2 = -2\ell'(u)\,ab$ are equal, so
+
+$$\frac{d}{dt}\left(a^2 - b^2\right) = 0 .$$
+
+The link to the symmetry: $L(ca, b/c) = L(a, b)$ for every $c > 0$. Differentiating with respect to $c$ at $c = 1$ gives $a\,\partial_a L - b\,\partial_b L = 0$, and that combination is exactly $-\frac12\frac{d}{dt}(a^2 - b^2)$. The symmetry forces the gradient to have no component that would change $a^2 - b^2$. The matrix version, $W_1 \to AW_1$, $W_2 \to W_2A^{-1}$, gives $Q$ above in the same way.
+
 Weights with $Q = 0$ are **balanced**: each mode is shared equally between the two layers. Small initializations are nearly balanced. Kunin et al. (2024) show that $Q$, fixed at initialization, controls how quickly a network enters the rich (feature-learning) regime. Weight decay and discrete step sizes break these conservation laws slightly.
 
 ## Why it matters for representations

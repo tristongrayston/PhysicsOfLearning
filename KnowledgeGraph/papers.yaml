@@ -7,7 +7,7 @@
   authors: Chizat, Oyallon & Bach
   year: 2019
   url: https://arxiv.org/abs/1812.07956
-  used_by: [solution-biases, semantic-development, limits-of-learning, rich-lazy-regimes, universal-phenomena]
+  used_by: [solution-biases, semantic-development, rich-lazy-regimes]
 
 - id: woodworth-2020
   title: Kernel and Rich Regimes in Overparametrized Models
@@ -249,7 +249,7 @@
   authors: Cagnetta et al.
   year: 2024
   url: https://arxiv.org/abs/2307.02129
-  used_by: [similar-representations, hierarchical-data, universal-phenomena]
+  used_by: [similar-representations, hierarchical-data]
 
 - id: van-rossem-2025
   title: "Algorithm Development in Neural Networks: Insights from the Streaming Parity Task"
@@ -305,4 +305,4 @@
   authors: Min, Mallada & Vidal
   year: 2024
   url: https://arxiv.org/abs/2307.12851
-  used_by: [silent-alignment, universal-phenomena]
+  used_by: [silent-alignment]

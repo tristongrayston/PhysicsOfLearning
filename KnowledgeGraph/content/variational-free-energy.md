@@ -6,7 +6,7 @@ Take a system with energy $H(s)$ at temperature $T$, whose true equilibrium dist
 
 $$F[q] = \langle H \rangle_q - T\, S[q], \qquad S[q] = -k_B \sum_s q(s) \ln q(s).$$
 
-In words: the average energy under $q$, minus the temperature times how spread out $q$ is. Expanding the KL divergence gives
+In words: the average energy under $q$, minus the temperature times how spread out $q$ is. Expanding the KL divergence $\mathrm{KL}(q\,\|\,p) = \sum_s q(s)\ln\frac{q(s)}{p(s)}$ (see *Entropy, KL Divergence & Cross-Entropy*) gives
 
 $$F[q] - F = k_B T \cdot \mathrm{KL}(q \,\|\, p) \;\ge\; 0.$$
 

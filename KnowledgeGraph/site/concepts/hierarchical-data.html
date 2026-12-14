@@ -15,13 +15,12 @@
 <h2 id="tree-structured-features">Tree-structured features</h2>
 <p>Take a binary tree of depth $D$. Each item is a leaf, and its features are the nodes on its path from the root. For depth 3 that gives 8 items and 15 features. Items that share an ancestor share features, so the input–output correlation matrix has block structure. Its largest singular modes are the broadest distinctions (all items, then left vs right), and modes at the same depth are <strong>degenerate</strong>, with equal singular values. A linear network trained on this data learns coarse distinctions first.</p>
 <h2 id="random-hierarchy-model-rhm">Random Hierarchy Model (RHM)</h2>
-<p>Cagnetta et al. (2024) generate inputs from a random context-free grammar. Each of $n_c$ classes is rewritten by one of $m$ synonymous productions into $s$ symbols, each of those into $s$ more, and so on for $L$ levels, until a string of $s^L$ tokens. Different synonyms give different inputs with the same class. A network that generalizes must become insensitive to synonym swaps (<strong>synonymic insensitivity</strong>) at the layers matching each level of the hierarchy, and the number of samples needed scales with the hierarchy's parameters.</p>
+<p>Cagnetta et al. (2024) generate inputs from a random context-free grammar: a set of rewriting rules ("productions") that repeatedly replace each symbol by a short string of lower-level symbols, the way a sentence expands into phrases and then words. Each of $n_c$ classes is rewritten by one of $m$ synonymous productions into $s$ symbols, each of those into $s$ more, and so on for $L$ levels, until a string of $s^L$ tokens. Different synonyms give different inputs with the same class. A network that generalizes must become insensitive to synonym swaps (<strong>synonymic insensitivity</strong>) at the layers matching each level of the hierarchy, and the number of samples needed scales with the hierarchy's parameters.</p>
 <h2 id="where-it-shows-up">Where it shows up</h2>
 <ul>
-<li><em>Networks Learn Coarse Concepts First</em>: the binary-tree dataset.</li>
-<li><em>Similar Representations</em>: synonym sensitivity of a CNN on the RHM, and whether two networks represent it alike.</li>
-<li><em>Universal Phenomena</em>: the RHM and its critical data size.</li>
-<li><em>Scaling Laws</em>: a related idea, where data made of discrete parts used at power-law frequencies gives power-law loss curves.</li>
+<li><a class="xref" href="../index.html#concept=semantic-development"><em>Networks Learn Coarse Concepts First</em></a>: the binary-tree dataset.</li>
+<li><a class="xref" href="../index.html#concept=similar-representations"><em>Similar Representations</em></a>: synonym sensitivity of a CNN on the RHM, and whether two networks represent it alike.</li>
+<li><a class="xref" href="../index.html#concept=scaling-laws"><em>Loss Is Set by Scale</em></a>: a related idea, where data made of discrete parts used at power-law frequencies gives power-law loss curves.</li>
 </ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

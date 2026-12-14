@@ -17,4 +17,4 @@ Networks trained with SGD first use the low-order statistics of their inputs, su
 - *Networks Learn Coarse Concepts First*: coarse-to-fine order as an implicit bias, and its exceptions (grokking, shortcut learning).
 - *Solution Biases*: the initialization determines the solution.
 - *Similar Representations*: when many functions fit, which representation does training pick?
-- *Hyperparameter Disentanglement*: the step size changes the trajectory and the solution.
+- *Hyperparameters Decide Which Minima Are Reachable*: the step size changes the trajectory and the solution.

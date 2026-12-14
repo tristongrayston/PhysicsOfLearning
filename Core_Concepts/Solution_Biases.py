@@ -500,7 +500,9 @@ def _(mo):
     mo.md(r"""
     ## Physics Analogies
 
-    #### Neural networks at initialization as quantum field theory
+    #### Neural networks at initialization as quantum field theory (optional: assumes graduate physics)
+
+    *In plain terms:* a very wide random network outputs a bell-curve (Gaussian) spread of functions, which physicists call a "free" theory because nothing interacts. Finite width adds small interactions between units, and physicists already have tools for computing such corrections.
 
     At infinite width a randomly initialized network is a Gaussian process, which is a free field theory, and finite width adds non-Gaussian corrections that act like interactions and can be computed with Feynman diagrams ([Halverson, Maiti & Stoner 2021](https://doi.org/10.1088/2632-2153/abeca3)). This is the same free-versus-interacting picture used for the linear network in `Networks_Learn_Coarse_Concepts_First.py`.
 

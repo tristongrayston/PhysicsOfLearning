@@ -14,4 +14,4 @@ In a deep linear network the origin $W_1 = W_2 = 0$ is a saddle. From small init
 
 - *Networks Learn Coarse Concepts First*: the staircase loss on hierarchical data and the "origin is a saddle" glossary entry.
 - *Solution Biases*: silent alignment happens while the network sits on the first plateau.
-- *Scaling Laws*: modes switching on sharply is the dynamical picture behind discrete quanta.
+- *Loss Is Set by Scale*: modes switching on sharply is the dynamical picture behind discrete quanta.

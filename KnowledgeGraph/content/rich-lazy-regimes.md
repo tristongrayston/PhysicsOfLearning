@@ -19,4 +19,3 @@ Small weights are the most flexible, but learning grows the weight norm, which c
 
 - *Solution Biases*: the main treatment.
 - *Networks Learn Coarse Concepts First*: small initialization places the network in the rich regime near the origin, and grokking has been described as a lazy-to-rich transition (Kumar et al. 2024).
-- *Limits of Learning*, *Universal Phenomena*.

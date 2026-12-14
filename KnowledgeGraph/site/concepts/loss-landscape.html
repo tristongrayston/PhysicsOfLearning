@@ -26,9 +26,9 @@
 <p>With squared error, the loss is convex in the network's outputs. Composing it with $w \mapsto f_w$ breaks this. For a two-layer scalar linear network $f(x) = abx$ fitting a target of strength $s$, the loss $\tfrac12 (s - ab)^2$ is convex in the product $u = ab$. In $(a, b)$, however, the origin is a saddle (Hessian eigenvalues $\pm s$) and the minima form the hyperbola $ab = s$. Which minimum training reaches, how sharp it is, and which path it takes are therefore questions about the parameterization and the optimizer, not only about the task.</p>
 <h2 id="where-it-shows-up">Where it shows up</h2>
 <ul>
-<li><em>Solution Biases</em>: where the network starts in parameter space decides where it ends up.</li>
-<li><em>Hyperparameters Decide Which Minima Are Reachable</em>: step size and batch size decide which minima of the landscape are reachable.</li>
-<li><em>Networks Learn Coarse Concepts First</em>: symmetry breaking happens in parameter space, not in the learned function.</li>
+<li><a class="xref" href="../index.html#concept=solution-biases"><em>Solution Biases</em></a>: where the network starts in parameter space decides where it ends up.</li>
+<li><a class="xref" href="../index.html#concept=hyperparameter-disentangle"><em>Hyperparameters Decide Which Minima Are Reachable</em></a>: step size and batch size decide which minima of the landscape are reachable.</li>
+<li><a class="xref" href="../index.html#concept=semantic-development"><em>Networks Learn Coarse Concepts First</em></a>: symmetry breaking happens in parameter space, not in the learned function.</li>
 </ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

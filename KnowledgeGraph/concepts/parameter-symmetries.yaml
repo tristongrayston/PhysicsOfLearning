@@ -2,6 +2,7 @@ id: parameter-symmetries
 title: Parameter Symmetries & Conserved Quantities
 summary: Weight changes that leave a network's function unchanged (rescaling, sign flips, permutations). Under gradient flow they conserve quantities such as the layer imbalance $W_1W_1^\top - W_2^\top W_2$, which shapes training and representations.
 tags: [ml, physics]
+aliases: [Parameter Symmetries]
 prerequisites:
   - id: symmetry
     type: hard

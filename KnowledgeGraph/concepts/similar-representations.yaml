@@ -2,6 +2,7 @@ id: similar-representations
 title: Similar Representations Across Networks
 summary: Do independently trained networks converge to the same internal representation? Tests the platonic representation hypothesis by comparing hidden layers with CKA and linear maps, starting from networks that memorize random labels.
 tags: [course, representations]
+aliases: [Similar Representations]
 prerequisites:
   - id: neural-network-basics
     type: hard
@@ -21,6 +22,12 @@ prerequisites:
   - id: implicit-bias
     type: soft
     reason: Which representation training picks when many fit.
+  - id: architectures
+    type: hard
+    reason: The experiments use a CNN on the Random Hierarchy Model and learned embeddings.
+  - id: regularization
+    type: soft
+    reason: Minimum-norm solutions remove the auxiliary part of the representation.
 content:
   notebook: ../Core_Concepts/Similar_Representations.py
 goals:

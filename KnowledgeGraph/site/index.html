@@ -18,6 +18,7 @@
     <label class="toggle"><input type="checkbox" id="papers-toggle"> include papers</label>
     <button id="clear-plan" type="button" hidden>Clear plan</button>
     <button id="fit" type="button" title="Fit graph to view">Fit</button>
+    <button id="open-guide" type="button" class="primary" aria-haspopup="dialog">How to use this map</button>
   </div>
 </header>
 
@@ -42,13 +43,69 @@
     <div id="details" class="panel">
       <h2>Start anywhere</h2>
       <p>The bright nodes in the centre are the <strong>core concepts</strong>; everything around them supports them.
-        Arrows point from a prerequisite to the concept that needs it.</p>
-      <p>Hover a node to see its connections, click it for its summary and content, or choose
-        <strong>Plan to learn this</strong> for an ordered reading list of everything it depends on.</p>
-      <p class="muted">Tick <em>I know this</em> on concepts you're comfortable with and they'll be dropped from plans.</p>
+        Click a node for its summary, or choose <strong>Plan to learn this</strong> for a reading list.</p>
+      <p><a href="#" data-open-guide>New here? Read how to use this map.</a></p>
     </div>
   </aside>
 </main>
+
+<dialog id="guide" class="guide" aria-labelledby="guide-title">
+  <div class="guide-head">
+    <h2 id="guide-title">How to use this map</h2>
+    <button type="button" class="guide-close" data-close-guide aria-label="Close">&times;</button>
+  </div>
+  <div class="guide-body">
+    <h3>What this site is</h3>
+    <p>A map of the ideas you need to understand the physics of learning. Each <strong>node</strong> is one concept.
+      The glowing nodes in the centre are the <strong>core concepts</strong>, the destinations. Everything around
+      them is a building block they depend on, down to first-year math at the edges.</p>
+
+    <h3>Reading a node</h3>
+    <ul>
+      <li><strong>Colour</strong> shows the subject: <span class="g-sw g-course"></span>course notebook,
+        <span class="g-sw g-math"></span>math, <span class="g-sw g-physics"></span>physics,
+        <span class="g-sw g-ml"></span>machine learning / optimization.</li>
+      <li><strong>Size</strong> grows with how many concepts it connects to: big nodes are hubs worth knowing well.</li>
+      <li><strong>Content:</strong> most nodes open a short page with definitions, a worked example and "Where it shows up".
+        Notebook nodes open an interactive marimo notebook in molab, where you can run the experiments yourself.</li>
+    </ul>
+
+    <h3>Reading an arrow</h3>
+    <ul>
+      <li>An arrow points <em>from</em> a prerequisite <em>to</em> the concept that needs it.</li>
+      <li><strong>Solid</strong> arrows are required; <strong>dashed</strong> arrows are helpful but optional.
+        Click a concept to see its prerequisites and why each one is needed.</li>
+      <li><em>Include soft prerequisites</em> adds the helpful ones to learning plans.
+        <em>Include papers</em> shows the research papers behind each concept as an outer ring.</li>
+    </ul>
+
+    <h3>Getting around</h3>
+    <ul>
+      <li><strong>Hover</strong> a node to highlight its connections; <strong>click</strong> it for its summary, goals and resources.</li>
+      <li><strong>Search</strong> by name or by tag (try <em>physics</em> or <em>math</em>). <strong>Fit</strong> recentres the graph.</li>
+    </ul>
+
+    <h3>The best way to learn from it</h3>
+    <ol>
+      <li>Pick a core concept that interests you.</li>
+      <li>Click it and choose <strong>Plan to learn this</strong>. You get every concept it depends on, in an order where
+        each one comes after its prerequisites.</li>
+      <li>Tick <strong>I know this</strong> on anything you are already comfortable with. It drops out of the plan
+        (along with what it depends on), and its outgoing arrows turn green. Your ticks are saved in this browser.</li>
+      <li>Read the plan from top to bottom. Before moving on, check that you can do each node's <em>goals</em>.</li>
+      <li>Finish with the core notebook itself, and run and modify its experiments.</li>
+    </ol>
+
+    <h3>New to the subject?</h3>
+    <p>Start from the foundation nodes (<em>Linear Algebra Basics</em>, <em>Probability Basics</em>,
+      <em>Multivariable Calculus</em>), and keep the <em>Notation</em> page handy: a few letters mean different
+      things in physics and in machine learning.</p>
+  </div>
+  <div class="guide-foot">
+    <label class="toggle"><input type="checkbox" id="guide-hide" checked> Don't show this automatically again</label>
+    <button type="button" class="primary" data-close-guide>Start exploring</button>
+  </div>
+</dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.4/cytoscape.min.js"></script>
 <script src="https://unpkg.com/layout-base@2.0.1/layout-base.js"></script>

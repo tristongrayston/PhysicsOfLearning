@@ -20,12 +20,15 @@
 <p>From small, <strong>decoupled</strong> (mode-aligned, balanced) initial conditions under gradient flow, the modes do not interact, like the normal modes of coupled oscillators. Each mode's learned strength $u_\alpha(t)$ follows a sigmoid:</p>
 <p>$$u_\alpha(t) = \frac{s_\alpha\, e^{2 s_\alpha t/\tau}}{e^{2 s_\alpha t/\tau} - 1 + s_\alpha/u_0},$$</p>
 <p>rising from $u_0 \approx 0$ to $s_\alpha$ in a time $t_\alpha \sim \frac{\tau}{s_\alpha}\ln\frac{s_\alpha}{u_0}$. Stronger modes are learned first and each switches on almost all-or-nothing, which gives the staircase loss curve.</p>
+<p><strong>Where the sigmoid comes from.</strong> Restricted to one mode, the network is a scalar product $u = ab$ fitting strength $s$ with loss $\frac12(s - ab)^2$. Gradient flow with time constant $\tau$ gives $\tau\dot a = b(s - ab)$ and $\tau\dot b = a(s - ab)$, so</p>
+<p>$$\tau\,\frac{du}{dt} = (a^2 + b^2)(s - u) = 2u\,(s - u) \quad \text{(balanced, } a = b\text{)}.$$</p>
+<p>This is the logistic equation of <a class="xref" href="dynamical-systems.html"><em>ODEs &amp; Dynamical Systems</em></a>, with carrying capacity $s$ and rate $2s/\tau$. Its solution is the sigmoid above. The factor $a^2 + b^2 = 2u$ is why learning starts slowly: a mode that is barely learned has a tiny effective learning rate and must grow exponentially out of the plateau.</p>
 <h2 id="where-it-shows-up">Where it shows up</h2>
 <ul>
-<li><em>Networks Learn Coarse Concepts First</em>: hierarchical data puts coarse distinctions in the largest modes, so they are learned first.</li>
-<li><em>Scaling Laws</em>: the modes behave like the "quanta" of the quantization model, giving decomposability and ordering.</li>
-<li><em>Solution Biases</em>: the decoupled, balanced initial conditions the exact solution assumes.</li>
-<li><em>Hyperparameter Disentanglement</em>: a two-layer linear student is the test bed for measuring gradient noise.</li>
+<li><a class="xref" href="../index.html#concept=semantic-development"><em>Networks Learn Coarse Concepts First</em></a>: hierarchical data puts coarse distinctions in the largest modes, so they are learned first.</li>
+<li><a class="xref" href="../index.html#concept=scaling-laws"><em>Loss Is Set by Scale</em></a>: the modes behave like the "quanta" of the quantization model, giving decomposability and ordering.</li>
+<li><a class="xref" href="../index.html#concept=solution-biases"><em>Solution Biases</em></a>: the decoupled, balanced initial conditions the exact solution assumes.</li>
+<li><a class="xref" href="../index.html#concept=hyperparameter-disentangle"><em>Hyperparameters Decide Which Minima Are Reachable</em></a>: a two-layer linear student is the test bed for measuring gradient noise.</li>
 </ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

@@ -9,10 +9,17 @@ prerequisites:
   - id: probability-basics
     type: hard
     reason: Uses expectations, Jensen's inequality and the KL divergence.
+  - id: entropy-information
+    type: hard
+    reason: The gap $F[q] - F$ is a KL divergence.
 content:
   markdown: content/variational-free-energy.md
 goals:
   - State the Gibbs–Bogoliubov–Feynman inequality and prove it with Jensen's inequality
   - Show that the gap in the bound is $k_B T \cdot \mathrm{KL}(q \,\|\, p)$
   - Identify the bound with the negative ELBO of variational inference
-resources: []
+resources:
+  - title: Blei, Kucukelbir & McAuliffe (2017) — Variational Inference — A Review for Statisticians
+    url: https://arxiv.org/abs/1601.00670
+  - title: MacKay — Information Theory, Inference, and Learning Algorithms, ch. 33 (variational methods)
+    url: https://www.inference.org.uk/itila/book.html

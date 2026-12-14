@@ -97,7 +97,7 @@ def _(mo):
     mo.md(r"""
     #### 1: Simple tasks can be represented in many ways
 
-    Consider a single neural network $\mathcal{F}_{NN}$ with a single hidden layer $h \in \mathbb{R}^d$ and one output $\hat{y}$. Train this neural network to match a set of noisy vectors $X = \{x^1, ..., x^M\}$ to a random set of labels $Y = \{y^1, ..., y^M\}$. [Zhang et al. (2017)](https://arxiv.org/abs/1611.03530) showed that a neural network is sufficiently over-parameterized for this task. Intuitively this makes sense, supposing a neural network could map each input to a point in space, and point in space to a label, then even hidden dimensions bounded in all directions by activation functions (TanH, Sigmoid) have an uncountably infinite many 'storage units' from which they can use to memorize data directly. (There's nuance to this: a fun one to consider is if the input size approaches inf, outputs are numerical, the second layer is $\beta$-smooth.)
+    Consider a single neural network $\mathcal{F}_{NN}$ with a single hidden layer $h \in \mathbb{R}^d$ and one output $\hat{y}$. Train this neural network to match a set of noisy vectors $X = \{x^1, ..., x^M\}$ to a random set of labels $Y = \{y^1, ..., y^M\}$. [Zhang et al. (2017)](https://arxiv.org/abs/1611.03530) showed that standard networks have enough capacity to fit even random labels exactly. A rough count shows why. Each training example is one equation the network must satisfy, $\mathcal{F}_{NN}(x^i) = y^i$, and each parameter is one unknown it can adjust. Once there are many more unknowns than equations, there are many ways to satisfy all of them. The network in the experiment below has $20 \times 64 + 64 + 64 + 1 = 1409$ parameters at the default width $d = 64$, against $M = 200$ examples, so it is heavily over-parameterized: it can fit every label without any shared structure to find.
 
     Why is this relevant? Two networks that memorize in the same space might be comparable through some linear map, but what about if the data was limited enough to promote a set of functions that fit the data equally well? If you had two functions which came to the same conclusions over the dataset, could you reliably compare their representations?
     """)
@@ -331,7 +331,7 @@ def _(mo):
 
     While there's no single agreed measure of task complexity, we can intuit that I can make a family of tasks and determine between them which ones are more complex. Perhaps they're the same task, just on harder data, or perhaps they're seperate but related tasks. The idea centers around there being one solution that fits to increasing levels of difficulty. I can then use a proxy to determine how closely we're approximating our target function: population loss. The question then becomes, after a NN is trained on a task with sufficient difficutly, are the representations similar?
 
-    We might look at three different papers for some clues:
+    Three papers give some clues. We reproduce toy versions of the first two below.
 
     [Park (2026)](https://arxiv.org/abs/2602.00533), *Convergent World Representations*, shows that as the task a network must represent becomes more complex, independently trained models converge to more similar representations. The first experiment below is a toy version of this setup.
     """)
@@ -343,7 +343,7 @@ def _(mo):
     mo.md(r"""
     ### Experiment: more tasks about one world
 
-    A toy version of the setup in point (3). There are $N = 256$ entities, each with a hidden position $z_i \in [-1, 1]^2$ (the "world"). A network sees only the entity's id, looks up a learned embedding $e_i \in \mathbb{R}^{16}$, and passes it through a tanh hidden layer to $T$ outputs. Task $t$ asks for the distance from $z_i$ to a landmark $c_t$, $f_t(z_i) = \lVert z_i - c_t \rVert$ (standardized).
+    A toy version of Park's (2026) setup. There are $N = 256$ entities, each with a hidden position $z_i \in [-1, 1]^2$ (the "world"). A network sees only the entity's id, looks up a learned embedding $e_i \in \mathbb{R}^{16}$, and passes it through a tanh hidden layer to $T$ outputs. Task $t$ asks for the distance from $z_i$ to a landmark $c_t$, $f_t(z_i) = \lVert z_i - c_t \rVert$ (standardized).
 
     Each (entity, task) pair is kept for training with probability 0.7; the remaining 30% are the test set, so low test error requires inferring each entity's position from its other tasks. With $T = 1$ the input is a lookup table and the network can only memorize, as in section 1. As $T$ grows, the tasks constrain one another. For each $T$ we train three seeds and measure held-out error, the CKA between the embeddings of different seeds, and the CKA between an embedding and the true positions $z$.
     """)
@@ -449,7 +449,7 @@ def _(mo):
     mo.md(r"""
     ### Experiment: synonym sensitivity in a ReLU network (Random Hierarchy Model)
 
-    A simplified version of the setup in point (1), following [Cagnetta et al. (2024)](https://arxiv.org/abs/2307.02129). The Random Hierarchy Model (RHM) has $n_c$ classes, a vocabulary of $v$ symbols per level, $m$ synonyms per symbol, branching factor $s$ and depth $L$. Each class is rewritten by one of $m$ synonymous productions into $s$ level-2 symbols, each of those into $s$ symbols below, and so on until a string of $s^L$ tokens. No $s$-tuple belongs to two parents, so every input maps to exactly one class. Here $v = n_c = m = 4$, $s = 2$ and $L = 3$ (8 tokens, one-hot encoded), giving 65,536 inputs: 16,384 for training and the other 49,152 held out.
+    A simplified version of the setup in [Cagnetta et al. (2024)](https://arxiv.org/abs/2307.02129). The Random Hierarchy Model (RHM) has $n_c$ classes, a vocabulary of $v$ symbols per level, $m$ synonyms per symbol, branching factor $s$ and depth $L$. Each class is rewritten by one of $m$ synonymous productions into $s$ level-2 symbols, each of those into $s$ symbols below, and so on until a string of $s^L$ tokens. No $s$-tuple belongs to two parents, so every input maps to exactly one class. Here $v = n_c = m = 4$, $s = 2$ and $L = 3$ (8 tokens, one-hot encoded), giving 65,536 inputs: 16,384 for training and the other 49,152 held out.
 
     The network has 4 layers: three ReLU convolutional layers whose filter size and stride both equal $s$ (each layer merges neighbouring pairs, mirroring the hierarchy), then a linear readout to the class logits. Write $f_k(x)$ for the activations after layer $k$. It is trained with full-batch Adam on the cross-entropy loss.
 
@@ -800,6 +800,14 @@ def _(
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
+    Finally, [van Rossem & Saxe (2025)](https://arxiv.org/abs/2507.09897) train recurrent networks on *streaming parity*: reading a binary sequence one bit at a time and reporting whether an even or odd number of ones has been seen so far. When training lets a network generalize to sequences much longer than any it was trained on, its representations merge. Sequences that leave the task in the same state (even so far, or odd so far) are mapped onto the same representation, so the network can be read as a two-state *finite automaton*. The paper does not show that every generalizing network reduces to exactly this two-state representation. But the merging itself narrows the set of functions, and of representations, the network can be using, which is the second half of the argument.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
     ### Disputes:
 
     The hypothesis above rests on the claim that simple tasks have many solutions and demanding tasks have few. If a task had a single solution, every network that solves it would compute the same function.
@@ -880,7 +888,9 @@ def _(mo):
 
     [Gardner (1988)](https://doi.org/10.1088/0305-4470/21/1/030) asked what fraction of a perceptron's weight space classifies $P$ random patterns correctly. Each pattern is a constraint that cuts away part of the space, so this *Gardner volume* shrinks as $P$ grows and vanishes at the capacity $P = 2N$, where $N$ is the number of weights. The contravariance principle is the same picture with tasks in place of patterns: every added constraint shrinks the set of solutions. The memorization networks in section 1 sit far below capacity, so their solution volume is huge and two networks have no reason to land near each other.
 
-    ### Lens 2: Parameter symmetries as gauge freedom
+    ### Lens 2: Parameter symmetries as gauge freedom (optional: assumes graduate physics)
+
+    *In plain terms:* physics often describes the same situation in many equivalent ways, and only quantities that agree across all the descriptions are real. Network weights are like that: many weight settings give the same function, so only what the function fixes is "real".
 
     In electromagnetism the potential $A$ can be shifted by a gradient, $A \to A + \nabla \chi$, without changing the fields anyone can measure. Only gauge-invariant quantities are physical. Parameter symmetries play the same role here: the network's function is the observable, the weights are the gauge-dependent description, and the RSM is not gauge invariant under ReLU rescaling, which is why CKA moved in the experiment above while the logits did not. Theiss et al.'s essential part is the physical degree of freedom and the auxiliary part is the gauge freedom. Choosing the minimum-norm solution is gauge fixing: the Landau gauge in field theory picks, along each gauge orbit, the potential with the smallest $\int A^2$.
 

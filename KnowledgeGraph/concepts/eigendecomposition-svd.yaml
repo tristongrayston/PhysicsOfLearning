@@ -10,7 +10,8 @@ content:
   markdown: content/eigendecomposition-svd.md
 goals:
   - Write a symmetric matrix as $Q \Lambda Q^\top$
-  - Compute and interpret $A = U S V^\top$
+  - Compute and interpret $A = U S V^\top$, via the eigenvectors of $A^\top A$ and $AA^\top$
+  - Decide positive definiteness from eigenvalues, and form a best rank-$k$ approximation
 resources:
   - title: Strang — Linear Algebra and Learning from Data
     url: https://math.mit.edu/~gs/learningfromdata/

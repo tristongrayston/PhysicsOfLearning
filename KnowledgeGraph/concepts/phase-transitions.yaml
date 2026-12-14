@@ -15,10 +15,17 @@ prerequisites:
   - id: mean-field-theory
     type: soft
     reason: Expanding the Weiss mean-field free energy near $T_c$ gives a Landau free energy.
+  - id: dynamical-systems
+    type: soft
+    reason: Critical slowing down is a fixed point losing its stability.
 content:
   markdown: content/phase-transitions.md
 goals:
   - Write a Landau free energy and find its minima above and below $T_c$
   - Derive the exponent $\phi_0 \propto (T_c - T)^{1/2}$
   - Explain critical slowing down
-resources: []
+resources:
+  - title: Sethna — Entropy, Order Parameters, and Complexity, ch. 9 & 12 (free online)
+    url: https://sethna.lassp.cornell.edu/statistical_mechanics/
+  - title: Goldenfeld — Lectures on Phase Transitions and the Renormalization Group
+    url: https://doi.org/10.1201/9780429493492

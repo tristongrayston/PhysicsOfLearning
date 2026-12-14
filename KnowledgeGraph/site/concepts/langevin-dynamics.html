@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Langevin Dynamics</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=langevin-dynamics">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="langevin-dynamics-gradient-descent-at-a-temperature">Langevin Dynamics: Gradient Descent at a Temperature</h1>
+<p><strong>Langevin dynamics</strong> is gradient flow plus random kicks. It is the physicist's model of a particle in a heat bath, and the standard analogy for minibatch SGD.</p>
+<h2 id="from-random-walk-to-brownian-motion">From random walk to Brownian motion</h2>
+<p>Take a step of $\pm\sqrt{\Delta t}$, with equal probability, every $\Delta t$. After time $t$ there have been $t/\Delta t$ independent steps, so by the central limit theorem the position is Gaussian with mean $0$ and variance $t$. In the limit $\Delta t \to 0$ this is <strong>Brownian motion</strong> $W_t$. Its increments $dW_t$ are independent Gaussians with variance $dt$. Distance travelled grows like $\sqrt t$, not $t$: the hallmark of diffusion.</p>
+<h2 id="the-langevin-equation">The Langevin equation</h2>
+<p>Add noise of strength set by a temperature $T$ to gradient flow:</p>
+<p>$$dw = -\nabla L(w)\, dt + \sqrt{2T}\; dW_t .$$</p>
+<p>The gradient pulls the particle downhill and the noise kicks it around. Discretized with step $\eta$, this reads $w_{t+1} = w_t - \eta\nabla L(w_t) + \sqrt{2T\eta}\,\xi_t$ with $\xi_t$ standard Gaussian.</p>
+<h2 id="it-samples-the-boltzmann-distribution">It samples the Boltzmann distribution</h2>
+<p>Run long enough, the particle's position is distributed as</p>
+<p>$$p(w) \propto e^{-L(w)/T},$$</p>
+<p>the Boltzmann distribution with the loss as energy. <strong>Check in 1-D:</strong> for $L = \frac12 \lambda w^2$, the Langevin equation is a pulled-back random walk, and its stationary distribution is a Gaussian with variance $T/\lambda$, exactly $e^{-\lambda w^2/2T}$.</p>
+<p>That variance says a basin with low curvature $\lambda$ (flat) is wider and holds more probability than a sharp one of the same depth. At low $T$ the deepest basin wins. At high $T$ the widest basin can win: the free energy $F = E - TS$ with basin width playing the role of entropy.</p>
+<h2 id="sgd-as-langevin-dynamics-and-where-it-fails">SGD as Langevin dynamics, and where it fails</h2>
+<p>A minibatch gradient is the full gradient plus noise with covariance $\approx \Sigma/B$. Over many small steps, SGD looks like Langevin dynamics with an effective temperature $T \propto \eta/B$. This is why "more noise, flatter minima" is a reasonable first guess. The analogy has limits:</p>
+<ul>
+<li>SGD noise is not isotropic or constant. Its covariance follows the per-example gradients, and it vanishes at a minimum that fits every example.</li>
+<li>Whether SGD can <em>stay</em> in a minimum is decided step by step, by kicks of variance $\propto \eta^2/B$, not only by the ratio $\eta/B$.</li>
+<li>Training is stopped long before any equilibrium is reached.</li>
+</ul>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><a class="xref" href="../index.html#concept=hyperparameter-disentangle"><em>Hyperparameters Decide Which Minima Are Reachable</em></a>: SGD as learning at a temperature, and why the fixed-$\eta/B$ test fails.</li>
+<li><a class="xref" href="statistical-mechanics-basics.html"><em>Statistical Mechanics Basics</em></a>: the Boltzmann distribution it samples.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

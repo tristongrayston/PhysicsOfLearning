@@ -13,4 +13,7 @@ content:
   markdown: content/energy-based-models.md
 goals:
   - Explain why a symmetric-weight update can only lower a quadratic energy
-resources: []
+  - Relate an energy to a probability through $p(s) \propto e^{-E(s)}$, and describe a Boltzmann machine
+resources:
+  - title: MacKay — Information Theory, Inference, and Learning Algorithms, ch. 42–43
+    url: https://www.inference.org.uk/itila/book.html

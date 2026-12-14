@@ -1,10 +1,10 @@
 # Symmetry, Noether & Symmetry Breaking
 
-A **symmetry** of a function $L(\theta)$ is a transformation $\theta \to g\theta$ that leaves it unchanged, $L(g\theta) = L(\theta)$. Symmetries come in two kinds: **discrete** (a sign flip $\phi \to -\phi$, a permutation) and **continuous** (rotations, rescalings), which can be applied in arbitrarily small amounts.
+A **symmetry** of a function $L(w)$ is a transformation $w \to gw$ that leaves it unchanged, $L(gw) = L(w)$. Symmetries come in two kinds: **discrete** (a sign flip $\phi \to -\phi$, a permutation) and **continuous** (rotations, rescalings), which can be applied in arbitrarily small amounts.
 
 ## Noether's theorem
 
-Every continuous symmetry of a system's dynamics comes with a **conserved quantity**: something that stays fixed along every trajectory. In mechanics, translation symmetry conserves momentum and time symmetry conserves energy. The same logic applies to gradient flow $\dot\theta = -\nabla L(\theta)$. If $L$ is invariant under a one-parameter family of transformations, the gradient is orthogonal to that family, and a corresponding quantity is conserved during training.
+Every continuous symmetry of a system's dynamics comes with a **conserved quantity**: something that stays fixed along every trajectory. In mechanics, translation symmetry conserves momentum and time symmetry conserves energy. The same logic applies to gradient flow $\dot w = -\nabla L(w)$. If $L$ is invariant under a one-parameter family of transformations, the gradient is orthogonal to that family, and a corresponding quantity is conserved during training. For example, $L(a, b) = \ell(ab)$ is unchanged by $(a, b) \to (ca, b/c)$, and under gradient flow $a^2 - b^2$ stays constant. *Parameter Symmetries & Conserved Quantities* works this out in three lines.
 
 ## Spontaneous symmetry breaking
 

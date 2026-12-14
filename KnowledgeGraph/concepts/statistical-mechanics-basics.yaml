@@ -6,9 +6,15 @@ prerequisites:
   - id: probability-basics
     type: hard
     reason: The Boltzmann distribution is a probability distribution over microstates.
+  - id: entropy-information
+    type: hard
+    reason: The free energy $F = E - TS$ uses the entropy.
 content:
   markdown: content/statistical-mechanics-basics.md
 goals:
   - Write $p(s) = e^{-\beta H(s)}/Z$ and explain the role of $\beta$
   - Relate the partition function to the free energy $F = -\beta^{-1}\log Z$
-resources: []
+  - Derive $\langle H\rangle = -\partial \ln Z/\partial\beta$ and $F = \langle H\rangle - TS$
+resources:
+  - title: Sethna — Entropy, Order Parameters, and Complexity (free online)
+    url: https://sethna.lassp.cornell.edu/statistical_mechanics/

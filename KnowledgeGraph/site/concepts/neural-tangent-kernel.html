@@ -16,14 +16,20 @@
 <p>This is linear in $w$, though not in $x$. Training the linearized model by gradient descent is a <strong>kernel method</strong> with the <strong>neural tangent kernel</strong></p>
 <p>$$\Theta(x, x') = \nabla_w f(x)\cdot\nabla_w f(x').$$</p>
 <p>$\Theta(x, x')$ measures how much a gradient step on input $x$ moves the output on input $x'$.</p>
+<p>The linearized model is a kernel model with features $\phi(x) = \nabla_w f(x; w_0)$ (see <a class="xref" href="kernel-methods.html"><em>Kernel Methods</em></a>). Under gradient flow on squared error, the prediction at any input $x$ moves as</p>
+<p>$$\frac{d f(x)}{dt} = -\sum_i \Theta(x, x_i)\,\big(f(x_i) - y_i\big).$$</p>
+<h2 id="two-worked-kernels">Two worked kernels</h2>
+<ul>
+<li><strong>A linear model</strong> $f(x) = w \cdot x$ has $\nabla_w f = x$, so $\Theta(x, x') = x \cdot x'$, the input Gram matrix. It never changes, whatever $w$ is: linear regression is always "lazy".</li>
+<li><strong>A two-layer scalar network</strong> $f(x) = abx$ has $\nabla_{(a,b)} f = (bx, ax)$, so $\Theta(x, x') = (a^2 + b^2)\, x x'$. The kernel's <em>shape</em> is fixed, but its <em>scale</em> $a^2 + b^2$ grows as training moves $a$ and $b$ from a small initialization to the valley $ab = s$. A tiny kernel means slow learning at first, the initial plateau. In wider networks the kernel can also change shape, which is feature learning.</li>
+</ul>
 <h2 id="when-the-kernel-stays-fixed">When the kernel stays fixed</h2>
 <p>In the infinite-width limit with standard scaling, or whenever the output is scaled up by a large factor $\alpha$, the parameters reach a minimizer before $\Theta$ changes appreciably. Training is then exactly kernel regression with the initial kernel. This is the <strong>lazy</strong> regime: the network's features $\nabla_w f$ are fixed at initialization and only reweighted.</p>
 <h2 id="when-it-doesnt">When it doesn't</h2>
 <p>If the kernel changes during training, the network is <strong>learning features</strong>. The kernel can rotate toward the task (silent alignment) and grow in scale, so the final kernel differs from the initial one.</p>
 <h2 id="where-it-shows-up">Where it shows up</h2>
 <ul>
-<li><em>Solution Biases</em>: lazy training as linearization around $w_0$, and fine-tuning described by the same linearization (Malladi et al. 2023).</li>
-<li><em>Limits of Learning</em>: the lazy/NTK side of rich vs lazy.</li>
+<li><a class="xref" href="../index.html#concept=solution-biases"><em>Solution Biases</em></a>: lazy training as linearization around $w_0$, and fine-tuning described by the same linearization (Malladi et al. 2023).</li>
 </ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

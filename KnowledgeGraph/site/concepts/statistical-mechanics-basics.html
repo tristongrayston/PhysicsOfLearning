@@ -18,6 +18,14 @@
 <li>High temperature ($\beta \to 0$): all states are equally likely.</li>
 </ul>
 <p>The <strong>free energy</strong> $F = -\beta^{-1}\log Z$ summarises the system; derivatives of $\log Z$ give averages such as mean energy and magnetisation.</p>
+<h2 id="averages-from-kgmath8kgmath">Averages from $\log Z$</h2>
+<p>Differentiate $\ln Z$ with respect to $\beta$:</p>
+<p>$$-\frac{\partial \ln Z}{\partial \beta} = -\frac{1}{Z}\frac{\partial Z}{\partial\beta} = \frac{1}{Z}\sum_s H(s)\, e^{-\beta H(s)} = \sum_s p(s)\, H(s) = \langle H \rangle .$$</p>
+<p>The mean energy falls out of a single derivative. Adding a field term $-h\sum_i s_i$ to $H$ and differentiating with respect to $h$ gives the magnetisation the same way. This is why so much of statistical mechanics is the art of computing $Z$.</p>
+<h2 id="entropy-and-kgmath16kgmath">Entropy and $F = E - TS$</h2>
+<p>The <strong>entropy</strong> of the distribution is $S = -k_B \sum_s p(s)\ln p(s)$, the log of the effective number of microstates the system occupies (see <a class="xref" href="entropy-information.html"><em>Entropy, KL Divergence &amp; Cross-Entropy</em></a>). Substitute $\ln p(s) = -\beta H(s) - \ln Z$:</p>
+<p>$$S = k_B\left(\beta\langle H\rangle + \ln Z\right) \quad\Longrightarrow\quad F = -k_B T \ln Z = \langle H \rangle - T S .$$</p>
+<p>The free energy is energy minus temperature times entropy. At low $T$ the system lowers $F$ by finding low-energy states. At high $T$ it lowers $F$ by spreading over as many states as possible, even if they cost energy. This competition is behind every phase transition in this course.</p>
 <h2 id="symbols">Symbols</h2>
 <ul>
 <li>$s$: a <strong>microstate</strong>, one complete description of the system (for $N$ spins, the value of every spin).</li>
@@ -28,11 +36,11 @@
 <li>$Z$: the <strong>partition function</strong>, the normalizer that makes the probabilities sum to 1.</li>
 </ul>
 <h2 id="the-catch">The catch</h2>
-<p>$Z$ sums over every microstate: $2^N$ terms for $N$ two-state units. When the units interact this sum cannot be done directly, which is what <em>Mean-Field Theory</em> and the <em>Variational Free Energy</em> approximate.</p>
+<p>$Z$ sums over every microstate: $2^N$ terms for $N$ two-state units. When the units interact this sum cannot be done directly, which is what <a class="xref" href="../index.html#concept=mean-field-theory"><em>Mean-Field Theory</em></a> and the <a class="xref" href="variational-free-energy.html"><em>Variational Free Energy</em></a> approximate.</p>
 <h2 id="where-it-goes-next">Where it goes next</h2>
 <ul>
-<li><em>Ising Model &amp; Ferromagnets</em>: the simplest interacting system, and the canonical example for everything above.</li>
-<li><em>Variational Free Energy</em>: the Boltzmann distribution as the minimizer of energy minus temperature times entropy.</li>
+<li><a class="xref" href="ising-model.html"><em>Ising Model &amp; Ferromagnets</em></a>: the simplest interacting system, and the canonical example for everything above.</li>
+<li><a class="xref" href="variational-free-energy.html"><em>Variational Free Energy</em></a>: the Boltzmann distribution as the minimizer of energy minus temperature times entropy.</li>
 </ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

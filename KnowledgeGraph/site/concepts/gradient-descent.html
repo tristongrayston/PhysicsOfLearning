@@ -11,16 +11,58 @@
 <nav class="doc-nav"><a href="../index.html#concept=gradient-descent">&larr; Back to graph</a></nav>
 <article class="doc-body">
 <h1 id="gradient-descent">Gradient Descent</h1>
-<p>Given a loss $L(\theta)$, gradient descent iterates</p>
-<p>$$\theta_{t+1} = \theta_t - \eta\, \nabla L(\theta_t),$$</p>
-<p>where $\eta &gt; 0$ is the learning rate.</p>
+<p>Given a loss $L(w)$ over parameters $w$, gradient descent repeats</p>
+<p>$$w_{t+1} = w_t - \eta\, \nabla L(w_t),$$</p>
+<p>where $\eta &gt; 0$ is the <strong>learning rate</strong> (step size). The gradient points uphill, so each step moves a little way downhill. Near $w_t$ the loss is approximately linear, $L(w_t + \delta) \approx L(w_t) + \nabla L \cdot \delta$, and among steps of a given length, $\delta \propto -\nabla L$ lowers it the most.</p>
+<h2 id="worked-example-choosing-the-step-size">Worked example: choosing the step size</h2>
+<p>Take $L(w) = w^2$, so $\nabla L = 2w$ and the update is $w_{t+1} = (1 - 2\eta)\, w_t$. From $w_0 = 1$:</p>
+<table>
+<thead>
+<tr>
+<th>$\eta$</th>
+<th>factor $1 - 2\eta$</th>
+<th>iterates</th>
+<th>behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0.1$</td>
+<td>$0.8$</td>
+<td>$1, 0.8, 0.64, 0.51, \dots$</td>
+<td>converges slowly</td>
+</tr>
+<tr>
+<td>$0.5$</td>
+<td>$0$</td>
+<td>$1, 0, 0, \dots$</td>
+<td>jumps to the minimum in one step</td>
+</tr>
+<tr>
+<td>$0.75$</td>
+<td>$-0.5$</td>
+<td>$1, -0.5, 0.25, -0.125, \dots$</td>
+<td>overshoots, oscillates, converges</td>
+</tr>
+<tr>
+<td>$1.1$</td>
+<td>$-1.2$</td>
+<td>$1, -1.2, 1.44, -1.73, \dots$</td>
+<td>diverges</td>
+</tr>
+</tbody>
+</table>
+<p>Too small is slow, and too large overshoots and blows up. The boundary, here $\eta = 1$, is $2/\lambda$ for curvature $\lambda$ (see <a class="xref" href="hessian-curvature.html"><em>Hessian &amp; Curvature</em></a>).</p>
 <h2 id="gradient-flow">Gradient flow</h2>
-<p>As $\eta \to 0$ the iterates follow the ODE $\frac{d\theta}{dt} = -\nabla L(\theta)$, called gradient flow. Most analytic results about learning dynamics are stated for it; see the Gradient Flow concept for the limit, its properties, and when gradient descent departs from it.</p>
+<p>As $\eta \to 0$ the iterates follow the ODE $\frac{dw}{dt} = -\nabla L(w)$, called gradient flow. Most analytic results about learning dynamics are stated for it; see <a class="xref" href="gradient-flow.html"><em>Gradient Flow</em></a> for the limit, its properties, and when gradient descent departs from it.</p>
 <h2 id="variants">Variants</h2>
 <ul>
-<li><strong>Stochastic gradient descent</strong> uses a minibatch estimate of $\nabla L$.</li>
-<li><strong>Full-batch</strong> gradient descent uses the exact gradient; it is the setting of the edge-of-stability phenomenon.</li>
+<li><strong>Full-batch</strong> gradient descent uses the exact gradient of the training loss; it is the setting of the edge-of-stability phenomenon.</li>
+<li><strong>Stochastic (minibatch) gradient descent (SGD)</strong> estimates the gradient from a random <strong>minibatch</strong> of $B$ examples each step. One pass through the whole training set is an <strong>epoch</strong>.</li>
+<li><strong>Momentum and Adam</strong> reuse past gradients to smooth and rescale the steps.</li>
 </ul>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<p>Every notebook trains with it. <a class="xref" href="gradient-flow.html"><em>Gradient Flow</em></a>, <a class="xref" href="hessian-curvature.html"><em>Hessian &amp; Curvature</em></a>, <a class="xref" href="descent-lemma.html"><em>Descent Lemma &amp; β-Smoothness</em></a> and <a class="xref" href="gradient-noise.html"><em>Minibatch Gradient Noise</em></a> each study one aspect of it.</p>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>

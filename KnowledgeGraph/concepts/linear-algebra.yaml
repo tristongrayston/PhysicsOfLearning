@@ -1,6 +1,6 @@
 id: linear-algebra
 title: Linear Algebra Basics
-summary: Vectors, matrices, matrix products, inner products and norms — the language every model in this course is written in.
+summary: Vectors, matrices, inner products and norms, bases and projections, inverse, trace, Frobenius norm and eigenvalues. The language every model in this course is written in.
 tags: [math]
 prerequisites: []
 content:
@@ -8,6 +8,7 @@ content:
 goals:
   - Multiply matrices and interpret a matrix as a linear map
   - Compute inner products, norms, and outer products
+  - Use orthonormal bases, inverses, traces and the Frobenius norm, and find the eigenvalues of a $2\times2$ matrix
   - State the Cauchy–Schwarz inequality and the Rayleigh bound $\lambda_{\min}\lVert x\rVert^2 \le x^\top A x \le \lambda_{\max}\lVert x\rVert^2$
 resources:
   - title: 3Blue1Brown — Essence of Linear Algebra

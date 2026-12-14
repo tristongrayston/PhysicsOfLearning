@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropy, KL Divergence &amp; Cross-Entropy</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=entropy-information">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="entropy-kl-divergence-cross-entropy">Entropy, KL Divergence &amp; Cross-Entropy</h1>
+<p>Three quantities built from $-\log p$ connect statistical physics to machine learning: entropy measures uncertainty, KL divergence measures how wrong a model is, and cross-entropy (their sum) is the loss most networks are trained on. This page gives the core ideas only.</p>
+<h2 id="surprise">Surprise</h2>
+<p>When an event of probability $p$ happens, its <strong>surprise</strong> (or information) is</p>
+<p>$$I = -\log p .$$</p>
+<p>A certain event ($p = 1$) carries no surprise, and rare events carry a lot. Surprises of independent events add, because probabilities multiply: $-\log(p\,q) = -\log p - \log q$. With $\log_2$ the unit is the <strong>bit</strong>: a fair coin flip carries 1 bit.</p>
+<blockquote>
+<p>For a more in-depth dive, see 3Blue1Brown's <a href="https://www.3blue1brown.com/lessons/wordle"><em>Solving Wordle using information theory</em></a>.</p>
+</blockquote>
+<h2 id="entropy">Entropy</h2>
+<p>The <strong>entropy</strong> of a distribution is its average surprise:</p>
+<p>$$S[p] = -\sum_x p(x) \log p(x) .$$</p>
+<p>It is $0$ when one outcome is certain, and it is largest, $\log n$, when all $n$ outcomes are equally likely. If a system is equally likely to be in any of $\Omega$ states, its entropy is exactly $\log \Omega$. So entropy is the log of the <em>number of states the system effectively occupies</em>.</p>
+<p>Physicists write the same formula with a factor of Boltzmann's constant, $S = -k_B \sum_s p(s)\ln p(s)$ (the Gibbs entropy). This is the $S$ in the free energy $F = E - TS$: at high temperature, the system favours states that are numerous (high $S$) over states that are low in energy.</p>
+<blockquote>
+<p>For a more in-depth dive, see 3Blue1Brown's <a href="https://www.3blue1brown.com/lessons/wordle"><em>Solving Wordle using information theory</em></a>, which builds entropy as expected information.</p>
+</blockquote>
+<h2 id="kl-divergence">KL divergence</h2>
+<p>Suppose the data come from $p$ but your model says $q$. The <strong>Kullback–Leibler divergence</strong> is the extra surprise you suffer, on average, from using the wrong distribution:</p>
+<p>$$\mathrm{KL}(p \,\|\, q) = \sum_x p(x) \log \frac{p(x)}{q(x)} .$$</p>
+<p>It is never negative, and it is zero only when $q = p$. <strong>Proof:</strong> $-\log$ is convex, so Jensen's inequality ($\mathbb{E}[f(X)] \ge f(\mathbb{E}[X])$ for convex $f$) gives</p>
+<p>$$\mathrm{KL}(p\,\|\,q) = \mathbb{E}_p\!\left[-\log\frac{q}{p}\right] \ge -\log \mathbb{E}_p\!\left[\frac{q}{p}\right] = -\log \sum_x q(x) = -\log 1 = 0 .$$</p>
+<p>KL is not symmetric, $\mathrm{KL}(p\|q) \ne \mathrm{KL}(q\|p)$ in general, so it is not a distance in the geometric sense.</p>
+<blockquote>
+<p>For a more in-depth dive, see 3Blue1Brown's <a href="https://www.3blue1brown.com/lessons/cross-entropy"><em>Cross-entropy: Compression ratios as loss functions</em></a>, which covers cross-entropy and its relationship to KL divergence.</p>
+</blockquote>
+<h2 id="cross-entropy">Cross-entropy</h2>
+<p>The <strong>cross-entropy</strong> is the average surprise of the data measured with the model's probabilities:</p>
+<p>$$H(p, q) = -\sum_x p(x)\log q(x) = S[p] + \mathrm{KL}(p \,\|\, q) .$$</p>
+<p>Training a classifier or language model minimizes the cross-entropy loss, $-\frac1N\sum_i \log q(y_i \mid x_i)$, the average surprise of the true labels. The formula above says what that achieves: $S[p]$ is fixed by the data, so minimizing cross-entropy is the same as minimizing the KL divergence from the true distribution to the model.</p>
+<p><strong>The entropy floor.</strong> Since KL $\ge 0$, cross-entropy can never go below $S[p]$. Natural language is genuinely unpredictable (many next words are plausible), so its entropy is positive, and no language model, however large, can push its loss below that floor.</p>
+<blockquote>
+<p>For a more in-depth dive, see 3Blue1Brown's <a href="https://www.3blue1brown.com/lessons/cross-entropy"><em>Cross-entropy: Compression ratios as loss functions</em></a>.</p>
+</blockquote>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><a class="xref" href="statistical-mechanics-basics.html"><em>Statistical Mechanics Basics</em></a> and <a class="xref" href="ising-model.html"><em>Ising Model &amp; Ferromagnets</em></a>: entropy in $F = E - TS$.</li>
+<li><a class="xref" href="variational-free-energy.html"><em>Variational Free Energy</em></a>: $F[q] - F = k_B T\,\mathrm{KL}(q\,\|\,p)$.</li>
+<li><a class="xref" href="neural-network-basics.html"><em>Neural Network Basics</em></a>: the cross-entropy loss.</li>
+<li><a class="xref" href="../index.html#concept=scaling-laws"><em>Loss Is Set by Scale</em></a>: language-model loss is cross-entropy, and the entropy floor bounds the scaling law.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

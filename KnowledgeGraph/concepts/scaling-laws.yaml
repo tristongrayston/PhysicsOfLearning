@@ -25,6 +25,12 @@ prerequisites:
   - id: hierarchical-data
     type: soft
     reason: Structured data with discrete parts underlies the quantization model.
+  - id: architectures
+    type: hard
+    reason: Kaplan et al.'s models are transformers, and the depth experiment compares architectures.
+  - id: entropy-information
+    type: soft
+    reason: Loss is cross-entropy, bounded below by the entropy of the data.
 content:
   notebook: ../Core_Concepts/Loss_Is_Set_By_Scale.py
 goals:

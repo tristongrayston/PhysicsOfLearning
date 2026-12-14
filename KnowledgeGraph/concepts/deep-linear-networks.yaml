@@ -12,6 +12,12 @@ prerequisites:
   - id: neural-network-basics
     type: hard
     reason: The model is a two-layer network with identity activation.
+  - id: dynamical-systems
+    type: hard
+    reason: Each mode obeys the logistic equation, whose solution is the sigmoid learning curve.
+  - id: probability-basics
+    type: soft
+    reason: Whitened inputs are defined by their covariance.
 content:
   markdown: content/deep-linear-networks.md
 goals:

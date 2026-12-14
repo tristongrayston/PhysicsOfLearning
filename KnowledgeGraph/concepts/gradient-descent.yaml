@@ -9,5 +9,9 @@ prerequisites:
 content:
   markdown: content/gradient-descent.md
 goals:
-  - Write the update $\theta_{t+1} = \theta_t - \eta \nabla L(\theta_t)$
-resources: []
+  - Write the update $w_{t+1} = w_t - \eta \nabla L(w_t)$ and explain why it moves downhill
+  - Predict whether gradient descent on $L = w^2$ converges, oscillates or diverges for a given $\eta$
+  - Distinguish full-batch, minibatch and stochastic gradient descent
+resources:
+  - title: 3Blue1Brown — Gradient descent, how neural networks learn
+    url: https://www.3blue1brown.com/lessons/gradient-descent

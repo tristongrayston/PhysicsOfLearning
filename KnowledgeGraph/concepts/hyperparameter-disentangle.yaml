@@ -1,15 +1,12 @@
 id: hyperparameter-disentangle
 title: Hyperparameters Decide Which Minima Are Reachable
-# TODO: rewrite summary and goals around the claim "hyperparameters decide which minima are reachable".
-summary: Full-batch gradient descent drives sharpness up to $2/\eta$ and then hovers there — the edge of stability — coupling the learning rate to the loss geometry.
+summary: Step size and batch size are not just engineering knobs; they decide which minima training can reach. A step size $\eta$ caps the sharpness at $2/\eta$ (the edge of stability), and smaller batches make sharp minima unstable, so two converging runs can end at different solutions.
 tags: [course, optimization]
+aliases: [Hyperparameters Decide Reachable Minima]
 prerequisites:
   - id: hessian-curvature
     type: hard
     reason: Edge of stability is defined via the top Hessian eigenvalue.
-  - id: limits-of-learning
-    type: soft
-    reason: Both study how hyperparameters change the training regime.
   - id: gradient-noise
     type: hard
     reason: The batch-size section measures the gradient noise scale.
@@ -37,10 +34,15 @@ prerequisites:
   - id: parameter-symmetries
     type: soft
     reason: The dispute uses a rescaling symmetry to change sharpness without changing the function.
+  - id: langevin-dynamics
+    type: soft
+    reason: The physics analogy treats SGD as Langevin dynamics at a temperature.
 content:
   notebook: ../Core_Concepts/Hyperparameters_Decide_Reachable_Minima.py
 goals:
-  - Describe progressive sharpening and the edge of stability
+  - Describe progressive sharpening and the edge of stability, and why the sharpness stays at $2/\eta$
+  - Derive the steps–samples tradeoff and the critical batch size from the gradient noise scale
+  - Explain why smaller batches end in flatter minima, and where the SGD-as-temperature picture fails
 resources:
   - title: Cohen et al. (2021) — Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability
     url: https://arxiv.org/abs/2103.00065

@@ -11,9 +11,9 @@
 <nav class="doc-nav"><a href="../index.html#concept=symmetry">&larr; Back to graph</a></nav>
 <article class="doc-body">
 <h1 id="symmetry-noether-symmetry-breaking">Symmetry, Noether &amp; Symmetry Breaking</h1>
-<p>A <strong>symmetry</strong> of a function $L(\theta)$ is a transformation $\theta \to g\theta$ that leaves it unchanged, $L(g\theta) = L(\theta)$. Symmetries come in two kinds: <strong>discrete</strong> (a sign flip $\phi \to -\phi$, a permutation) and <strong>continuous</strong> (rotations, rescalings), which can be applied in arbitrarily small amounts.</p>
+<p>A <strong>symmetry</strong> of a function $L(w)$ is a transformation $w \to gw$ that leaves it unchanged, $L(gw) = L(w)$. Symmetries come in two kinds: <strong>discrete</strong> (a sign flip $\phi \to -\phi$, a permutation) and <strong>continuous</strong> (rotations, rescalings), which can be applied in arbitrarily small amounts.</p>
 <h2 id="noethers-theorem">Noether's theorem</h2>
-<p>Every continuous symmetry of a system's dynamics comes with a <strong>conserved quantity</strong>: something that stays fixed along every trajectory. In mechanics, translation symmetry conserves momentum and time symmetry conserves energy. The same logic applies to gradient flow $\dot\theta = -\nabla L(\theta)$. If $L$ is invariant under a one-parameter family of transformations, the gradient is orthogonal to that family, and a corresponding quantity is conserved during training.</p>
+<p>Every continuous symmetry of a system's dynamics comes with a <strong>conserved quantity</strong>: something that stays fixed along every trajectory. In mechanics, translation symmetry conserves momentum and time symmetry conserves energy. The same logic applies to gradient flow $\dot w = -\nabla L(w)$. If $L$ is invariant under a one-parameter family of transformations, the gradient is orthogonal to that family, and a corresponding quantity is conserved during training. For example, $L(a, b) = \ell(ab)$ is unchanged by $(a, b) \to (ca, b/c)$, and under gradient flow $a^2 - b^2$ stays constant. <a class="xref" href="parameter-symmetries.html"><em>Parameter Symmetries &amp; Conserved Quantities</em></a> works this out in three lines.</p>
 <h2 id="spontaneous-symmetry-breaking">Spontaneous symmetry breaking</h2>
 <p>A symmetric function can have minima that are <em>not</em> individually symmetric. Take $L(\phi) = -\tfrac{r}{2}\phi^2 + \tfrac14\phi^4$ with $r &gt; 0$. The function is unchanged under $\phi \to -\phi$, but the symmetric point $\phi = 0$ is unstable and the two minima sit at $\phi = \pm\sqrt{r}$. A system that starts near $0$ must fall into one of them, and so it "breaks" the symmetry.</p>
 <ul>
@@ -22,8 +22,8 @@
 </ul>
 <h2 id="where-it-shows-up">Where it shows up</h2>
 <ul>
-<li><em>Networks Learn Coarse Concepts First</em>: each mode's balanced loss $\tfrac12(s - a^2)^2$ has a pitchfork at the origin, and degenerate blocks of modes have rotational (Goldstone) freedom.</li>
-<li><em>Solution Biases</em>: Noether's theorem turns the rescaling symmetry of a two-layer network into the conserved imbalance that decides rich vs lazy training.</li>
+<li><a class="xref" href="../index.html#concept=semantic-development"><em>Networks Learn Coarse Concepts First</em></a>: each mode's balanced loss $\tfrac12(s - a^2)^2$ has a pitchfork at the origin, and degenerate blocks of modes have rotational (Goldstone) freedom.</li>
+<li><a class="xref" href="../index.html#concept=solution-biases"><em>Solution Biases</em></a>: Noether's theorem turns the rescaling symmetry of a two-layer network into the conserved imbalance that decides rich vs lazy training.</li>
 </ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

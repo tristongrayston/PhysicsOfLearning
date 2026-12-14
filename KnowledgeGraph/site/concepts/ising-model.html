@@ -51,7 +51,7 @@
 </table>
 <p>More realistic models of ferromagnets let each moment point in any direction: the XY model (2D vectors) and the Heisenberg model (3D vectors). The Ising model is the simplest member of this family.</p>
 <h2 id="energy-against-entropy-the-phase-transition">Energy against entropy: the phase transition</h2>
-<p>At temperature $T$ the system minimizes its free energy $F = E - TS$.</p>
+<p>At temperature $T$ the system minimizes its free energy $F = E - TS$, where $S$ is the entropy, the log of the number of configurations it effectively occupies (see <a class="xref" href="statistical-mechanics-basics.html"><em>Statistical Mechanics Basics</em></a>).</p>
 <ul>
 <li><strong>Low $T$:</strong> the energy term wins, so the spins align (for $J &gt; 0$) and $m \neq 0$.</li>
 <li><strong>High $T$:</strong> the entropy term wins. Far more configurations are disordered than aligned, so $m = 0$.</li>
@@ -61,10 +61,10 @@
 <p>Each spin's preferred direction depends on its neighbours, which depend on theirs. Nothing factorizes, so the partition function $Z = \sum_s e^{-\beta H(s)}$ is a sum over $2^N$ configurations. Exact solutions exist only in 1D and in 2D at $h = 0$. Everywhere else we approximate, most simply with mean-field theory.</p>
 <h2 id="where-it-shows-up">Where it shows up</h2>
 <ul>
-<li><em>Mean-Field Theory</em>: the worked example for replacing neighbours by their average.</li>
-<li><em>Phase Transitions &amp; Landau Theory</em>: the standard example of an order–disorder transition.</li>
-<li><em>Hopfield Networks</em>: an Ising model whose couplings are learned to store patterns. Its storage capacity is analysed with spin-glass methods.</li>
-<li><em>Criticality at Initialization</em>: the ordered-to-chaotic transition of deep networks behaves like a ferromagnet, with the weight variance playing the role of temperature.</li>
+<li><a class="xref" href="../index.html#concept=mean-field-theory"><em>Mean-Field Theory</em></a>: the worked example for replacing neighbours by their average.</li>
+<li><a class="xref" href="phase-transitions.html"><em>Phase Transitions &amp; Landau Theory</em></a>: the standard example of an order–disorder transition.</li>
+<li><a class="xref" href="../index.html#concept=hopfield-networks"><em>Hopfield Networks</em></a>: an Ising model whose couplings are learned to store patterns. Its storage capacity is analysed with spin-glass methods.</li>
+<li><a class="xref" href="initialization-criticality.html"><em>Criticality at Initialization</em></a>: the ordered-to-chaotic transition of deep networks behaves like a ferromagnet, with the weight variance playing the role of temperature.</li>
 </ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

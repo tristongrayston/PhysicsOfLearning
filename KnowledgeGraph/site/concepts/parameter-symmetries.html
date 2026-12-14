@@ -21,14 +21,19 @@
 <h2 id="conserved-quantities">Conserved quantities</h2>
 <p>By Noether's theorem, a continuous symmetry gives a quantity conserved under gradient flow (Kunin et al. 2021). For the rescaling symmetry of a two-layer network it is the <strong>imbalance</strong></p>
 <p>$$Q = W_1 W_1^\top - W_2^\top W_2, \qquad \frac{dQ}{dt} = 0.$$</p>
+<p><strong>Derivation for one mode.</strong> Take $f(x) = abx$, so the loss depends on $a$ and $b$ only through $u = ab$: $L = \ell(ab)$. Gradient flow gives</p>
+<p>$$\frac{da}{dt} = -\ell'(u)\, b, \qquad \frac{db}{dt} = -\ell'(u)\, a .$$</p>
+<p>Then $\frac{d}{dt}a^2 = 2a\frac{da}{dt} = -2\ell'(u)\,ab$ and $\frac{d}{dt}b^2 = -2\ell'(u)\,ab$ are equal, so</p>
+<p>$$\frac{d}{dt}\left(a^2 - b^2\right) = 0 .$$</p>
+<p>The link to the symmetry: $L(ca, b/c) = L(a, b)$ for every $c &gt; 0$. Differentiating with respect to $c$ at $c = 1$ gives $a\,\partial_a L - b\,\partial_b L = 0$, and that combination is exactly $-\frac12\frac{d}{dt}(a^2 - b^2)$. The symmetry forces the gradient to have no component that would change $a^2 - b^2$. The matrix version, $W_1 \to AW_1$, $W_2 \to W_2A^{-1}$, gives $Q$ above in the same way.</p>
 <p>Weights with $Q = 0$ are <strong>balanced</strong>: each mode is shared equally between the two layers. Small initializations are nearly balanced. Kunin et al. (2024) show that $Q$, fixed at initialization, controls how quickly a network enters the rich (feature-learning) regime. Weight decay and discrete step sizes break these conservation laws slightly.</p>
 <h2 id="why-it-matters-for-representations">Why it matters for representations</h2>
 <p>The symmetry lives in <strong>parameter space</strong>, not in function space. Two networks can compute the same function while their hidden layers differ by $A$. Theiss et al. (2026) argue that parameter symmetries determine the geometry of learned representations, which complicates the claim that equal functions imply equal representations.</p>
 <h2 id="where-it-shows-up">Where it shows up</h2>
 <ul>
-<li><em>Networks Learn Coarse Concepts First</em>: reparametrization symmetry, the sign symmetry behind each mode's pitchfork, and the conserved imbalance.</li>
-<li><em>Solution Biases</em>: Noether's theorem and rich vs lazy as a conservation law.</li>
-<li><em>Similar Representations</em>: parameter symmetry as the main dispute with the platonic representation hypothesis.</li>
+<li><a class="xref" href="../index.html#concept=semantic-development"><em>Networks Learn Coarse Concepts First</em></a>: reparametrization symmetry, the sign symmetry behind each mode's pitchfork, and the conserved imbalance.</li>
+<li><a class="xref" href="../index.html#concept=solution-biases"><em>Solution Biases</em></a>: Noether's theorem and rich vs lazy as a conservation law.</li>
+<li><a class="xref" href="../index.html#concept=similar-representations"><em>Similar Representations</em></a>: parameter symmetry as the main dispute with the platonic representation hypothesis.</li>
 </ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

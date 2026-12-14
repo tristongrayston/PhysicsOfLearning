@@ -6,6 +6,9 @@ prerequisites:
   - id: statistical-mechanics-basics
     type: hard
     reason: Its behaviour at temperature $T$ is the Boltzmann distribution over spin configurations.
+  - id: entropy-information
+    type: soft
+    reason: The order–disorder transition is energy against entropy.
 content:
   markdown: content/ising-model.md
 goals:

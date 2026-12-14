@@ -1,7 +1,7 @@
 id: hopfield-networks
 title: Hopfield Networks
 summary: A recurrent network of binary neurons with symmetric Hebbian weights that stores patterns as energy minima and retrieves them as associative memory.
-tags: [course, memory, physics]
+tags: [physics, memory]
 prerequisites:
   - id: energy-based-models
     type: hard
@@ -15,6 +15,9 @@ prerequisites:
   - id: ising-model
     type: soft
     reason: A Hopfield network is an Ising model whose couplings $J_{ij}$ are learned (Hebbian) rather than fixed.
+  - id: probability-basics
+    type: soft
+    reason: The stability argument treats crosstalk as a sum of independent $\pm 1$ terms.
 content:
   notebook: ../Week2_3/Hopfield_Networks.py
 goals:

@@ -12,6 +12,9 @@ prerequisites:
   - id: gradient-flow
     type: soft
     reason: Noether's theorem for learning is stated along gradient-flow trajectories.
+  - id: dynamical-systems
+    type: hard
+    reason: Spontaneous symmetry breaking is a pitchfork bifurcation.
 content:
   markdown: content/symmetry.md
 goals:

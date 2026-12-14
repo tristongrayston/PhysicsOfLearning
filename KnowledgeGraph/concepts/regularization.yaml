@@ -1,0 +1,20 @@
+id: regularization
+title: Regularization & Weight Decay
+summary: Steering training toward simpler solutions. Weight decay shrinks every weight each step; minimum-norm solutions arise explicitly from it or implicitly from gradient descent; early stopping acts similarly. Weight decay also breaks conservation laws and drives a Landau transition in deep linear networks.
+tags: [ml, optimization]
+prerequisites:
+  - id: gradient-descent
+    type: hard
+    reason: Weight decay is a modification of the gradient step.
+  - id: generalization
+    type: hard
+    reason: Regularization exists to choose solutions that generalize.
+content:
+  markdown: content/regularization.md
+goals:
+  - Write the gradient step with weight decay and explain the shrink factor $1 - \eta\lambda$
+  - Explain what a minimum-norm solution is and two ways training reaches it
+  - Describe how weight decay changes conservation laws and the deep-linear-network modes
+resources:
+  - title: Goodfellow, Bengio & Courville — Deep Learning, ch. 7 (Regularization)
+    url: https://www.deeplearningbook.org/contents/regularization.html

@@ -26,4 +26,3 @@ To compare *subspaces*, for example learned singular vectors against the data's,
 
 - *Similar Representations*: RSMs, linear CKA and linear-map $R^2$ between networks.
 - *Networks Learn Coarse Concepts First*: principal angles between learned and true mode subspaces.
-- *Universal Phenomena*.

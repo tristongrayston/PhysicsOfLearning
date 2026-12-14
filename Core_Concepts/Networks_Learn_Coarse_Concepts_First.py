@@ -365,16 +365,6 @@ def _(V_data_rows, Vin_hist, ang_V, blocks, get_rot_step, np, plt):
     return
 
 
-@app.cell(hide_code=True)
-def _(mo):
-    mo.md(r"""
-    how would you define that error?
-
-    Because marimo runs automatically, if you redefine the model above, the corresponding cells from below it will run automatically. Is that a bug? Or just something I'm not particularly used to... Probably the latter.
-    """)
-    return
-
-
 @app.cell
 def _(alpha_hist, jnp, plt):
     x_1 = jnp.arange(len(alpha_hist[0]))
@@ -445,7 +435,7 @@ def _(mo):
 
     **Which space the symmetry lives in.** The loss is unchanged under hidden-layer reparametrizations $W_1 \to A W_1$, $W_2 \to W_2 A^{-1}$ for any invertible $A$, because the product $W_2 W_1$ is unchanged. Even a single mode with strength $u = ab$ has a sign symmetry $(a, b) \to (-a, -b)$. Along the balanced direction $a = b$, the loss $\tfrac12(s - a^2)^2 = \text{const} - s\,a^2 + \tfrac12 a^4$ has exactly the form of a Landau free energy with a negative quadratic term: $a = 0$ is unstable, there are two minima at $a = \pm\sqrt{s}$, and leaving the origin picks one. That is a pitchfork bifurcation, the same structure as $\phi \to -\phi$ in Landau theory. So the symmetry is broken in **parameter space**, not in the learned function: both choices give the same map $W_2 W_1$.
 
-    A continuous symmetry comes with a conserved quantity. Under gradient flow, $W_1 W_1^\top - W_2^\top W_2$ (for one mode, $a^2 - b^2$) stays fixed throughout training, and Kunin et al. (2024) show that this conserved imbalance controls how quickly a network enters the rich, feature-learning regime. The same idea, that parameter symmetries shape what a network represents, is the subject of Theiss et al. (2026), discussed in the representation-similarity note (`Week12_13/Similar_Representations.py`).
+    A continuous symmetry comes with a conserved quantity. Under gradient flow, $W_1 W_1^\top - W_2^\top W_2$ (for one mode, $a^2 - b^2$) stays fixed throughout training, and Kunin et al. (2024) show that this conserved imbalance controls how quickly a network enters the rich, feature-learning regime. The same idea, that parameter symmetries shape what a network represents, is the subject of Theiss et al. (2026), discussed in the *Similar Representations Across Networks* notebook (`Core_Concepts/Similar_Representations.py`).
 
     **The Goldstone picture, qualified.** Within a degenerate block of $k$ modes with shared strength $s$, the target block $s\,U_b V_b^\top$ is unchanged under $U_b \to U_b R$, $V_b \to V_b R$ for any rotation $R \in O(k)$. Once training converges, the learned map in that block does not depend on any basis. The basis picked by the initialization is visible only (i) in states where the block is partly learned, and (ii) in the SVD vectors themselves, which are not unique within the block anyway. So the accurate statement is: *while a degenerate block is partly learned, the random initialization picks which directions inside it grow first; the fully learned block is basis-free.* This is why the principal-angle plot above treats each block as a subspace rather than comparing individual vectors.
 
@@ -468,7 +458,7 @@ def _(mo):
     so the quadratic coefficient changes sign at $\lambda_c = s_\alpha / P$. The weight amplitude $a$ is the order parameter, $s_\alpha / P$ plays the role of $T_c$, and $\lambda$ plays the role of temperature. Landau theory then predicts three things, each checked below by training the network at 45 values of $\lambda$:
 
     1. **Landscape (left).** Below $\lambda_c$ the loss is a double well with minima at $a = \pm\sqrt{s - P\lambda}$. At $\lambda_c$ the bottom becomes flat (purely quartic), and above it the only minimum is $a = 0$.
-    2. **Order parameter (middle).** The learned strength $u_\alpha = a^2$ should equal $\max(s_\alpha - P\lambda,\ 0)$, so $a \propto (\lambda_c - \lambda)^{1/2}$, the mean-field exponent $\tfrac12$. Each degenerate block switches off at its own threshold, and the finest distinctions go first.
+    2. **Order parameter (middle).** The learned strength $u_\alpha = a^2$ should equal $\max(s_\alpha - P\lambda,\ 0)$, so $a \propto (\lambda_c - \lambda)^{1/2}$, the mean-field exponent $\tfrac12$. Each degenerate block switches off at its own threshold, and the finest distinctions go first. Read in reverse, lowering $\lambda$ switches the blocks on one at a time, coarsest first: a cascade of phase transitions with the same structure as *deterministic annealing*, where clusters split one at a time as a temperature is lowered (Rose 1998).
     3. **Critical slowing down (right).** The escape rate from the origin is proportional to the gap $s_\alpha - P\lambda$, so the time to learn a mode should diverge as $1/(s_\alpha - P\lambda)$ as $\lambda \to \lambda_c$. The slope $-1$ line is that prediction; the small drift away from it is the $\ln(1/a_0)$ factor.
     """)
     return

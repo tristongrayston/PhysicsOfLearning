@@ -1,0 +1,19 @@
+id: architectures
+title: Network Architectures
+summary: The building blocks beyond a plain fully connected net. ReLU/tanh/sigmoid activations and positive homogeneity, convolutional layers (filter and stride), residual connections and LayerNorm, one-hot inputs and embeddings, and transformers at a one-paragraph level.
+tags: [ml]
+prerequisites:
+  - id: neural-network-basics
+    type: hard
+    reason: Every architecture here is a variation on the fully connected network.
+content:
+  markdown: content/architectures.md
+goals:
+  - Sketch ReLU, tanh and sigmoid, and explain positive homogeneity
+  - Describe what a convolutional layer's filter size and stride do
+  - Explain residual connections, embeddings, and what a transformer language model is trained to do
+resources:
+  - title: Goodfellow, Bengio & Courville — Deep Learning, ch. 6 & 9
+    url: https://www.deeplearningbook.org/
+  - title: 3Blue1Brown — Neural networks series (incl. transformers)
+    url: https://www.3blue1brown.com/topics/neural-networks

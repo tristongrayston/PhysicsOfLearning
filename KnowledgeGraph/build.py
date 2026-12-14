@@ -20,6 +20,11 @@ from the public GitHub repo, so the build never runs them. Add `export: static` 
 `export: wasm` under a concept's `content:` to export that notebook into this site
 instead (needs marimo and the notebook's dependencies).
 
+Cross-references: in a concept page, an italic phrase (*Like This*) that matches a
+concept's title, the part of its title before " (" or " — ", or one of its `aliases`
+becomes a link to that concept. `--check` warns about italic names under a
+"Where it shows up" heading that match no concept.
+
 Node size in the graph grows with a concept's connections (plus a bump for
 notebooks); set `size: <number>` in a concept's YAML to override it.
 
@@ -58,7 +63,7 @@ DEFAULT_OUT = ROOT / "site"
 
 EDGE_TYPES = {"hard", "soft"}
 EXPORT_MODES = {"wasm", "static"}
-ALLOWED_KEYS = {"id", "title", "summary", "tags", "prerequisites", "content", "goals", "resources", "size"}
+ALLOWED_KEYS = {"id", "title", "summary", "tags", "prerequisites", "content", "goals", "resources", "size", "aliases"}
 PAPER_KEYS = {"id", "title", "authors", "year", "url", "used_by"}
 MOLAB = "https://molab.marimo.io/github/"
 
@@ -97,6 +102,9 @@ def load_concepts() -> dict[str, dict]:
         data["goals"] = data.get("goals") or []
         data["resources"] = data.get("resources") or []
         data["content"] = data.get("content") or {}
+        data["aliases"] = data.get("aliases") or []
+        if not all(isinstance(a, str) and a.strip() for a in data["aliases"]):
+            errors.append(f"{cid}: aliases must be a list of non-empty strings")
 
         for p in data["prerequisites"]:
             if not isinstance(p, dict) or "id" not in p:
@@ -211,8 +219,45 @@ def load_papers(concepts: dict[str, dict]) -> list[dict]:
 _MATH_RE = re.compile(r"(\$\$.+?\$\$|\$[^$\n]+?\$)", re.DOTALL)
 
 
-def render_markdown(text: str) -> str:
-    """Render Markdown, shielding $...$ / $$...$$ so KaTeX sees the raw TeX."""
+def _norm(name: str) -> str:
+    return " ".join(name.lower().split())
+
+
+def concept_names(concepts: dict[str, dict]) -> dict[str, str]:
+    """Map every name a page may use for a concept (normalized) to its id."""
+    names: dict[str, str] = {}
+    for cid, c in concepts.items():
+        title = c["title"]
+        for name in (title, title.split(" (")[0], title.split(" — ")[0], *c["aliases"]):
+            names.setdefault(_norm(name), cid)
+    return names
+
+
+_EM_RE = re.compile(r"<em>(.+?)</em>")
+_SHOWS_UP_RE = re.compile(r"^##+\s*Where it (?:shows up|goes next).*?$(.*?)(?=^#|\Z)", re.M | re.S | re.I)
+_ITALIC_RE = re.compile(r"(?<![*\w])\*([^*\n]+?)\*(?![*\w])")
+
+
+def check_crossrefs(concepts: dict[str, dict]) -> list[str]:
+    """Italic names in 'Where it shows up' sections that match no concept."""
+    names = concept_names(concepts)
+    warnings = []
+    for cid, c in concepts.items():
+        if "markdown" not in c["content"]:
+            continue
+        text = (ROOT / c["content"]["markdown"]).read_text(encoding="utf-8")
+        for section in _SHOWS_UP_RE.findall(text):
+            for name in _ITALIC_RE.findall(section):
+                if _norm(name) not in names:
+                    warnings.append(f"{cid}: '*{name}*' under 'Where it shows up' matches no concept")
+    return warnings
+
+
+def render_markdown(text: str, links: dict[str, str] | None = None, self_id: str | None = None) -> str:
+    """Render Markdown, shielding $...$ / $$...$$ so KaTeX sees the raw TeX.
+
+    links maps normalized concept names to hrefs; matching <em> phrases become links.
+    """
     stash: list[str] = []
 
     def _stash(m: re.Match) -> str:
@@ -221,6 +266,13 @@ def render_markdown(text: str) -> str:
 
     shielded = _MATH_RE.sub(_stash, text)
     out = markdown.markdown(shielded, extensions=["fenced_code", "tables", "toc"])
+    if links:
+        def _link(m: re.Match) -> str:
+            target = links.get(_norm(html.unescape(m.group(1))))
+            if target is None or target[0] == self_id:
+                return m.group(0)
+            return f'<a class="xref" href="{html.escape(target[1])}">{m.group(0)}</a>'
+        out = _EM_RE.sub(_link, out)
     return re.sub(r"KGMATH(\d+)KGMATH", lambda m: html.escape(stash[int(m.group(1))], quote=False), out)
 
 
@@ -365,6 +417,13 @@ def build(concepts: dict[str, dict], papers: list[dict], out: Path, args: argpar
             degree[cid] += 1
             degree[p["id"]] += 1
 
+    # Concept pages live in concepts/; markdown concepts link to their sibling page,
+    # notebook (and content-less) concepts to the graph with that concept selected.
+    links = {
+        name: (cid, f"{cid}.html" if "markdown" in concepts[cid]["content"] else f"../index.html#concept={cid}")
+        for name, cid in concept_names(concepts).items()
+    }
+
     nodes, edges = [], []
     for cid, c in concepts.items():
         content = c["content"]
@@ -378,7 +437,7 @@ def build(concepts: dict[str, dict], papers: list[dict], out: Path, args: argpar
             page.parent.mkdir(parents=True, exist_ok=True)
             page.write_text(
                 PAGE_TEMPLATE.format(title=html.escape(c["title"]), id=cid,
-                                     body=render_markdown(md_path.read_text(encoding="utf-8"))),
+                                     body=render_markdown(md_path.read_text(encoding="utf-8"), links, cid)),
                 encoding="utf-8",
             )
             href = f"concepts/{cid}.html"
@@ -513,6 +572,8 @@ def main() -> None:
         print(f"Knowledge graph is invalid:\n{e}", file=sys.stderr)
         sys.exit(1)
     print(f"OK: {len(concepts)} concepts, acyclic; {len(papers)} papers")
+    for w in check_crossrefs(concepts):
+        print(f"warning: {w}", file=sys.stderr)
     if args.check:
         return
 

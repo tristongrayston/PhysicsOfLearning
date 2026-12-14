@@ -18,4 +18,4 @@ When the labels are random, many different functions fit the data equally well. 
 
 - *Networks Learn Coarse Concepts First*: "Are there cases where this does not happen?"
 - *Similar Representations*: two networks memorizing the same random labels.
-- *Scaling Laws*: cited background (Arpit et al.).
+- *Loss Is Set by Scale*: cited background (Arpit et al.).

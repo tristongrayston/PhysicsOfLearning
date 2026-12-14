@@ -1,0 +1,20 @@
+id: kernel-methods
+title: Kernel Methods
+summary: Models linear in a fixed feature map $\phi$, which use the data only through the kernel $k(x, x') = \phi(x)\cdot\phi(x')$. Kernel regression, the Gram matrix and kernel–target alignment are the background for the neural tangent kernel and the lazy regime.
+tags: [ml, math]
+prerequisites:
+  - id: linear-algebra
+    type: hard
+    reason: Kernels are inner products, and kernel regression inverts the Gram matrix.
+  - id: gradient-descent
+    type: soft
+    reason: Gradient descent on a kernel model gives the function-space dynamics used by the NTK.
+content:
+  markdown: content/kernel-methods.md
+goals:
+  - Compute a kernel and Gram matrix from a feature map
+  - Fit kernel regression $f(x) = \sum_i \alpha_i k(x_i, x)$ on a small dataset by hand
+  - Explain how the kernel spreads a gradient step on one input to every other input
+resources:
+  - title: Hofmann, Schölkopf & Smola (2008) — Kernel Methods in Machine Learning
+    url: https://arxiv.org/abs/math/0701907

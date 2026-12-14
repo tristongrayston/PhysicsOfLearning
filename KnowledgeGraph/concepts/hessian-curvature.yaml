@@ -15,8 +15,15 @@ prerequisites:
   - id: loss-landscape
     type: soft
     reason: Curvature describes the local shape of the loss landscape.
+  - id: dynamical-systems
+    type: soft
+    reason: The step-size limit is the stability condition of a discrete map.
 content:
   markdown: content/hessian-curvature.md
 goals:
+  - Compute the Hessian of a two-variable loss and classify a critical point by its eigenvalue signs
   - Show gradient descent on a quadratic diverges when $\eta \lambda_{\max} > 2$
-resources: []
+  - Describe progressive sharpening and the edge of stability
+resources:
+  - title: Cohen et al. (2021) — Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability
+    url: https://arxiv.org/abs/2103.00065

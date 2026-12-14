@@ -13,11 +13,19 @@
 <h1 id="multivariable-calculus">Multivariable Calculus</h1>
 <h2 id="gradient">Gradient</h2>
 <p>For $f : \mathbb{R}^n \to \mathbb{R}$, the gradient $\nabla f(x) = \left(\frac{\partial f}{\partial x_1}, \dots, \frac{\partial f}{\partial x_n}\right)$ points in the direction of steepest increase.</p>
+<h2 id="jacobian-and-hessian">Jacobian and Hessian</h2>
+<ul>
+<li>For a vector-valued $h : \mathbb{R}^n \to \mathbb{R}^m$, the <strong>Jacobian</strong> $J_h$ is the $m \times n$ matrix of first derivatives, $(J_h)_{ij} = \partial h_i / \partial x_j$. It is the best linear approximation of $h$ near a point: $h(x + \delta) \approx h(x) + J_h \delta$.</li>
+<li>For a scalar $f$, the <strong>Hessian</strong> $H$ is the $n\times n$ matrix of second derivatives, $H_{ij} = \partial^2 f / \partial x_i \partial x_j$. It is symmetric, and it is the Jacobian of the gradient.</li>
+</ul>
+<p><strong>Worked example.</strong> For $f(x_1, x_2) = x_1^2 + 3x_1x_2$:</p>
+<p>$$\nabla f = \begin{pmatrix} 2x_1 + 3x_2 \\ 3x_1 \end{pmatrix}, \qquad H = \begin{pmatrix} 2 &amp; 3 \\ 3 &amp; 0 \end{pmatrix}.$$</p>
+<p>For $h(x) = (x_1 x_2,\; x_1 + x_2)$: $J_h = \begin{pmatrix} x_2 &amp; x_1 \\ 1 &amp; 1 \end{pmatrix}$.</p>
 <h2 id="chain-rule">Chain rule</h2>
 <p>If $f(x) = g(h(x))$ then $\nabla f(x) = J_h(x)^\top \nabla g(h(x))$, where $J_h$ is the Jacobian of $h$. Backpropagation is repeated application of this rule.</p>
 <h2 id="taylor-expansion">Taylor expansion</h2>
-<p>Near a point $\theta$,</p>
-<p>$$L(\theta + \delta) \approx L(\theta) + \nabla L(\theta)^\top \delta + \tfrac12 \delta^\top H(\theta)\, \delta,$$</p>
+<p>Near a point $w$,</p>
+<p>$$L(w + \delta) \approx L(w) + \nabla L(w)^\top \delta + \tfrac12 \delta^\top H(w)\, \delta,$$</p>
 <p>where $H$ is the Hessian. The first-order term motivates gradient descent; the second-order term governs its stability.</p>
 <h2 id="lipschitz-continuity-and-smoothness">Lipschitz continuity and β-smoothness</h2>
 <p>A function $f$ is <strong>$K$-Lipschitz</strong> if its output can change no faster than $K$ times its input:</p>

@@ -1,0 +1,19 @@
+id: entropy-information
+title: Entropy, KL Divergence & Cross-Entropy
+summary: Surprise $-\log p$, its average (entropy), the extra surprise from using the wrong distribution (KL divergence), and their sum (cross-entropy, the standard training loss). The same entropy appears in the physicist's free energy $F = E - TS$.
+tags: [math, physics]
+prerequisites:
+  - id: probability-basics
+    type: hard
+    reason: All three quantities are expectations of $-\log p$ under a distribution, and the KL bound uses Jensen's inequality.
+content:
+  markdown: content/entropy-information.md
+goals:
+  - Compute the entropy of a discrete distribution and interpret it as the log of an effective number of states
+  - Show $\mathrm{KL}(p\,\|\,q) \ge 0$ with Jensen's inequality
+  - Explain why minimizing cross-entropy minimizes KL divergence, and why it has a floor
+resources:
+  - title: 3Blue1Brown — Solving Wordle using information theory
+    url: https://www.3blue1brown.com/lessons/wordle
+  - title: "3Blue1Brown — Cross-entropy: Compression ratios as loss functions (Compression & Intelligence, part 2)"
+    url: https://www.3blue1brown.com/lessons/cross-entropy

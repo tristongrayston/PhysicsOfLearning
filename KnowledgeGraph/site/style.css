@@ -123,6 +123,40 @@ body.map .layout {
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
 }
+/* ---------- "How to use this map" guide ---------- */
+.guide {
+  width: min(680px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  padding: 0;
+  display: none;
+  flex-direction: column;
+  background: var(--surface-solid);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.guide[open] { display: flex; }
+.guide::backdrop { background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(2px); }
+.guide-head, .guide-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 20px;
+}
+.guide-head { border-bottom: 1px solid var(--border); }
+.guide-foot { border-top: 1px solid var(--border); flex-wrap: wrap; }
+.guide-head h2 { font-size: 19px; font-weight: 650; margin: 0; }
+.guide-close { font-size: 20px; line-height: 1; padding: 4px 10px; }
+.guide-body { padding: 6px 20px 16px; overflow-y: auto; }
+.guide-body h3 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 6px; }
+.guide-body p, .guide-body li { color: #cfcfd6; }
+.guide-body ul, .guide-body ol { margin: 0; padding-left: 20px; }
+.guide-body li { margin: 4px 0; }
+.g-sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin: 0 4px 0 2px; vertical-align: baseline; }
+.g-course { background: var(--c-course); }
+.g-math { background: var(--c-math); }
+.g-physics { background: var(--c-physics); }
+.g-ml { background: var(--c-ml); }
+
 .panel { padding: 18px 20px; }
 .panel + .panel { border-top: 1px solid var(--border); }
 .panel h2 { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; margin: 0 0 6px; line-height: 1.3; }

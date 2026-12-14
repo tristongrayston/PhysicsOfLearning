@@ -1,0 +1,13 @@
+id: notation
+title: Notation
+summary: The symbols used across the course, and every letter that means different things on different pages (H, β, L, α, s, N, S, T, λ, …), plus a short physics ↔ machine-learning dictionary. Check here when a symbol seems to change meaning.
+tags: [math, reference]
+prerequisites: []
+content:
+  markdown: content/notation.md
+goals:
+  - Know the course-wide conventions ($w$ for parameters, $\eta$ for the learning rate, $L$ for the loss)
+  - Look up what an overloaded symbol means on a given page
+resources:
+  - title: Goodfellow, Bengio & Courville — Deep Learning, Notation
+    url: https://www.deeplearningbook.org/contents/notation.html

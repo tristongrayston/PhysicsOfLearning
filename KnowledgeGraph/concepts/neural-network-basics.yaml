@@ -9,11 +9,19 @@ prerequisites:
   - id: gradient-descent
     type: hard
     reason: Networks are trained by gradient-based optimization.
+  - id: multivariable-calculus
+    type: hard
+    reason: Backpropagation is the chain rule.
+  - id: entropy-information
+    type: soft
+    reason: The classification loss is cross-entropy.
 content:
   markdown: content/neural-network-basics.md
 goals:
-  - Write a two-layer network $f(x) = W_2\,\sigma(W_1 x)$
-  - Explain what backpropagation computes
+  - Write a two-layer network $f(x) = W_2\,\sigma(W_1 x + b_1) + b_2$ and compute a forward pass by hand
+  - Choose between squared error and softmax cross-entropy, and compute either
+  - Derive the backpropagation gradients of $f(x) = w_2\,\sigma(w_1 x)$
+  - Define epoch, minibatch, initialization and train/test split
 resources:
   - title: Nielsen — Neural Networks and Deep Learning
     url: http://neuralnetworksanddeeplearning.com/

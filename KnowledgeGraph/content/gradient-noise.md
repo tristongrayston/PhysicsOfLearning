@@ -24,5 +24,5 @@ Large-batch steps average toward the expected gradient $G$. Results derived for 
 
 ## Where it shows up
 
-- *Hyperparameter Disentanglement*: the noise scale measured exactly on a teacher–student linear model.
+- *Hyperparameters Decide Which Minima Are Reachable*: the noise scale measured exactly on a teacher–student linear model.
 - *Networks Learn Coarse Concepts First*: the expected gradient's pull on each mode is what orders learning.

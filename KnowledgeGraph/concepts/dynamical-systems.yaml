@@ -1,0 +1,20 @@
+id: dynamical-systems
+title: ODEs & Dynamical Systems
+summary: How a state evolves under $\dot x = f(x)$ or $x_{t+1} = g(x_t)$. Exponential growth, fixed points and their stability, the logistic (sigmoid) solution and the pitchfork bifurcation are the four facts behind most results on learning dynamics.
+tags: [math]
+prerequisites:
+  - id: multivariable-calculus
+    type: hard
+    reason: Linearizing around a fixed point uses the Taylor expansion and the Jacobian.
+  - id: eigendecomposition-svd
+    type: soft
+    reason: Stability in many dimensions is read off the eigenvalues of the Jacobian.
+content:
+  markdown: content/dynamical-systems.md
+goals:
+  - Solve $\dot x = \lambda x$ and compute the time to grow from $x_0$ to $X$
+  - Decide whether a fixed point is stable from $f'(x^*)$ or the Jacobian's eigenvalues, for flows and for discrete maps
+  - Recognize the logistic equation's sigmoid solution and the pitchfork bifurcation
+resources:
+  - title: Strogatz — Nonlinear Dynamics and Chaos (ch. 2–3)
+    url: https://www.stevenstrogatz.com/books/nonlinear-dynamics-and-chaos-with-applications-to-physics-biology-chemistry-and-engineering

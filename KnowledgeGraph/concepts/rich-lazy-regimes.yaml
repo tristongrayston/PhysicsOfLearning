@@ -12,6 +12,9 @@ prerequisites:
   - id: deep-linear-networks
     type: soft
     reason: Deep linear networks give a solvable example of rich dynamics.
+  - id: kernel-methods
+    type: soft
+    reason: Lazy training is kernel regression with a fixed kernel.
 content:
   markdown: content/rich-lazy-regimes.md
 goals:

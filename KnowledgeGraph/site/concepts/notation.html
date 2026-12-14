@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notation</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=notation">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="notation">Notation</h1>
+<p>Physics and machine learning grew up with separate notation, and this course borrows from both, so some letters mean different things in different places. This page lists the conventions and every symbol that changes meaning between pages. When a page uses a symbol in an unusual way, it says so.</p>
+<h2 id="conventions-used-throughout">Conventions used throughout</h2>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$w$</td>
+<td>all of a model's parameters (weights), as one vector</td>
+</tr>
+<tr>
+<td>$W, W_1, W_2$</td>
+<td>weight matrices of individual layers</td>
+</tr>
+<tr>
+<td>$L(w)$</td>
+<td>the training loss</td>
+</tr>
+<tr>
+<td>$\nabla L$</td>
+<td>gradient of the loss with respect to $w$</td>
+</tr>
+<tr>
+<td>$\eta$</td>
+<td>learning rate (step size)</td>
+</tr>
+<tr>
+<td>$t$</td>
+<td>training time; for gradient flow, $t = k\eta$ after $k$ steps</td>
+</tr>
+<tr>
+<td>$B$</td>
+<td>batch size</td>
+</tr>
+<tr>
+<td>$N$</td>
+<td>number of training examples, <em>or</em> (in scaling laws) number of parameters, <em>or</em> (in physics) number of spins; see below</td>
+</tr>
+<tr>
+<td>$\lambda_{\max}$</td>
+<td>sharpness, the largest Hessian eigenvalue</td>
+</tr>
+<tr>
+<td>$x, y$</td>
+<td>an input and its target</td>
+</tr>
+<tr>
+<td>$f(x)$, $f_w(x)$</td>
+<td>the function the network computes</td>
+</tr>
+<tr>
+<td>$\mathbb{E}$, $\langle \cdot \rangle$</td>
+<td>expectation (physicists write $\langle \cdot \rangle$)</td>
+</tr>
+<tr>
+<td>$\lVert \cdot \rVert$, $\lVert \cdot \rVert_F$</td>
+<td>vector length, Frobenius norm of a matrix</td>
+</tr>
+</tbody>
+</table>
+<h2 id="symbols-that-change-meaning">Symbols that change meaning</h2>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$H$</td>
+<td>Hamiltonian (energy of a microstate)</td>
+<td><a class="xref" href="statistical-mechanics-basics.html"><em>Statistical Mechanics Basics</em></a>, <a class="xref" href="ising-model.html"><em>Ising Model &amp; Ferromagnets</em></a>, <a class="xref" href="../index.html#concept=mean-field-theory"><em>Mean-Field Theory</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>Hessian of the loss</td>
+<td><a class="xref" href="hessian-curvature.html"><em>Hessian &amp; Curvature</em></a>, <a class="xref" href="descent-lemma.html"><em>Descent Lemma &amp; β-Smoothness</em></a>, <a class="xref" href="gradient-noise.html"><em>Minibatch Gradient Noise</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>matrix of hidden activations (neurons × inputs)</td>
+<td><a class="xref" href="representation-similarity.html"><em>Tools for Representational Alignment</em></a>, <a class="xref" href="../index.html#concept=similar-representations"><em>Similar Representations Across Networks</em></a></td>
+</tr>
+<tr>
+<td>$\beta$</td>
+<td>inverse temperature $1/k_BT$</td>
+<td>physics pages</td>
+</tr>
+<tr>
+<td></td>
+<td>smoothness constant (gradient is $\beta$-Lipschitz)</td>
+<td><a class="xref" href="multivariable-calculus.html"><em>Multivariable Calculus</em></a>, <a class="xref" href="descent-lemma.html"><em>Descent Lemma &amp; β-Smoothness</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>teacher weight vector</td>
+<td><a class="xref" href="../index.html#concept=solution-biases"><em>Areas of the Weight Space have Particular Solution Biases</em></a> (silent-alignment experiment)</td>
+</tr>
+<tr>
+<td>$L$</td>
+<td>loss</td>
+<td>everywhere</td>
+</tr>
+<tr>
+<td></td>
+<td>depth of the Random Hierarchy Model</td>
+<td><a class="xref" href="hierarchical-data.html"><em>Hierarchical &amp; Compositional Data Models</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>"$L$-smooth" = $\beta$-smooth</td>
+<td>optimization literature</td>
+</tr>
+<tr>
+<td>$\alpha$</td>
+<td>output scale factor (rich vs lazy)</td>
+<td><a class="xref" href="rich-lazy-regimes.html"><em>Rich vs Lazy Training</em></a>, <a class="xref" href="../index.html#concept=solution-biases"><em>Areas of the Weight Space have Particular Solution Biases</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>Zipf / power-law exponent</td>
+<td><a class="xref" href="power-laws.html"><em>Power Laws</em></a>, <a class="xref" href="../index.html#concept=scaling-laws"><em>Loss Is Set by Scale</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>scaling exponents $\alpha_N, \alpha_D, \alpha_C$</td>
+<td><a class="xref" href="../index.html#concept=scaling-laws"><em>Loss Is Set by Scale</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>index of a singular mode ($s_\alpha$, $u_\alpha$, $v_\alpha$)</td>
+<td><a class="xref" href="deep-linear-networks.html"><em>Deep Linear Network Dynamics</em></a>, <a class="xref" href="eigendecomposition-svd.html"><em>Eigendecomposition &amp; SVD</em></a></td>
+</tr>
+<tr>
+<td>$s$</td>
+<td>a microstate; a single spin $s_i$</td>
+<td>physics pages</td>
+</tr>
+<tr>
+<td></td>
+<td>singular value $s_\alpha$ (strength of a mode)</td>
+<td><a class="xref" href="deep-linear-networks.html"><em>Deep Linear Network Dynamics</em></a>, <a class="xref" href="../index.html#concept=semantic-development"><em>Networks Learn Coarse Concepts First</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>branching factor of the Random Hierarchy Model</td>
+<td><a class="xref" href="hierarchical-data.html"><em>Hierarchical &amp; Compositional Data Models</em></a></td>
+</tr>
+<tr>
+<td>$u_\alpha$</td>
+<td>left singular vector (output pattern of mode $\alpha$)</td>
+<td><a class="xref" href="eigendecomposition-svd.html"><em>Eigendecomposition &amp; SVD</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>learned strength of mode $\alpha$, $u_\alpha(t)$</td>
+<td><a class="xref" href="deep-linear-networks.html"><em>Deep Linear Network Dynamics</em></a></td>
+</tr>
+<tr>
+<td>$N$</td>
+<td>number of training examples</td>
+<td><a class="xref" href="generalization.html"><em>Generalization</em></a>, <a class="xref" href="gradient-noise.html"><em>Minibatch Gradient Noise</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>number of (non-embedding) parameters</td>
+<td><a class="xref" href="../index.html#concept=scaling-laws"><em>Loss Is Set by Scale</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>number of spins or neurons</td>
+<td><a class="xref" href="ising-model.html"><em>Ising Model &amp; Ferromagnets</em></a>, <a class="xref" href="../index.html#concept=hopfield-networks"><em>Hopfield Networks</em></a></td>
+</tr>
+<tr>
+<td>$S$</td>
+<td>entropy</td>
+<td>physics pages</td>
+</tr>
+<tr>
+<td></td>
+<td>number of optimizer steps</td>
+<td><a class="xref" href="critical-batch-size.html"><em>Critical Batch Size</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>sharpness (in the self-stabilization equation)</td>
+<td><a class="xref" href="../index.html#concept=hyperparameter-disentangle"><em>Hyperparameters Decide Which Minima Are Reachable</em></a></td>
+</tr>
+<tr>
+<td>$T$</td>
+<td>temperature</td>
+<td>physics pages, <a class="xref" href="langevin-dynamics.html"><em>Langevin Dynamics</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>number of tasks</td>
+<td><a class="xref" href="../index.html#concept=similar-representations"><em>Similar Representations Across Networks</em></a></td>
+</tr>
+<tr>
+<td>$\lambda$</td>
+<td>an eigenvalue / curvature</td>
+<td><a class="xref" href="hessian-curvature.html"><em>Hessian &amp; Curvature</em></a>, <a class="xref" href="dynamical-systems.html"><em>ODEs &amp; Dynamical Systems</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>weight-decay strength</td>
+<td><a class="xref" href="regularization.html"><em>Regularization &amp; Weight Decay</em></a>, <a class="xref" href="../index.html#concept=semantic-development"><em>Networks Learn Coarse Concepts First</em></a></td>
+</tr>
+<tr>
+<td>$\Sigma$</td>
+<td>covariance matrix (of inputs or of per-example gradients)</td>
+<td><a class="xref" href="probability-basics.html"><em>Probability Basics</em></a>, <a class="xref" href="gradient-noise.html"><em>Minibatch Gradient Noise</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>$\Sigma^{yx}$: input–output correlation matrix</td>
+<td><a class="xref" href="deep-linear-networks.html"><em>Deep Linear Network Dynamics</em></a></td>
+</tr>
+<tr>
+<td>$K$</td>
+<td>kernel / Gram matrix</td>
+<td><a class="xref" href="kernel-methods.html"><em>Kernel Methods</em></a>, <a class="xref" href="representation-similarity.html"><em>Tools for Representational Alignment</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>Lipschitz constant</td>
+<td><a class="xref" href="multivariable-calculus.html"><em>Multivariable Calculus</em></a></td>
+</tr>
+<tr>
+<td>$\Theta$</td>
+<td>neural tangent kernel</td>
+<td><a class="xref" href="neural-tangent-kernel.html"><em>Neural Tangent Kernel &amp; Linearization</em></a></td>
+</tr>
+<tr>
+<td>$m$</td>
+<td>magnetization</td>
+<td><a class="xref" href="ising-model.html"><em>Ising Model &amp; Ferromagnets</em></a>, <a class="xref" href="../index.html#concept=mean-field-theory"><em>Mean-Field Theory</em></a></td>
+</tr>
+<tr>
+<td></td>
+<td>number of synonyms per symbol</td>
+<td><a class="xref" href="hierarchical-data.html"><em>Hierarchical &amp; Compositional Data Models</em></a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="physics-machine-learning-dictionary">Physics ↔ machine learning dictionary</h2>
+<table>
+<thead>
+<tr>
+<th>Physics</th>
+<th>Machine learning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>energy / Hamiltonian $H(s)$</td>
+<td>loss $L(w)$</td>
+</tr>
+<tr>
+<td>microstate $s$</td>
+<td>parameter vector $w$</td>
+</tr>
+<tr>
+<td>temperature $T$</td>
+<td>noise level (roughly $\eta/B$ for SGD)</td>
+</tr>
+<tr>
+<td>Boltzmann distribution $e^{-H/k_BT}$</td>
+<td>posterior / stationary distribution $e^{-L/T}$</td>
+</tr>
+<tr>
+<td>free energy $F = E - TS$</td>
+<td>negative ELBO; loss traded off against basin width</td>
+</tr>
+<tr>
+<td>order parameter</td>
+<td>a quantity that switches on at a transition (e.g. a mode's strength)</td>
+</tr>
+<tr>
+<td>coupling $J_{ij}$</td>
+<td>weight $W_{ij}$</td>
+</tr>
+</tbody>
+</table>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

@@ -9,6 +9,9 @@ prerequisites:
   - id: multivariable-calculus
     type: hard
     reason: The flow is an ODE driven by the gradient, and $dL/dt$ follows from the chain rule.
+  - id: dynamical-systems
+    type: hard
+    reason: Gradient flow is an ODE; its fixed points and their stability are the minima and saddles of the loss.
 content:
   markdown: content/gradient-flow.md
 goals:

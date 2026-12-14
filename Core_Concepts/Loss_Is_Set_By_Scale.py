@@ -20,8 +20,9 @@ app = marimo.App(width="medium")
 @app.cell
 def _():
     import marimo as mo
+    from pathlib import Path
 
-    return (mo,)
+    return Path, mo
 
 
 @app.cell(hide_code=True)
@@ -29,7 +30,17 @@ def _(mo):
     mo.md(r"""
     ## Loss Is Set by Scale, Not Architectural Detail
 
-    [Intro: state the claim; define the macroscopic variables $N$, $D$, $C$; scope it to "within an architecture family"; say we measure population loss, not the train/test gap.]
+    A gas has trillions of molecules, yet three numbers, pressure, volume and temperature, predict how it behaves. This notebook argues that trained neural networks have a similar small set of **macroscopic variables**:
+
+    - $N$, the number of parameters;
+    - $D$, the amount of training data;
+    - $C$, the compute spent on training (for transformers, roughly $C \approx 6ND$ floating-point operations).
+
+    **The claim.** Within one architecture family (say, transformers), the loss a well-trained model reaches is set almost entirely by $N$, $D$ and $C$, and falls as a power law in each. The details of the architecture, such as depth versus width, number of attention heads or layer shapes, change it only by a few percent.
+
+    Two scoping notes. First, "loss" here is the **population loss**, the loss on fresh data from the same distribution (see *Generalization*). We are asking how good the model is, not how big the train/test gap is. Second, the claim holds within a family and away from extremes. *Where the Law Breaks Down* shows how a qualitative change of architecture can move the curve by far more than a few percent.
+
+    The notebook runs as follows: the empirical laws (Kaplan et al. 2020; Hoffmann et al. 2022), a small test of the claim on our own networks, one proposed explanation (the quantization model), and the limits of the claim.
     """)
     return
 
@@ -39,7 +50,7 @@ def _(mo):
     mo.md(r"""
     ### Motivation: Many Functions Fit an Easy Problem
 
-    [This demo does not argue the claim. Cut, shrink to one line, or move to another notebook.]
+    First, a reminder of what we are measuring. On an easy problem like the one below, many different fitting procedures reach the same good population loss: a closed-form least-squares fit, and logistic regression trained by SGD from a bad starting point. The interesting question, taken up in the rest of the notebook, is what sets the loss on problems hard enough that no model solves them perfectly.
     """)
     return
 
@@ -261,10 +272,10 @@ def _(mo):
 
 
 @app.cell
-def _(mo):
+def _(Path, mo):
     mo.vstack([
         mo.md("### Loss vs. $N$ and $D$ (Kaplan et al. 2020)"),
-        mo.image(src="public/Scaling_n_d.png", width=800),
+        mo.image(src=str((mo.notebook_dir() or Path(".")) / "public" / "Scaling_n_d.png"), width=800),
     ])
     return
 
@@ -284,7 +295,14 @@ def _(mo):
     mo.md(r"""
     ### Shape Barely Matters
 
-    [Missing, and it is the core evidence: Kaplan et al. (2020) Fig. 5, where loss changes by only a few percent over a ~40× range of aspect ratio at fixed $N$.]
+    The core evidence for the claim is Kaplan et al.'s Figure 5. They fix the number of non-embedding parameters $N$ and vary the shape of the transformer: its aspect ratio (width $d_{\text{model}}$ over depth $n_{\text{layer}}$), the width of its feed-forward layers, and its number of attention heads. Across a wide range of shapes the loss changes by only a few percent. For example, a model with $(n_{\text{layer}}, d_{\text{model}}) = (6, 4288)$, wide and shallow, reaches a loss within 3% of a $(48, 1600)$ model, narrow and deep, with the same $N$.
+
+    Compare this with the effect of scale: a tenfold increase in $N$ lowers the loss by about 16% ($10^{-0.076} \approx 0.84$). So at fixed $N$, the whole space of reasonable shapes moves the loss less than a modest change in size does. That is the sense in which architectural detail "barely matters".
+
+    Two qualifications from the same paper:
+
+    - The collapse uses **non-embedding** parameters. Counting embedding parameters too makes depth look much more important than it is.
+    - Very shallow models (one or two layers) fall off the trend.
     """)
     return
 
@@ -294,7 +312,17 @@ def _(mo):
     mo.md(r"""
     ### Compute
 
-    [Add $L(C)$ and the Chinchilla compute-optimal split between $N$ and $D$ (Hoffmann et al. 2022, already in References).]
+    In practice the binding constraint is usually compute. Training a transformer with $N$ parameters on $D$ tokens costs about $C \approx 6ND$ operations: about $2N$ per token for the forward pass and $4N$ for the backward pass. If the compute is split optimally between model size and data, the loss is again a power law (Kaplan et al. 2020, Eq. 1.3):
+
+    $$L(C_{\min}) = \left(\frac{C_c}{C_{\min}}\right)^{\alpha_C}, \qquad \alpha_C \approx 0.050 .$$
+
+    **How should the compute be split?** For a fixed budget $C = 6ND$, a bigger model means fewer tokens. Kaplan et al. concluded that most of any increase in compute should go into model size, with $N_{\text{opt}} \propto C^{0.73}$. Hoffmann et al. (2022, "Chinchilla") revisited this, training each model with a learning-rate schedule matched to its training length. They fit
+
+    $$L(N, D) = E + \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}}, \qquad E \approx 1.69,\; \alpha \approx 0.34,\; \beta \approx 0.28,$$
+
+    and found that $N$ and $D$ should grow **equally**, $N_{\text{opt}} \propto C^{0.5}$ and $D_{\text{opt}} \propto C^{0.5}$, which works out to roughly 20 training tokens per parameter. Their 70-billion-parameter model trained on 1.4 trillion tokens outperformed a 280-billion-parameter model trained with the same compute.
+
+    Two lessons. The exponents are fits, and they depend on how carefully each model is trained. And the Chinchilla form has a constant $E$ that the pure power law lacks, the irreducible loss taken up in *The Entropy Floor* below.
     """)
     return
 
@@ -304,7 +332,114 @@ def _(mo):
     mo.md(r"""
     ### Testing the Claim: Data Collapse
 
-    [Train MLPs of different width/depth at matched $N$ on one task and plot loss against $N$. If the curves collapse onto one, that is the claim shown directly. Reuse `train_parity` / `DeepMLP`.]
+    The claim makes a sharp prediction we can test on our own small networks. Train networks of *different shapes* at matched parameter counts and plot loss against $N$. If the claim is right, the curves for different shapes fall on top of each other, a **data collapse**.
+
+    **Setup.** We use the multi-task sparse parity task introduced below (100 subtasks, Zipf exponent $\alpha = 0.4$, fresh samples every step), and ReLU MLPs with one, two or three hidden layers of equal width. For each depth we choose the width that gives $N \approx$ 2.5k, 5k, 10k, 20k and 40k parameters. Every model gets the same training: Adam, learning rate $10^{-3}$, batch 1024, 20,000 steps. The loss is the Zipf-weighted test loss, the expected loss on the training distribution. The full sweep is 15 models and takes a few minutes on a CPU.
+    """)
+    return
+
+
+@app.cell
+def _(jax, jnp, nnx, optax, sample_parity_batch):
+    class ShapedMLP(nnx.Module):
+        """ReLU MLP with 2 output logits; hidden=(w,) has one hidden layer, (w, w) two, and so on."""
+        def __init__(self, d_in, hidden, rngs):
+            _dims = [d_in, *hidden]
+            self.n_hidden = len(hidden)
+            for _i, (_a, _b) in enumerate(zip(_dims[:-1], _dims[1:])):
+                setattr(self, f"h{_i}", nnx.Linear(_a, _b, rngs=rngs))
+            self.out = nnx.Linear(_dims[-1], 2, rngs=rngs)
+
+        def __call__(self, x):
+            for _i in range(self.n_hidden):
+                x = nnx.relu(getattr(self, f"h{_i}")(x))
+            return self.out(x)
+
+    def width_for_params(n_target, depth, d_in):
+        """Width w such that hidden=(w,)*depth has about n_target parameters (2 outputs)."""
+        _count = lambda w: d_in * w + (depth - 1) * w * w + depth * w + 2 * w + 2
+        return min(range(2, 4000), key=lambda w: abs(_count(w) - n_target))
+
+    def train_shaped(hidden, n_steps, subsets, probs, n_bits, batch_size=1024, learning_rate=1e-3,
+                     seed=0, n_eval_per_task=200):
+        """Train on online samples; return (param count, final per-task test loss)."""
+        _n_tasks = subsets.shape[0]
+        _model = ShapedMLP(_n_tasks + n_bits, hidden, nnx.Rngs(seed))
+        _graphdef, _params = nnx.split(_model, nnx.Param)
+        _n_params = sum(p.size for p in jax.tree.leaves(_params))
+        _opt = optax.adam(learning_rate)
+
+        def _ce(p, x, y):
+            return optax.softmax_cross_entropy_with_integer_labels(nnx.merge(_graphdef, p)(x), y)
+
+        def _step(carry, key):
+            p, st = carry
+            x, y, _ = sample_parity_batch(key, subsets, probs, batch_size, n_bits)
+            g = jax.grad(lambda q: _ce(q, x, y).mean())(p)
+            u, st = _opt.update(g, st, p)
+            return (optax.apply_updates(p, u), st), None
+
+        _run = jax.jit(lambda c, k: jax.lax.scan(_step, c, jax.random.split(k, n_steps)))
+        (_p, _), _ = _run((_params, _opt.init(_params)), jax.random.PRNGKey(seed + 1))
+        _ids = jnp.repeat(jnp.arange(_n_tasks), n_eval_per_task)
+        _x, _y, _ = sample_parity_batch(jax.random.PRNGKey(10_000 + seed), subsets, probs,
+                                        _ids.shape[0], n_bits, task_ids=_ids)
+        _per_task = jax.ops.segment_sum(_ce(_p, _x, _y), _ids, _n_tasks) / n_eval_per_task
+        return _n_params, _per_task
+
+    return train_shaped, width_for_params
+
+
+@app.cell
+def _(mo):
+    run_collapse = mo.ui.run_button(label="Run shape sweep (15 models, ~4 min on CPU)")
+    run_collapse
+    return (run_collapse,)
+
+
+@app.cell
+def _(jax, make_parity_tasks, mo, np, run_collapse, train_shaped, width_for_params, zipf_probs):
+    mo.stop(not run_collapse.value, mo.md("*Press the button to train the shape sweep.*"))
+
+    _n_tasks, _n_bits, _k, _alpha = 100, 50, 3, 0.4
+    _subsets = make_parity_tasks(jax.random.PRNGKey(0), _n_tasks, _n_bits, _k)
+    _probs = np.asarray(zipf_probs(_n_tasks, _alpha))
+    _configs = [(_depth, _n) for _depth in (1, 2, 3) for _n in (2_500, 5_000, 10_000, 20_000, 40_000)]
+
+    collapse_sweep = []
+    for _depth, _n_target in mo.status.progress_bar(_configs, title="Training shapes"):
+        _w = width_for_params(_n_target, _depth, _n_tasks + _n_bits)
+        _n_params, _per_task = train_shaped((_w,) * _depth, 20_000, _subsets, _probs, _n_bits)
+        collapse_sweep.append(dict(depth=_depth, width=_w, n_params=_n_params,
+                                   loss=float(np.asarray(_per_task) @ _probs)))
+    return (collapse_sweep,)
+
+
+@app.cell
+def _(collapse_sweep, np, plt):
+    _fig, _ax = plt.subplots(figsize=(7, 4.5))
+    for _depth, _color, _marker in ((1, "tab:blue", "o"), (2, "tab:green", "s"), (3, "tab:red", "^")):
+        _rows = [r for r in collapse_sweep if r["depth"] == _depth]
+        _ax.loglog([r["n_params"] for r in _rows], [r["loss"] for r in _rows], marker=_marker,
+                   color=_color, label=f"{_depth} hidden layer{'s' if _depth > 1 else ''}")
+    _ax.axhline(np.log(2), color="gray", ls=":", label="chance (ln 2)")
+    _ax.set(xlabel="parameters $N$", ylabel="Zipf-weighted test loss",
+            title="Does loss depend only on $N$? Shapes at matched size")
+    _ax.legend()
+    _fig.tight_layout()
+    _fig
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    **What we found when we ran it** (one seed; your numbers will differ slightly).
+
+    - **One and two hidden layers collapse.** At each $N$ their losses differ by about 10–15%, while going from 2.5k to 40k parameters lowers the loss by more than half (from about 0.31 to 0.12). At fixed size, the shape matters much less than the size, as the claim predicts.
+    - **Three hidden layers break away at large $N$.** Up to about 20k parameters they sit on the same curve. At 40k they stall at a loss near 0.22, while the one-layer network reaches 0.12. This held across three seeds and did not go away with three times more training, and a smaller learning rate helped only a little (0.19).
+
+    So the collapse holds for the shapes our fixed training recipe handles well. It fails for the deepest network, either because that shape needs a different recipe or because it is genuinely worse for this task, and our experiment cannot tell which. Kaplan et al. tuned the training of each model, and their claim is about well-trained models. This is a useful reminder that "architecture barely matters" includes "and you can train it".
     """)
     return
 
@@ -314,7 +449,9 @@ def _(mo):
     mo.md(r"""
     ## So Then What's Happening? A Mental Model
 
-    [Present quantization as one proposed explanation of why loss depends only on scale. For the *ordering* of what is learned, point to `Networks_Learn_Coarse_Concepts_First.py` rather than re-deriving it.]
+    Why would loss depend on scale and hardly at all on shape? One proposed explanation is the **quantization model** of Michaud et al. (2023). The task is a collection of discrete skills used at power-law frequencies, and a bigger model or more data simply means more skills learned. Under this picture, the architecture matters only through how many skills fit into a given $N$, and the exponent of the scaling law comes from the data.
+
+    The quantization model takes the *order* in which skills are learned as an assumption. Why gradient descent learns the strongest, most common structure first is the subject of the *Networks Learn Coarse Concepts First* notebook, and the bridge between the two is described below.
     """)
     return
 
@@ -351,9 +488,13 @@ def _(mo):
     mo.md(r"""
     ### Experiment: Multi-Task Sparse Parity
 
-    [Briefly explain the math/the fitting of power laws here in simple language.]
+    **What the math predicts.** Suppose a network of size $N$ has learned the $n$ most frequent subtasks and guesses at chance ($\ln 2$ loss) on the rest. Its expected loss is then $\ln 2$ times the total frequency of the unlearned tail, which for a Zipf distribution is a power law (see *Power Laws*):
 
-    The authors train single hidden layer neural networks with ReLU activation on multi-task sparce parity (see figure below).
+    $$L \approx \ln 2 \sum_{k > n} p_k \propto n^{-\alpha}.$$
+
+    If each subtask costs roughly a fixed number of parameters, then $n \propto N$ and $L \propto N^{-\alpha}$. The loss exponent equals the data's Zipf exponent. To check, plot $\log L$ against $\log N$, fit a straight line, and compare its slope with $-\alpha$.
+
+    The authors train single hidden layer neural networks with ReLU activation on multi-task sparse parity (see figure below).
 
     On the *multi-task sparse parity* problem.$^1$ Each input is a binary string made of two parts:
 
@@ -362,7 +503,7 @@ def _(mo):
 
     So the network has to read the control bits to work out which subtask is active, then compute the parity of that subtask's $k$ bits. Each subtask is a separate skill (a "quantum") that the network either has or doesn't.
 
-    The active control bit is drawn from a **Zipfian (power-law) distribution**, $P(\text{task } i) \propto i^{-(\alpha+1)}$. The essence is that some events are ordered such that the probability of an event occuring is inversely proportional to their order.
+    The active control bit is drawn from a **Zipfian (power-law) distribution**, $P(\text{task } i) \propto i^{-(\alpha+1)}$: the first few subtasks come up often, and there is a long tail of rare ones.
 
     ---
     1. The full parity problem is considered to be a very difficult challenge to solve: the signal is dampened exponentially with the number of bits, and eventually the signal becomes drowned out by the noise (See Shalev-Shwartz et al., 2017, "Failures of Gradient-Based Deep Learning"). Here, they overcome that with the degree of parity being at most three.
@@ -371,9 +512,11 @@ def _(mo):
 
 
 @app.cell
-def _(mo):
-    mo.md("### The Quantization Model of Neural Scaling (Michaud et al. 2023)"),
-    mo.image(src="public/Multitask_Sparce_Parity .png", width=1000),
+def _(Path, mo):
+    mo.vstack([
+        mo.md("### The Quantization Model of Neural Scaling (Michaud et al. 2023)"),
+        mo.image(src=str((mo.notebook_dir() or Path(".")) / "public" / "Multitask_Sparse_Parity.png"), width=1000),
+    ])
     return
 
 
@@ -553,7 +696,7 @@ def _(mo):
     mo.md(r"""
     ## Where the Law Breaks Down
 
-    [Frame this section as the boundary of the claim: architecture family plays the role of the "substance", and a qualitative change in architecture (too few layers for the function) can move the curve by orders of magnitude, not percent.]
+    An equation of state holds for one substance: water and helium obey different ones. In the same way, the scaling claim is about one architecture family, which sets the constants $N_c$, $D_c$ (and possibly the exponents). Within the family, shape barely matters. A *qualitative* change of architecture is a change of substance, and it can move the curve by orders of magnitude rather than by percent. The clearest example is a network with too few layers for the function it must represent.
     """)
     return
 
@@ -733,7 +876,7 @@ def _(depth_d, depth_eval_every, depth_freq, depth_sweep, np, plt):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    More work has to be done to explain how this scales beyond three layers.
+    With $d = 16$, the 3-layer networks beat 2-layer networks with many times more parameters. That is not a few-percent effect: the shallow networks are on a different, much worse curve. Depth separation results like Eldan & Shamir's are about expressivity, what a network *can* represent. Whether the advantage keeps growing beyond three layers, and how it interacts with optimization, is less settled.
     """)
     return
 
@@ -743,9 +886,15 @@ def _(mo):
     mo.md(r"""
     ### The Entropy Floor
 
-    3. The pure power law implies $L \to 0$ as $N \to \infty$, which is impossible because natural language has nonzero entropy. The trend must eventually flatten
+    The pure power law $L = (N_c/N)^{\alpha_N}$ predicts $L \to 0$ as $N \to \infty$. That is impossible. Language-model loss is a cross-entropy, which can never fall below the entropy of the text itself (see *Entropy, KL Divergence & Cross-Entropy*). Many next words are genuinely plausible, so that entropy is positive. The trend must eventually flatten onto a floor, the constant $E$ in the Chinchilla fit. Strictly, the power law describes the **reducible** loss $L - E$.
 
-    [Other candidates: transformers vs LSTMs (Kaplan et al. 2020); overfitting when $N \gg D$; Broken Neural Scaling Laws (Caballero et al. 2022); data pruning beating power-law scaling (Sorscher et al. 2022); emergence as a metric artifact (Schaeffer, Miranda & Koyejo 2023).]
+    **Other places the simple law bends or breaks:**
+
+    - **Architecture family:** LSTMs follow a worse curve than transformers and fall further behind at long context (Kaplan et al. 2020).
+    - **Too little data:** when $N \gg D$, models overfit and the $N$-scaling stalls. This is what the $D_c/D$ term in $L(N, D)$ captures.
+    - **Bends in the curve:** some tasks show a sudden change of slope that a single power law cannot fit; Caballero et al. (2022) propose "broken" power laws with smooth transitions.
+    - **Better data:** pruning the training set to the most informative examples can beat power-law scaling in data (Sorscher et al. 2022).
+    - **Measurement:** abilities that seem to "emerge" suddenly at some scale often become smooth under a continuous metric (Schaeffer, Miranda & Koyejo 2023).
     """)
     return
 
@@ -757,15 +906,15 @@ def _(mo):
 
     ### Lens 1: An Equation of State
 
-    [An equation of state such as $PV = nRT$ predicts a gas's behaviour from a few macroscopic variables, with the material setting only the constants. $L(N, D)$ plays the same role; the architecture family sets $N_c$, $D_c$ and possibly the exponents.]
+    The ideal gas law $PV = nRT$ predicts a gas's behaviour from a few macroscopic variables, without tracking a single molecule. Different gases differ only in small corrections. $L(N, D)$ is the same kind of statement: it predicts a model's loss from its size and data without reference to its individual weights or the details of its shape. The architecture family plays the role of the substance. It sets the constants $N_c$ and $D_c$, and possibly the exponents, the way each gas has its own corrections to the ideal law.
 
     ### Lens 2: Universality and Data Collapse
 
-    [Near a critical point, very different systems share the same exponents because only a few properties matter. Connect this to curves from different model shapes collapsing onto one $L(N)$ curve.]
+    Near a critical point, systems as different as a magnet and a fluid share the same critical exponents, because only a few properties (dimension, symmetry) matter at large scales (see *Phase Transitions & Landau Theory*). Physicists test universality with a **data collapse**: plot measurements from different systems against the right rescaled variables and check that they fall on one curve. Kaplan et al.'s shape experiment, and our MLP sweep above, are data collapses. Models of different shapes fall onto a single $L(N)$ curve, which suggests that $N$ is the variable that matters and the shape is an irrelevant detail. The power-law form itself, with no characteristic scale, is also the hallmark of systems near criticality.
 
     ### Where the Analogies Stop
 
-    [Equations of state are derived from microscopic theory (statistical mechanics); scaling laws are fits. Depth separation has no clean analogue in a single substance.]
+    The ideal gas law can be *derived* from statistical mechanics, and universality is explained by the renormalization group. Scaling laws, by contrast, are empirical fits: there is no accepted microscopic theory that produces them, and the quantization model is one candidate among several. The exponents are also not universal in the physicist's sense, since they change with the data and the training recipe. And depth separation has no clean analogue in a single substance: there, a different arrangement of the same parameters gives a qualitatively different system.
     """)
     return
 
@@ -775,9 +924,13 @@ def _(mo):
     mo.md(r"""
     ## What does this all mean?
 
-    This notebook has highlighted three findings/insights within scaling laws, the first two empirical and the third analytical. These provide some insight for those interested in a theory of deep learning, as each of these findings pinpoint phenomena that further narrow our search over the domain of all possible theories that could explain deep learning.
+    The claim of this notebook is that, within an architecture family, loss is set by scale and hardly at all by architectural detail. The evidence and its limits:
 
-    [Says "three findings"; rewrite around the claim.]
+    - **For it:** loss falls as a clean power law in parameters, data and compute over many orders of magnitude (Kaplan et al. 2020; Hoffmann et al. 2022). At fixed size, very different transformer shapes reach losses within a few percent of one another. In our own small MLPs, one and two hidden layers at matched $N$ fall on nearly the same curve.
+    - **A candidate explanation:** if a task is many discrete skills used at power-law frequencies, and bigger models learn more of them in order, the loss is a power law whose exponent comes from the data (Michaud et al. 2023).
+    - **Its limits:** the law describes reducible loss above an entropy floor; it needs enough data for the model size; and it holds within a family. Qualitative changes, such as too few layers for a radial function, or a deeper MLP that our fixed training recipe could not optimize, move the curve far more than shape changes within the family.
+
+    For a theory of deep learning, this is a strong constraint. Whatever the theory is, its predictions for the loss must depend on a few macroscopic variables and wash out most microscopic detail, the way thermodynamics does for gases.
     """)
     return
 
@@ -787,11 +940,9 @@ def _(mo):
     mo.md(r"""
     ## Connection to Other Ideas
 
-    [Flag: add links to these notebooks.]
-
-    - `Networks_Learn_Coarse_Concepts_First.py`: that notebook is about the *order* in which structure is learned; this one is about *how much* loss remains at a given scale. Quanta ↔ Saxe's singular modes is the bridge.
-    - `Similar_Representations.py`: scale as the driver of convergent representations (platonic representation hypothesis).
-    - `Hyperparameters_Decide_Reachable_Minima.py`: critical batch size and step size as the hyperparameters that do not set the loss.
+    - *Networks Learn Coarse Concepts First*: that notebook is about the *order* in which structure is learned; this one is about *how much* loss remains at a given scale. Quanta ↔ Saxe's singular modes is the bridge.
+    - *Similar Representations Across Networks*: scale as the driver of convergent representations (platonic representation hypothesis).
+    - *Hyperparameters Decide Which Minima Are Reachable*: critical batch size and step size as the hyperparameters that do not set the loss.
     """)
     return
 
@@ -839,13 +990,11 @@ def _(mo):
     - Saxe, McClelland & Ganguli (2014). [Exact solutions to the nonlinear dynamics of learning in deep linear neural networks](https://arxiv.org/abs/1312.6120). *ICLR*.
     - Shalev-Shwartz, Shamir & Shammah (2017). [Failures of gradient-based deep learning](https://arxiv.org/abs/1703.07950). *ICML*.
     - Eldan & Shamir (2016). [The power of depth for feedforward neural networks](https://arxiv.org/abs/1512.03965). *COLT*.
+    - Caballero, Gupta, Rish & Krueger (2022). [Broken neural scaling laws](https://arxiv.org/abs/2210.14891). arXiv:2210.14891.
+    - Sorscher, Geirhos, Shekhar, Ganguli & Morcos (2022). [Beyond neural scaling laws: beating power law scaling via data pruning](https://arxiv.org/abs/2206.14486). *NeurIPS*.
+    - Schaeffer, Miranda & Koyejo (2023). [Are emergent abilities of large language models a mirage?](https://arxiv.org/abs/2304.15004) *NeurIPS*.
     - Kunin, Sagastuy-Brena, Ganguli, Yamins & Tanaka (2021). [Neural mechanics: Symmetry and broken conservation laws in deep learning dynamics](https://arxiv.org/abs/2012.04728). *ICLR*.
     """)
-    return
-
-
-@app.cell
-def _():
     return
 
 

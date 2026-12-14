@@ -9,6 +9,22 @@ $$p(s) = \frac{e^{-\beta H(s)}}{Z}, \qquad Z = \sum_s e^{-\beta H(s)}.$$
 
 The **free energy** $F = -\beta^{-1}\log Z$ summarises the system; derivatives of $\log Z$ give averages such as mean energy and magnetisation.
 
+## Averages from $\log Z$
+
+Differentiate $\ln Z$ with respect to $\beta$:
+
+$$-\frac{\partial \ln Z}{\partial \beta} = -\frac{1}{Z}\frac{\partial Z}{\partial\beta} = \frac{1}{Z}\sum_s H(s)\, e^{-\beta H(s)} = \sum_s p(s)\, H(s) = \langle H \rangle .$$
+
+The mean energy falls out of a single derivative. Adding a field term $-h\sum_i s_i$ to $H$ and differentiating with respect to $h$ gives the magnetisation the same way. This is why so much of statistical mechanics is the art of computing $Z$.
+
+## Entropy and $F = E - TS$
+
+The **entropy** of the distribution is $S = -k_B \sum_s p(s)\ln p(s)$, the log of the effective number of microstates the system occupies (see *Entropy, KL Divergence & Cross-Entropy*). Substitute $\ln p(s) = -\beta H(s) - \ln Z$:
+
+$$S = k_B\left(\beta\langle H\rangle + \ln Z\right) \quad\Longrightarrow\quad F = -k_B T \ln Z = \langle H \rangle - T S .$$
+
+The free energy is energy minus temperature times entropy. At low $T$ the system lowers $F$ by finding low-energy states. At high $T$ it lowers $F$ by spreading over as many states as possible, even if they cost energy. This competition is behind every phase transition in this course.
+
 ## Symbols
 
 - $s$: a **microstate**, one complete description of the system (for $N$ spins, the value of every spin).

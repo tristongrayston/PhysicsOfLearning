@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Architectures</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=architectures">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="network-architectures">Network Architectures</h1>
+<p><a class="xref" href="neural-network-basics.html"><em>Neural Network Basics</em></a> covers the fully connected network $f(x) = W_2\,\sigma(W_1 x)$. This page collects the other ingredients the notebooks use: the common activation functions, convolutional layers, residual connections and normalization, embeddings, and transformers. Each gets only enough to follow the notebooks.</p>
+<h2 id="activation-functions">Activation functions</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>$\sigma(z)$</th>
+<th>Range</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ReLU</td>
+<td>$\max(0, z)$</td>
+<td>$[0, \infty)$</td>
+<td>Piecewise linear; the default in modern networks</td>
+</tr>
+<tr>
+<td>tanh</td>
+<td>$\frac{e^z - e^{-z}}{e^z + e^{-z}}$</td>
+<td>$(-1, 1)$</td>
+<td>Smooth and odd ($\tanh(-z) = -\tanh z$); used in signal-propagation studies</td>
+</tr>
+<tr>
+<td>sigmoid</td>
+<td>$\frac{1}{1 + e^{-z}}$</td>
+<td>$(0, 1)$</td>
+<td>Turns a score into a probability</td>
+</tr>
+<tr>
+<td>identity</td>
+<td>$z$</td>
+<td>$\mathbb{R}$</td>
+<td>Gives a deep <em>linear</em> network</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Positive homogeneity.</strong> ReLU satisfies $\max(0, cz) = c\max(0, z)$ for $c &gt; 0$. So a ReLU network <em>without biases</em> satisfies $f(cx) = c^{D} f(x)$ when every weight matrix is scaled by $c$ (with $D$ the depth), and $f(cx) = c f(x)$ when the input is scaled. This is why, for such networks, scaling the initialization is the same as scaling the output, a fact used in <a class="xref" href="rich-lazy-regimes.html"><em>Rich vs Lazy Training</em></a>. It also means each ReLU unit's incoming weights can be scaled by $c$ and its outgoing weights by $1/c$ without changing the function, a parameter symmetry.</p>
+<h2 id="convolutional-layers-cnns">Convolutional layers (CNNs)</h2>
+<p>A <strong>convolutional layer</strong> applies the same small weight pattern, a <strong>filter</strong>, at every position of its input. A filter of size $k$ looks at $k$ neighbouring positions at a time. The <strong>stride</strong> is how far it moves between applications. With filter size and stride both equal to $s$, each layer merges non-overlapping groups of $s$ neighbours into one, halving the length when $s = 2$. Stacking such layers builds features of growing spatial extent, which mirrors data made of parts within parts. Because the same filter is used everywhere, a CNN has far fewer parameters than a fully connected network of the same size.</p>
+<h2 id="residual-connections-and-normalization">Residual connections and normalization</h2>
+<p>A <strong>residual connection</strong> adds a layer's input to its output, $h_{\ell+1} = h_\ell + F(h_\ell)$. The layer then only has to learn a correction to the identity, and signals and gradients have a direct path through the whole depth.</p>
+<p><strong>LayerNorm</strong> rescales each layer's activation vector to zero mean and unit variance, stopping activations from growing or shrinking from layer to layer. Together, residual connections and normalization keep very deep networks trainable without careful tuning of the initialization.</p>
+<h2 id="one-hot-inputs-and-embeddings">One-hot inputs and embeddings</h2>
+<p>A <strong>one-hot</strong> vector encodes item $i$ of $n$ as the $i$-th standard basis vector: all zeros except a $1$ in position $i$. Multiplying a weight matrix by a one-hot vector just selects one column. An <strong>embedding</strong> is exactly that column: a learned vector $e_i \in \mathbb{R}^d$ for each item (a word, a token, an entity), looked up by its index.</p>
+<h2 id="transformers">Transformers</h2>
+<p>A <strong>transformer</strong> processes a sequence of token embeddings. Each layer alternates <strong>attention</strong>, in which every position takes a weighted average of the other positions with weights computed from their similarity, and a position-wise fully connected network. Both have residual connections and normalization. A <strong>language model</strong> is a transformer trained to predict the next token, scored by cross-entropy. For scaling-law purposes, what matters is that it is a family of networks whose size is set by width, depth and the number of layers, all trained the same way.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><a class="xref" href="../index.html#concept=similar-representations"><em>Similar Representations Across Networks</em></a>: a CNN with filter size = stride on the Random Hierarchy Model, and learned entity embeddings.</li>
+<li><a class="xref" href="../index.html#concept=scaling-laws"><em>Loss Is Set by Scale</em></a>: transformer language models (Kaplan et al.).</li>
+<li><a class="xref" href="initialization-criticality.html"><em>Criticality at Initialization</em></a>: tanh signal propagation, and residual connections with LayerNorm making networks critical by design.</li>
+<li><a class="xref" href="rich-lazy-regimes.html"><em>Rich vs Lazy Training</em></a>: positive homogeneity.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

@@ -14,7 +14,7 @@
 <h2 id="a-free-energy-for-any-distribution">A free energy for any distribution</h2>
 <p>Take a system with energy $H(s)$ at temperature $T$, whose true equilibrium distribution is the Boltzmann distribution $p(s) = e^{-\beta H(s)}/Z$, with free energy $F = -k_B T \ln Z$. For <em>any</em> distribution $q$ over microstates, define the score</p>
 <p>$$F[q] = \langle H \rangle_q - T\, S[q], \qquad S[q] = -k_B \sum_s q(s) \ln q(s).$$</p>
-<p>In words: the average energy under $q$, minus the temperature times how spread out $q$ is. Expanding the KL divergence gives</p>
+<p>In words: the average energy under $q$, minus the temperature times how spread out $q$ is. Expanding the KL divergence $\mathrm{KL}(q\,\|\,p) = \sum_s q(s)\ln\frac{q(s)}{p(s)}$ (see <a class="xref" href="entropy-information.html"><em>Entropy, KL Divergence &amp; Cross-Entropy</em></a>) gives</p>
 <p>$$F[q] - F = k_B T \cdot \mathrm{KL}(q \,\|\, p) \;\ge\; 0.$$</p>
 <p>So the Boltzmann distribution is the unique distribution that minimizes $F[q]$, and its minimum value is $F$. This is the <strong>Gibbs variational principle</strong>. Every other distribution scores higher, by an amount that measures how far it is from the truth.</p>
 <h2 id="the-gibbsbogoliubovfeynman-inequality">The Gibbs–Bogoliubov–Feynman inequality</h2>
@@ -34,7 +34,7 @@
 <p>The inequality $F \le F[q]$ is $\ln p(x) \ge \mathrm{ELBO}(q)$. Maximizing the ELBO minimizes $\mathrm{KL}(q \,\|\, p(z \mid x))$. Choosing a fully factorized $q$ is called <strong>mean-field variational inference</strong> for this reason.</p>
 <h2 id="where-it-shows-up">Where it shows up</h2>
 <ul>
-<li><em>Mean-Field Theory</em>: the inequality justifies the Weiss approximation as the best independent-spin distribution.</li>
+<li><a class="xref" href="../index.html#concept=mean-field-theory"><em>Mean-Field Theory</em></a>: the inequality justifies the Weiss approximation as the best independent-spin distribution.</li>
 </ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

@@ -10,8 +10,17 @@ prerequisites:
     type: hard
     reason: The ordered–chaotic boundary is a phase transition with a diverging length scale.
   - id: probability-basics
-    type: soft
+    type: hard
     reason: Weights are random variables, and wide networks are Gaussian processes.
+  - id: mean-field-theory
+    type: soft
+    reason: Signal propagation is analysed with the same self-consistent mean-field idea.
+  - id: architectures
+    type: soft
+    reason: Residual connections and LayerNorm give criticality by design.
+  - id: dynamical-systems
+    type: soft
+    reason: The phases are the stability of a fixed point of the layer-to-layer map.
 content:
   markdown: content/initialization-criticality.md
 goals:

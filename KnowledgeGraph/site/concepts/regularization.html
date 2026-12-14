@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regularization &amp; Weight Decay</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="doc">
+<nav class="doc-nav"><a href="../index.html#concept=regularization">&larr; Back to graph</a></nav>
+<article class="doc-body">
+<h1 id="regularization-weight-decay">Regularization &amp; Weight Decay</h1>
+<p><strong>Regularization</strong> is anything that steers training toward some solutions over others beyond fitting the training data, usually toward simpler ones. Overparameterized networks have many solutions that fit the data equally well, so which one training picks matters a lot.</p>
+<h2 id="weight-decay-l2-regularization">Weight decay (L2 regularization)</h2>
+<p>Add a penalty on the size of the weights:</p>
+<p>$$L_\lambda(w) = L(w) + \frac{\lambda}{2}\lVert w \rVert^2 .$$</p>
+<p>The gradient gains a term $\lambda w$, so each gradient descent step becomes</p>
+<p>$$w_{t+1} = (1 - \eta\lambda)\, w_t - \eta\, \nabla L(w_t).$$</p>
+<p>Every step shrinks ("decays") the weights by a factor $1 - \eta\lambda$ before following the loss gradient. Directions that the data does not push on decay to zero.</p>
+<p><strong>Worked example.</strong> For one weight with $L = \frac12 (w - 1)^2$, the minimum of $L_\lambda$ is at $w^* = \frac{1}{1 + \lambda}$. As $\lambda$ grows the solution shrinks toward $0$, trading training fit for smaller weights.</p>
+<h2 id="minimum-norm-solutions">Minimum-norm solutions</h2>
+<p>When many weight settings fit the data exactly, the one with the smallest $\lVert w \rVert$ is the <strong>minimum-norm solution</strong>. Two routes lead to it:</p>
+<ul>
+<li><strong>Explicit:</strong> weight decay with $\lambda \to 0^+$ picks the minimum-norm minimizer.</li>
+<li><strong>Implicit:</strong> for a model linear in its parameters, gradient descent started at $w = 0$ never moves in directions the data cannot see, so it ends at the minimum-norm fit with no penalty at all. This is the simplest example of an <em>implicit bias</em>.</li>
+</ul>
+<h2 id="other-regularizers">Other regularizers</h2>
+<ul>
+<li><strong>Early stopping:</strong> stop training when held-out loss stops improving. For gradient descent from small weights, stopping early acts much like weight decay: strong directions are learned and weak ones are not yet.</li>
+<li><strong>Data augmentation, dropout, noise:</strong> make the model fit perturbed versions of the data, which favours smoother functions.</li>
+</ul>
+<h2 id="effects-on-learning-dynamics">Effects on learning dynamics</h2>
+<ul>
+<li>Weight decay breaks the parameter symmetries' conservation laws: under $L_\lambda$, the imbalance $W_1W_1^\top - W_2^\top W_2$ decays toward $0$ instead of staying fixed, pulling the layers toward balance.</li>
+<li>In a deep linear network, weight decay turns each mode's loss into a Landau free energy with a quadratic coefficient $\lambda - s_\alpha/P$. Modes weaker than $P\lambda$ switch off: a phase transition driven by $\lambda$.</li>
+</ul>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><a class="xref" href="../index.html#concept=semantic-development"><em>Networks Learn Coarse Concepts First</em></a>: weight decay as temperature in a Landau transition.</li>
+<li><a class="xref" href="../index.html#concept=similar-representations"><em>Similar Representations Across Networks</em></a>: the minimum-norm solution pins down the representation.</li>
+<li><a class="xref" href="implicit-bias.html"><em>Implicit Bias of Gradient Descent</em></a>: implicit regularization from the optimizer.</li>
+<li><a class="xref" href="parameter-symmetries.html"><em>Parameter Symmetries &amp; Conserved Quantities</em></a>: weight decay breaks the conserved imbalance.</li>
+</ul>
+</article>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body, {
+  delimiters: [
+    {left: "$$", right: "$$", display: true},
+    {left: "$", right: "$", display: false}
+  ],
+  throwOnError: false
+});
+</script>
+</body>
+</html>

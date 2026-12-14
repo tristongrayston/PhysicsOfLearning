@@ -2,6 +2,7 @@ id: solution-biases
 title: Areas of the Weight Space have Particular Solution Biases
 summary: Where a network starts in parameter space largely decides where it ends up. Initialization scale sets lazy vs rich training, small initializations align with the task, and the initialization variance sets criticality.
 tags: [course, learning-dynamics]
+aliases: [Solution Biases]
 prerequisites:
   - id: rich-lazy-regimes
     type: hard

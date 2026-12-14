@@ -20,4 +20,3 @@ The time a random initialization spends aligning adds an $O(1)$ offset to the le
 
 - *Solution Biases*: "Small initializations align with the task".
 - *Networks Learn Coarse Concepts First*: "When the theory is exact" (random init must first rotate into each mode).
-- *Universal Phenomena*: early neuron alignment.

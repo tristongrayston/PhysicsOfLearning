@@ -25,7 +25,7 @@ More realistic models of ferromagnets let each moment point in any direction: th
 
 ## Energy against entropy: the phase transition
 
-At temperature $T$ the system minimizes its free energy $F = E - TS$.
+At temperature $T$ the system minimizes its free energy $F = E - TS$, where $S$ is the entropy, the log of the number of configurations it effectively occupies (see *Statistical Mechanics Basics*).
 
 - **Low $T$:** the energy term wins, so the spins align (for $J > 0$) and $m \neq 0$.
 - **High $T$:** the entropy term wins. Far more configurations are disordered than aligned, so $m = 0$.

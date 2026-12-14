@@ -23,5 +23,5 @@ $B_{\text{crit}}$ is well predicted by the gradient noise scale, $B_{\text{crit}
 
 ## Where it shows up
 
-- *Hyperparameter Disentanglement*: the steps/samples tradeoff and its derivation.
-- *Scaling Laws*: Kaplan et al. (2020) train near $B_{\text{crit}}$ and find it also follows a power law in the loss.
+- *Hyperparameters Decide Which Minima Are Reachable*: the steps/samples tradeoff and its derivation.
+- *Loss Is Set by Scale*: Kaplan et al. (2020) train near $B_{\text{crit}}$ and find it also follows a power law in the loss.

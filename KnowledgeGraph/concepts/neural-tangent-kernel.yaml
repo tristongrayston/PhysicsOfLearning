@@ -9,6 +9,9 @@ prerequisites:
   - id: multivariable-calculus
     type: hard
     reason: Linearization is a first-order Taylor expansion in the parameters.
+  - id: kernel-methods
+    type: hard
+    reason: The linearized network is a kernel model with features $\nabla_w f$.
 content:
   markdown: content/neural-tangent-kernel.md
 goals:

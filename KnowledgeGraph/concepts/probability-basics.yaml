@@ -1,11 +1,15 @@
 id: probability-basics
 title: Probability Basics
-summary: Random variables, expectations, and distributions — needed for risk, generalization, and statistical mechanics.
+summary: Random variables, Gaussian and Bernoulli distributions, mean, variance and covariance, independence and Bayes' rule, why averages of $N$ samples have error $\propto 1/\sqrt N$, and Jensen's inequality.
 tags: [math]
 prerequisites: []
 content:
   markdown: content/probability-basics.md
 goals:
-  - Compute expectations and use $\mathbb{E}[\mathbb{E}[X\mid Y]] = \mathbb{E}[X]$
+  - Compute expectations, variances and covariances, and use $\mathbb{E}[\mathbb{E}[X\mid Y]] = \mathbb{E}[X]$
+  - Show that the mean of $N$ i.i.d. samples has variance $\sigma^2/N$, and state the central limit theorem
   - Distinguish a sample average from a population expectation
-resources: []
+  - Apply Jensen's inequality to a convex function
+resources:
+  - title: Seeing Theory — a visual introduction to probability and statistics (Brown University)
+    url: https://seeing-theory.brown.edu/

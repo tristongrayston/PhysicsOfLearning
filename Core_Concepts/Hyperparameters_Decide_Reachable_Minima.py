@@ -56,7 +56,7 @@ def _(mo):
 
     where $\eta$ is the step size.
 
-    Traditionally, this value is lower bounded by 0. The closer $\eta$ is to zero the closer you approximate gradient flow dynamics. The upper bound is given to us by the descent lemma. To summarize here quickly, if our loss fits certain criteria, then we can write a sequence of points detailed by the equation above, where the loss for each succeeding point is lower than the previous point. This relies on the movement in the direction of the gradient to be upper bounded, which we can demonstrate with the following graph:
+    The step size must be positive, and the closer $\eta$ is to zero, the more closely you approximate gradient flow dynamics. The upper bound is given to us by the descent lemma. To summarize here quickly, if our loss fits certain criteria, then we can write a sequence of points detailed by the equation above, where the loss for each succeeding point is lower than the previous point. This relies on the movement in the direction of the gradient to be upper bounded, which we can demonstrate with the following graph:
 
     Suppose we consider the gradient descent algorithm where we define the loss function as a simple quadratic curve.
     """)
@@ -109,7 +109,7 @@ def _(np, plt):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    This is an illustrative example as we can see the effect that step size has on generalization, pretending that quadratic function in fact was some loss landscape. In particular if $\eta$ is too large, our model overcorrects and diverges.
+    This is an illustrative example: pretending the quadratic is a loss landscape, we can see the effect that step size has on convergence. In particular if $\eta$ is too large, our model overcorrects and diverges.
 
     What happens if we have much more complex loss landscapes? In particular, the value of eta relies on the loss function being $\beta$-smooth, which puts a bound on the sharpness of the loss. The sharpness is the largest eigenvalue of the loss's Hessian: the curvature of the loss along its most sharply curved direction.
 

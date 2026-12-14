@@ -1,6 +1,35 @@
 {
   "nodes": [
     {
+      "id": "architectures",
+      "title": "Network Architectures",
+      "summary": "The building blocks beyond a plain fully connected net. ReLU/tanh/sigmoid activations and positive homogeneity, convolutional layers (filter and stride), residual connections and LayerNorm, one-hot inputs and embeddings, and transformers at a one-paragraph level.",
+      "tags": [
+        "ml"
+      ],
+      "goals": [
+        "Sketch ReLU, tanh and sigmoid, and explain positive homogeneity",
+        "Describe what a convolutional layer's filter size and stride do",
+        "Explain residual connections, embeddings, and what a transformer language model is trained to do"
+      ],
+      "resources": [
+        {
+          "title": "Goodfellow, Bengio & Courville \u2014 Deep Learning, ch. 6 & 9",
+          "url": "https://www.deeplearningbook.org/"
+        },
+        {
+          "title": "3Blue1Brown \u2014 Neural networks series (incl. transformers)",
+          "url": "https://www.3blue1brown.com/topics/neural-networks"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/architectures.html",
+      "source": null,
+      "host": "local",
+      "size": 1.32,
+      "core": false
+    },
+    {
       "id": "critical-batch-size",
       "title": "Critical Batch Size",
       "summary": "Steps and samples to reach a target loss trade off along a hyperbola. Its knee, $B_{\\text{crit}} = E_{\\min}/S_{\\min}$, separates perfect scaling from diminishing returns and is predicted by the gradient noise scale.",
@@ -77,6 +106,31 @@
       "core": false
     },
     {
+      "id": "dynamical-systems",
+      "title": "ODEs & Dynamical Systems",
+      "summary": "How a state evolves under $\\dot x = f(x)$ or $x_{t+1} = g(x_t)$. Exponential growth, fixed points and their stability, the logistic (sigmoid) solution and the pitchfork bifurcation are the four facts behind most results on learning dynamics.",
+      "tags": [
+        "math"
+      ],
+      "goals": [
+        "Solve $\\dot x = \\lambda x$ and compute the time to grow from $x_0$ to $X$",
+        "Decide whether a fixed point is stable from $f'(x^*)$ or the Jacobian's eigenvalues, for flows and for discrete maps",
+        "Recognize the logistic equation's sigmoid solution and the pitchfork bifurcation"
+      ],
+      "resources": [
+        {
+          "title": "Strogatz \u2014 Nonlinear Dynamics and Chaos (ch. 2\u20133)",
+          "url": "https://www.stevenstrogatz.com/books/nonlinear-dynamics-and-chaos-with-applications-to-physics-biology-chemistry-and-engineering"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/dynamical-systems.html",
+      "source": null,
+      "host": "local",
+      "size": 1.8,
+      "core": false
+    },
+    {
       "id": "eigendecomposition-svd",
       "title": "Eigendecomposition & SVD",
       "summary": "Decomposing a matrix into modes. The SVD of the input\u2013output correlation matrix drives deep linear network learning dynamics.",
@@ -85,7 +139,8 @@
       ],
       "goals": [
         "Write a symmetric matrix as $Q \\Lambda Q^\\top$",
-        "Compute and interpret $A = U S V^\\top$"
+        "Compute and interpret $A = U S V^\\top$, via the eigenvectors of $A^\\top A$ and $AA^\\top$",
+        "Decide positive definiteness from eigenvalues, and form a best rank-$k$ approximation"
       ],
       "resources": [
         {
@@ -97,7 +152,7 @@
       "href": "concepts/eigendecomposition-svd.html",
       "source": null,
       "host": "local",
-      "size": 1.4,
+      "size": 1.48,
       "core": false
     },
     {
@@ -109,14 +164,50 @@
         "ml"
       ],
       "goals": [
-        "Explain why a symmetric-weight update can only lower a quadratic energy"
+        "Explain why a symmetric-weight update can only lower a quadratic energy",
+        "Relate an energy to a probability through $p(s) \\propto e^{-E(s)}$, and describe a Boltzmann machine"
       ],
-      "resources": [],
+      "resources": [
+        {
+          "title": "MacKay \u2014 Information Theory, Inference, and Learning Algorithms, ch. 42\u201343",
+          "url": "https://www.inference.org.uk/itila/book.html"
+        }
+      ],
       "kind": "markdown",
       "href": "concepts/energy-based-models.html",
       "source": null,
       "host": "local",
       "size": 1.24,
+      "core": false
+    },
+    {
+      "id": "entropy-information",
+      "title": "Entropy, KL Divergence & Cross-Entropy",
+      "summary": "Surprise $-\\log p$, its average (entropy), the extra surprise from using the wrong distribution (KL divergence), and their sum (cross-entropy, the standard training loss). The same entropy appears in the physicist's free energy $F = E - TS$.",
+      "tags": [
+        "math",
+        "physics"
+      ],
+      "goals": [
+        "Compute the entropy of a discrete distribution and interpret it as the log of an effective number of states",
+        "Show $\\mathrm{KL}(p\\,\\|\\,q) \\ge 0$ with Jensen's inequality",
+        "Explain why minimizing cross-entropy minimizes KL divergence, and why it has a floor"
+      ],
+      "resources": [
+        {
+          "title": "3Blue1Brown \u2014 Solving Wordle using information theory",
+          "url": "https://www.3blue1brown.com/lessons/wordle"
+        },
+        {
+          "title": "3Blue1Brown \u2014 Cross-entropy: Compression ratios as loss functions (Compression & Intelligence, part 2)",
+          "url": "https://www.3blue1brown.com/lessons/cross-entropy"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/entropy-information.html",
+      "source": null,
+      "host": "local",
+      "size": 1.48,
       "core": false
     },
     {
@@ -128,14 +219,20 @@
       ],
       "goals": [
         "Define empirical risk $\\hat R(f)$ and population risk $R(f)$",
-        "Explain the generalization gap $R(f) - \\hat R(f)$"
+        "Explain the generalization gap $R(f) - \\hat R(f)$ and why held-out data estimates $R$",
+        "Recognize underfitting, overfitting, and why double descent challenges the classical picture"
       ],
-      "resources": [],
+      "resources": [
+        {
+          "title": "Belkin et al. (2019) \u2014 Reconciling modern machine learning practice and the bias\u2013variance trade-off",
+          "url": "https://arxiv.org/abs/1812.11118"
+        }
+      ],
       "kind": "markdown",
       "href": "concepts/generalization.html",
       "source": null,
       "host": "local",
-      "size": 1.4,
+      "size": 1.48,
       "core": false
     },
     {
@@ -146,14 +243,21 @@
         "optimization"
       ],
       "goals": [
-        "Write the update $\\theta_{t+1} = \\theta_t - \\eta \\nabla L(\\theta_t)$"
+        "Write the update $w_{t+1} = w_t - \\eta \\nabla L(w_t)$ and explain why it moves downhill",
+        "Predict whether gradient descent on $L = w^2$ converges, oscillates or diverges for a given $\\eta$",
+        "Distinguish full-batch, minibatch and stochastic gradient descent"
       ],
-      "resources": [],
+      "resources": [
+        {
+          "title": "3Blue1Brown \u2014 Gradient descent, how neural networks learn",
+          "url": "https://www.3blue1brown.com/lessons/gradient-descent"
+        }
+      ],
       "kind": "markdown",
       "href": "concepts/gradient-descent.html",
       "source": null,
       "host": "local",
-      "size": 1.56,
+      "size": 1.72,
       "core": false
     },
     {
@@ -178,7 +282,7 @@
       "href": "concepts/gradient-flow.html",
       "source": null,
       "host": "local",
-      "size": 1.48,
+      "size": 1.64,
       "core": false
     },
     {
@@ -202,7 +306,7 @@
       "href": "concepts/gradient-noise.html",
       "source": null,
       "host": "local",
-      "size": 1.32,
+      "size": 1.48,
       "core": false
     },
     {
@@ -214,14 +318,21 @@
         "math"
       ],
       "goals": [
-        "Show gradient descent on a quadratic diverges when $\\eta \\lambda_{\\max} > 2$"
+        "Compute the Hessian of a two-variable loss and classify a critical point by its eigenvalue signs",
+        "Show gradient descent on a quadratic diverges when $\\eta \\lambda_{\\max} > 2$",
+        "Describe progressive sharpening and the edge of stability"
       ],
-      "resources": [],
+      "resources": [
+        {
+          "title": "Cohen et al. (2021) \u2014 Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability",
+          "url": "https://arxiv.org/abs/2103.00065"
+        }
+      ],
       "kind": "markdown",
       "href": "concepts/hessian-curvature.html",
       "source": null,
       "host": "local",
-      "size": 1.56,
+      "size": 1.64,
       "core": false
     },
     {
@@ -249,7 +360,7 @@
       "href": "concepts/hierarchical-data.html",
       "source": null,
       "host": "local",
-      "size": 1.48,
+      "size": 1.4,
       "core": false
     },
     {
@@ -257,9 +368,8 @@
       "title": "Hopfield Networks",
       "summary": "A recurrent network of binary neurons with symmetric Hebbian weights that stores patterns as energy minima and retrieves them as associative memory.",
       "tags": [
-        "course",
-        "memory",
-        "physics"
+        "physics",
+        "memory"
       ],
       "goals": [
         "Derive the Hebbian storage rule $W = \\frac1N\\sum_\\mu \\xi^\\mu {\\xi^\\mu}^\\top$",
@@ -275,19 +385,21 @@
       "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week2_3/Hopfield_Networks.py",
       "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week2_3/Hopfield_Networks.py",
       "host": "molab",
-      "size": 1.57,
+      "size": 1.65,
       "core": false
     },
     {
       "id": "hyperparameter-disentangle",
       "title": "Hyperparameters Decide Which Minima Are Reachable",
-      "summary": "Full-batch gradient descent drives sharpness up to $2/\\eta$ and then hovers there \u2014 the edge of stability \u2014 coupling the learning rate to the loss geometry.",
+      "summary": "Step size and batch size are not just engineering knobs; they decide which minima training can reach. A step size $\\eta$ caps the sharpness at $2/\\eta$ (the edge of stability), and smaller batches make sharp minima unstable, so two converging runs can end at different solutions.",
       "tags": [
         "course",
         "optimization"
       ],
       "goals": [
-        "Describe progressive sharpening and the edge of stability"
+        "Describe progressive sharpening and the edge of stability, and why the sharpness stays at $2/\\eta$",
+        "Derive the steps\u2013samples tradeoff and the critical batch size from the gradient noise scale",
+        "Explain why smaller batches end in flatter minima, and where the SGD-as-temperature picture fails"
       ],
       "resources": [
         {
@@ -363,7 +475,7 @@
       "href": "concepts/initialization-criticality.html",
       "source": null,
       "host": "local",
-      "size": 1.32,
+      "size": 1.56,
       "core": false
     },
     {
@@ -388,43 +500,72 @@
       "href": "concepts/ising-model.html",
       "source": null,
       "host": "local",
-      "size": 1.32,
+      "size": 1.4,
       "core": false
     },
     {
-      "id": "limits-of-learning",
-      "title": "Limits of Learning \u2014 Rich vs Lazy Training",
-      "summary": "Depending on scale and initialization, networks either barely move their features (lazy/NTK regime) or learn them (rich/mean-field regime).",
+      "id": "kernel-methods",
+      "title": "Kernel Methods",
+      "summary": "Models linear in a fixed feature map $\\phi$, which use the data only through the kernel $k(x, x') = \\phi(x)\\cdot\\phi(x')$. Kernel regression, the Gram matrix and kernel\u2013target alignment are the background for the neural tangent kernel and the lazy regime.",
       "tags": [
-        "course",
-        "learning-dynamics"
+        "ml",
+        "math"
       ],
       "goals": [
-        "Explain how the scale factor $\\alpha$ controls lazy vs rich training"
+        "Compute a kernel and Gram matrix from a feature map",
+        "Fit kernel regression $f(x) = \\sum_i \\alpha_i k(x_i, x)$ on a small dataset by hand",
+        "Explain how the kernel spreads a gradient step on one input to every other input"
       ],
       "resources": [
         {
-          "title": "Chizat, Oyallon & Bach (2019) \u2014 On Lazy Training in Differentiable Programming",
-          "url": "https://arxiv.org/abs/1812.07956"
+          "title": "Hofmann, Sch\u00f6lkopf & Smola (2008) \u2014 Kernel Methods in Machine Learning",
+          "url": "https://arxiv.org/abs/math/0701907"
         }
       ],
-      "kind": "notebook",
-      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week6_7/Limits_of_Learning.py",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week6_7/Limits_of_Learning.py",
-      "host": "molab",
-      "size": 1.65,
+      "kind": "markdown",
+      "href": "concepts/kernel-methods.html",
+      "source": null,
+      "host": "local",
+      "size": 1.48,
+      "core": false
+    },
+    {
+      "id": "langevin-dynamics",
+      "title": "Langevin Dynamics",
+      "summary": "Gradient flow plus Brownian-motion noise, $dw = -\\nabla L\\,dt + \\sqrt{2T}\\,dW_t$. It samples the Boltzmann distribution $e^{-L/T}$, which favours wide basins at high temperature, and is the standard (approximate) model of SGD with temperature $\\propto \\eta/B$.",
+      "tags": [
+        "physics",
+        "optimization"
+      ],
+      "goals": [
+        "Describe Brownian motion as the limit of a random walk, with variance growing linearly in time",
+        "Show that Langevin dynamics on a quadratic has a Gaussian stationary distribution of variance $T/\\lambda$",
+        "Explain the SGD-as-temperature analogy and two ways it fails"
+      ],
+      "resources": [
+        {
+          "title": "Mandt, Hoffman & Blei (2017) \u2014 Stochastic Gradient Descent as Approximate Bayesian Inference",
+          "url": "https://arxiv.org/abs/1704.04289"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/langevin-dynamics.html",
+      "source": null,
+      "host": "local",
+      "size": 1.32,
       "core": false
     },
     {
       "id": "linear-algebra",
       "title": "Linear Algebra Basics",
-      "summary": "Vectors, matrices, matrix products, inner products and norms \u2014 the language every model in this course is written in.",
+      "summary": "Vectors, matrices, inner products and norms, bases and projections, inverse, trace, Frobenius norm and eigenvalues. The language every model in this course is written in.",
       "tags": [
         "math"
       ],
       "goals": [
         "Multiply matrices and interpret a matrix as a linear map",
         "Compute inner products, norms, and outer products",
+        "Use orthonormal bases, inverses, traces and the Frobenius norm, and find the eigenvalues of a $2\\times2$ matrix",
         "State the Cauchy\u2013Schwarz inequality and the Rayleigh bound $\\lambda_{\\min}\\lVert x\\rVert^2 \\le x^\\top A x \\le \\lambda_{\\max}\\lVert x\\rVert^2$"
       ],
       "resources": [
@@ -437,7 +578,7 @@
       "href": "concepts/linear-algebra.html",
       "source": null,
       "host": "local",
-      "size": 1.56,
+      "size": 1.72,
       "core": false
     },
     {
@@ -471,7 +612,6 @@
       "title": "Mean-Field Theory",
       "summary": "Replace each unit's interactions with all the others by its interaction with their average. The resulting self-consistency equation (Weiss) is the best independent-unit approximation (Gibbs\u2013Bogoliubov\u2013Feynman), and near a transition it reduces to Landau theory.",
       "tags": [
-        "course",
         "physics"
       ],
       "goals": [
@@ -479,12 +619,21 @@
         "Recover it by minimizing the Gibbs\u2013Bogoliubov\u2013Feynman bound over independent spins",
         "Find $T_c = zJ/k_B$ from the equation graphically"
       ],
-      "resources": [],
+      "resources": [
+        {
+          "title": "Kardar \u2014 Statistical Physics of Fields, ch. 2\u20133",
+          "url": "https://doi.org/10.1017/CBO9780511815881"
+        },
+        {
+          "title": "Blei, Kucukelbir & McAuliffe (2017) \u2014 Variational Inference \u2014 A Review for Statisticians",
+          "url": "https://arxiv.org/abs/1601.00670"
+        }
+      ],
       "kind": "notebook",
       "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Mean_field.py",
       "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Mean_field.py",
       "host": "molab",
-      "size": 1.73,
+      "size": 1.8,
       "core": false
     },
     {
@@ -523,16 +672,21 @@
         "math"
       ],
       "goals": [
-        "Compute $\\nabla f$ and apply the multivariable chain rule",
+        "Compute $\\nabla f$, the Jacobian and the Hessian, and apply the multivariable chain rule",
         "Write a second-order Taylor expansion of a loss",
         "Define Lipschitz continuity and $\\beta$-smoothness, and relate $\\beta$ to the Hessian's eigenvalues"
       ],
-      "resources": [],
+      "resources": [
+        {
+          "title": "Khan Academy \u2014 Multivariable calculus",
+          "url": "https://www.khanacademy.org/math/multivariable-calculus"
+        }
+      ],
       "kind": "markdown",
       "href": "concepts/multivariable-calculus.html",
       "source": null,
       "host": "local",
-      "size": 1.64,
+      "size": 1.8,
       "core": false
     },
     {
@@ -543,8 +697,10 @@
         "ml"
       ],
       "goals": [
-        "Write a two-layer network $f(x) = W_2\\,\\sigma(W_1 x)$",
-        "Explain what backpropagation computes"
+        "Write a two-layer network $f(x) = W_2\\,\\sigma(W_1 x + b_1) + b_2$ and compute a forward pass by hand",
+        "Choose between squared error and softmax cross-entropy, and compute either",
+        "Derive the backpropagation gradients of $f(x) = w_2\\,\\sigma(w_1 x)$",
+        "Define epoch, minibatch, initialization and train/test split"
       ],
       "resources": [
         {
@@ -582,6 +738,31 @@
       "source": null,
       "host": "local",
       "size": 1.48,
+      "core": false
+    },
+    {
+      "id": "notation",
+      "title": "Notation",
+      "summary": "The symbols used across the course, and every letter that means different things on different pages (H, \u03b2, L, \u03b1, s, N, S, T, \u03bb, \u2026), plus a short physics \u2194 machine-learning dictionary. Check here when a symbol seems to change meaning.",
+      "tags": [
+        "math",
+        "reference"
+      ],
+      "goals": [
+        "Know the course-wide conventions ($w$ for parameters, $\\eta$ for the learning rate, $L$ for the loss)",
+        "Look up what an overloaded symbol means on a given page"
+      ],
+      "resources": [
+        {
+          "title": "Goodfellow, Bengio & Courville \u2014 Deep Learning, Notation",
+          "url": "https://www.deeplearningbook.org/contents/notation.html"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/notation.html",
+      "source": null,
+      "host": "local",
+      "size": 1.0,
       "core": false
     },
     {
@@ -630,12 +811,21 @@
         "Derive the exponent $\\phi_0 \\propto (T_c - T)^{1/2}$",
         "Explain critical slowing down"
       ],
-      "resources": [],
+      "resources": [
+        {
+          "title": "Sethna \u2014 Entropy, Order Parameters, and Complexity, ch. 9 & 12 (free online)",
+          "url": "https://sethna.lassp.cornell.edu/statistical_mechanics/"
+        },
+        {
+          "title": "Goldenfeld \u2014 Lectures on Phase Transitions and the Renormalization Group",
+          "url": "https://doi.org/10.1201/9780429493492"
+        }
+      ],
       "kind": "markdown",
       "href": "concepts/phase-transitions.html",
       "source": null,
       "host": "local",
-      "size": 1.48,
+      "size": 1.56,
       "core": false
     },
     {
@@ -647,9 +837,15 @@
       ],
       "goals": [
         "Read an exponent off a log\u2013log plot",
+        "Compute the tail sum $\\sum_{k>n} k^{-(\\alpha+1)} \\approx n^{-\\alpha}/\\alpha$",
         "Explain why a Zipfian mixture of tasks gives a power-law loss"
       ],
-      "resources": [],
+      "resources": [
+        {
+          "title": "Newman (2005) \u2014 Power laws, Pareto distributions and Zipf's law",
+          "url": "https://arxiv.org/abs/cond-mat/0412004"
+        }
+      ],
       "kind": "markdown",
       "href": "concepts/power-laws.html",
       "source": null,
@@ -660,20 +856,53 @@
     {
       "id": "probability-basics",
       "title": "Probability Basics",
-      "summary": "Random variables, expectations, and distributions \u2014 needed for risk, generalization, and statistical mechanics.",
+      "summary": "Random variables, Gaussian and Bernoulli distributions, mean, variance and covariance, independence and Bayes' rule, why averages of $N$ samples have error $\\propto 1/\\sqrt N$, and Jensen's inequality.",
       "tags": [
         "math"
       ],
       "goals": [
-        "Compute expectations and use $\\mathbb{E}[\\mathbb{E}[X\\mid Y]] = \\mathbb{E}[X]$",
-        "Distinguish a sample average from a population expectation"
+        "Compute expectations, variances and covariances, and use $\\mathbb{E}[\\mathbb{E}[X\\mid Y]] = \\mathbb{E}[X]$",
+        "Show that the mean of $N$ i.i.d. samples has variance $\\sigma^2/N$, and state the central limit theorem",
+        "Distinguish a sample average from a population expectation",
+        "Apply Jensen's inequality to a convex function"
       ],
-      "resources": [],
+      "resources": [
+        {
+          "title": "Seeing Theory \u2014 a visual introduction to probability and statistics (Brown University)",
+          "url": "https://seeing-theory.brown.edu/"
+        }
+      ],
       "kind": "markdown",
       "href": "concepts/probability-basics.html",
       "source": null,
       "host": "local",
-      "size": 1.64,
+      "size": 1.8,
+      "core": false
+    },
+    {
+      "id": "regularization",
+      "title": "Regularization & Weight Decay",
+      "summary": "Steering training toward simpler solutions. Weight decay shrinks every weight each step; minimum-norm solutions arise explicitly from it or implicitly from gradient descent; early stopping acts similarly. Weight decay also breaks conservation laws and drives a Landau transition in deep linear networks.",
+      "tags": [
+        "ml",
+        "optimization"
+      ],
+      "goals": [
+        "Write the gradient step with weight decay and explain the shrink factor $1 - \\eta\\lambda$",
+        "Explain what a minimum-norm solution is and two ways training reaches it",
+        "Describe how weight decay changes conservation laws and the deep-linear-network modes"
+      ],
+      "resources": [
+        {
+          "title": "Goodfellow, Bengio & Courville \u2014 Deep Learning, ch. 7 (Regularization)",
+          "url": "https://www.deeplearningbook.org/contents/regularization.html"
+        }
+      ],
+      "kind": "markdown",
+      "href": "concepts/regularization.html",
+      "source": null,
+      "host": "local",
+      "size": 1.32,
       "core": false
     },
     {
@@ -753,7 +982,7 @@
       "href": "concepts/saddle-to-saddle.html",
       "source": null,
       "host": "local",
-      "size": 1.4,
+      "size": 1.48,
       "core": false
     },
     {
@@ -915,14 +1144,20 @@
       ],
       "goals": [
         "Write $p(s) = e^{-\\beta H(s)}/Z$ and explain the role of $\\beta$",
-        "Relate the partition function to the free energy $F = -\\beta^{-1}\\log Z$"
+        "Relate the partition function to the free energy $F = -\\beta^{-1}\\log Z$",
+        "Derive $\\langle H\\rangle = -\\partial \\ln Z/\\partial\\beta$ and $F = \\langle H\\rangle - TS$"
       ],
-      "resources": [],
+      "resources": [
+        {
+          "title": "Sethna \u2014 Entropy, Order Parameters, and Complexity (free online)",
+          "url": "https://sethna.lassp.cornell.edu/statistical_mechanics/"
+        }
+      ],
       "kind": "markdown",
       "href": "concepts/statistical-mechanics-basics.html",
       "source": null,
       "host": "local",
-      "size": 1.64,
+      "size": 1.8,
       "core": false
     },
     {
@@ -948,41 +1183,7 @@
       "href": "concepts/symmetry.html",
       "source": null,
       "host": "local",
-      "size": 1.4,
-      "core": false
-    },
-    {
-      "id": "universal-phenomena",
-      "title": "Universal Phenomena in Learning",
-      "summary": "Properties that training seems to share across networks \u2014 inductive biases from initialization and optimization, structure in the data (the Random Hierarchy Model), and the representations networks converge to.",
-      "tags": [
-        "course",
-        "representations"
-      ],
-      "goals": [
-        "Describe the Random Hierarchy Model and its critical data size",
-        "Measure a layer's sensitivity to synonym swaps at each level of the hierarchy",
-        "Relate small initialization to early neuron alignment"
-      ],
-      "resources": [
-        {
-          "title": "Cagnetta et al. (2024) \u2014 How Deep Neural Networks Learn Compositional Data \u2014 The Random Hierarchy Model",
-          "url": "https://arxiv.org/abs/2307.02129"
-        },
-        {
-          "title": "Min, Mallada & Vidal (2024) \u2014 Early Neuron Alignment in Two-layer ReLU Networks with Small Initialization",
-          "url": "https://arxiv.org/abs/2307.12851"
-        },
-        {
-          "title": "Chizat, Oyallon & Bach (2019) \u2014 On Lazy Training in Differentiable Programming",
-          "url": "https://arxiv.org/abs/1812.07956"
-        }
-      ],
-      "kind": "notebook",
-      "href": "https://molab.marimo.io/github/tristongrayston/PhysicsOfLearning/blob/main/Week12_13/Universal_Representions.py",
-      "source": "https://github.com/tristongrayston/PhysicsOfLearning/blob/main/Week12_13/Universal_Representions.py",
-      "host": "molab",
-      "size": 1.73,
+      "size": 1.48,
       "core": false
     },
     {
@@ -999,16 +1200,31 @@
         "Show that the gap in the bound is $k_B T \\cdot \\mathrm{KL}(q \\,\\|\\, p)$",
         "Identify the bound with the negative ELBO of variational inference"
       ],
-      "resources": [],
+      "resources": [
+        {
+          "title": "Blei, Kucukelbir & McAuliffe (2017) \u2014 Variational Inference \u2014 A Review for Statisticians",
+          "url": "https://arxiv.org/abs/1601.00670"
+        },
+        {
+          "title": "MacKay \u2014 Information Theory, Inference, and Learning Algorithms, ch. 33 (variational methods)",
+          "url": "https://www.inference.org.uk/itila/book.html"
+        }
+      ],
       "kind": "markdown",
       "href": "concepts/variational-free-energy.html",
       "source": null,
       "host": "local",
-      "size": 1.24,
+      "size": 1.32,
       "core": false
     }
   ],
   "edges": [
+    {
+      "source": "neural-network-basics",
+      "target": "architectures",
+      "type": "hard",
+      "reason": "Every architecture here is a variation on the fully connected network."
+    },
     {
       "source": "gradient-noise",
       "target": "critical-batch-size",
@@ -1034,6 +1250,18 @@
       "reason": "The model is a two-layer network with identity activation."
     },
     {
+      "source": "dynamical-systems",
+      "target": "deep-linear-networks",
+      "type": "hard",
+      "reason": "Each mode obeys the logistic equation, whose solution is the sigmoid learning curve."
+    },
+    {
+      "source": "probability-basics",
+      "target": "deep-linear-networks",
+      "type": "soft",
+      "reason": "Whitened inputs are defined by their covariance."
+    },
+    {
       "source": "gradient-descent",
       "target": "descent-lemma",
       "type": "hard",
@@ -1052,6 +1280,18 @@
       "reason": "$\\beta$ bounds the Hessian's eigenvalues, so it caps the sharpness everywhere."
     },
     {
+      "source": "multivariable-calculus",
+      "target": "dynamical-systems",
+      "type": "hard",
+      "reason": "Linearizing around a fixed point uses the Taylor expansion and the Jacobian."
+    },
+    {
+      "source": "eigendecomposition-svd",
+      "target": "dynamical-systems",
+      "type": "soft",
+      "reason": "Stability in many dimensions is read off the eigenvalues of the Jacobian."
+    },
+    {
       "source": "linear-algebra",
       "target": "eigendecomposition-svd",
       "type": "hard",
@@ -1068,6 +1308,12 @@
       "target": "energy-based-models",
       "type": "hard",
       "reason": "Quadratic energies $-\\tfrac12 s^\\top W s$ are written with matrices."
+    },
+    {
+      "source": "probability-basics",
+      "target": "entropy-information",
+      "type": "hard",
+      "reason": "All three quantities are expectations of $-\\log p$ under a distribution, and the KL bound uses Jensen's inequality."
     },
     {
       "source": "probability-basics",
@@ -1100,6 +1346,12 @@
       "reason": "The flow is an ODE driven by the gradient, and $dL/dt$ follows from the chain rule."
     },
     {
+      "source": "dynamical-systems",
+      "target": "gradient-flow",
+      "type": "hard",
+      "reason": "Gradient flow is an ODE; its fixed points and their stability are the minima and saddles of the loss."
+    },
+    {
       "source": "gradient-descent",
       "target": "gradient-noise",
       "type": "hard",
@@ -1110,6 +1362,12 @@
       "target": "gradient-noise",
       "type": "hard",
       "reason": "The noise is the variance of a sample mean."
+    },
+    {
+      "source": "linear-algebra",
+      "target": "gradient-noise",
+      "type": "hard",
+      "reason": "The noise is measured by the trace of the gradient covariance."
     },
     {
       "source": "multivariable-calculus",
@@ -1134,6 +1392,12 @@
       "target": "hessian-curvature",
       "type": "soft",
       "reason": "Curvature describes the local shape of the loss landscape."
+    },
+    {
+      "source": "dynamical-systems",
+      "target": "hessian-curvature",
+      "type": "soft",
+      "reason": "The step-size limit is the stability condition of a discrete map."
     },
     {
       "source": "probability-basics",
@@ -1172,16 +1436,16 @@
       "reason": "A Hopfield network is an Ising model whose couplings $J_{ij}$ are learned (Hebbian) rather than fixed."
     },
     {
+      "source": "probability-basics",
+      "target": "hopfield-networks",
+      "type": "soft",
+      "reason": "The stability argument treats crosstalk as a sum of independent $\\pm 1$ terms."
+    },
+    {
       "source": "hessian-curvature",
       "target": "hyperparameter-disentangle",
       "type": "hard",
       "reason": "Edge of stability is defined via the top Hessian eigenvalue."
-    },
-    {
-      "source": "limits-of-learning",
-      "target": "hyperparameter-disentangle",
-      "type": "soft",
-      "reason": "Both study how hyperparameters change the training regime."
     },
     {
       "source": "gradient-noise",
@@ -1238,6 +1502,12 @@
       "reason": "The dispute uses a rescaling symmetry to change sharpness without changing the function."
     },
     {
+      "source": "langevin-dynamics",
+      "target": "hyperparameter-disentangle",
+      "type": "soft",
+      "reason": "The physics analogy treats SGD as Langevin dynamics at a temperature."
+    },
+    {
       "source": "gradient-descent",
       "target": "implicit-bias",
       "type": "hard",
@@ -1276,8 +1546,26 @@
     {
       "source": "probability-basics",
       "target": "initialization-criticality",
-      "type": "soft",
+      "type": "hard",
       "reason": "Weights are random variables, and wide networks are Gaussian processes."
+    },
+    {
+      "source": "mean-field-theory",
+      "target": "initialization-criticality",
+      "type": "soft",
+      "reason": "Signal propagation is analysed with the same self-consistent mean-field idea."
+    },
+    {
+      "source": "architectures",
+      "target": "initialization-criticality",
+      "type": "soft",
+      "reason": "Residual connections and LayerNorm give criticality by design."
+    },
+    {
+      "source": "dynamical-systems",
+      "target": "initialization-criticality",
+      "type": "soft",
+      "reason": "The phases are the stability of a fixed point of the layer-to-layer map."
     },
     {
       "source": "statistical-mechanics-basics",
@@ -1286,28 +1574,40 @@
       "reason": "Its behaviour at temperature $T$ is the Boltzmann distribution over spin configurations."
     },
     {
-      "source": "mean-field-theory",
-      "target": "limits-of-learning",
+      "source": "entropy-information",
+      "target": "ising-model",
       "type": "soft",
-      "reason": "The rich regime is the mean-field limit of wide networks."
+      "reason": "The order\u2013disorder transition is energy against entropy."
     },
     {
-      "source": "rich-lazy-regimes",
-      "target": "limits-of-learning",
+      "source": "linear-algebra",
+      "target": "kernel-methods",
       "type": "hard",
-      "reason": "The notebook's subject."
+      "reason": "Kernels are inner products, and kernel regression inverts the Gram matrix."
     },
     {
-      "source": "neural-tangent-kernel",
-      "target": "limits-of-learning",
-      "type": "hard",
-      "reason": "Lazy training is kernel regression with the tangent kernel."
-    },
-    {
-      "source": "deep-linear-networks",
-      "target": "limits-of-learning",
+      "source": "gradient-descent",
+      "target": "kernel-methods",
       "type": "soft",
-      "reason": "Deep linear networks give a solvable example of rich dynamics."
+      "reason": "Gradient descent on a kernel model gives the function-space dynamics used by the NTK."
+    },
+    {
+      "source": "statistical-mechanics-basics",
+      "target": "langevin-dynamics",
+      "type": "hard",
+      "reason": "Its stationary distribution is the Boltzmann distribution."
+    },
+    {
+      "source": "gradient-noise",
+      "target": "langevin-dynamics",
+      "type": "hard",
+      "reason": "Minibatch noise is what the analogy models."
+    },
+    {
+      "source": "gradient-flow",
+      "target": "langevin-dynamics",
+      "type": "hard",
+      "reason": "Langevin dynamics is gradient flow with added noise."
     },
     {
       "source": "neural-network-basics",
@@ -1346,6 +1646,12 @@
       "reason": "Justifies the Weiss approximation as the best independent-unit distribution."
     },
     {
+      "source": "dynamical-systems",
+      "target": "mean-field-theory",
+      "type": "soft",
+      "reason": "The self-consistency equation is solved by fixed-point iteration."
+    },
+    {
       "source": "generalization",
       "target": "memorization",
       "type": "hard",
@@ -1376,6 +1682,18 @@
       "reason": "Networks are trained by gradient-based optimization."
     },
     {
+      "source": "multivariable-calculus",
+      "target": "neural-network-basics",
+      "type": "hard",
+      "reason": "Backpropagation is the chain rule."
+    },
+    {
+      "source": "entropy-information",
+      "target": "neural-network-basics",
+      "type": "soft",
+      "reason": "The classification loss is cross-entropy."
+    },
+    {
       "source": "neural-network-basics",
       "target": "neural-tangent-kernel",
       "type": "hard",
@@ -1386,6 +1704,12 @@
       "target": "neural-tangent-kernel",
       "type": "hard",
       "reason": "Linearization is a first-order Taylor expansion in the parameters."
+    },
+    {
+      "source": "kernel-methods",
+      "target": "neural-tangent-kernel",
+      "type": "hard",
+      "reason": "The linearized network is a kernel model with features $\\nabla_w f$."
     },
     {
       "source": "symmetry",
@@ -1436,10 +1760,28 @@
       "reason": "Expanding the Weiss mean-field free energy near $T_c$ gives a Landau free energy."
     },
     {
+      "source": "dynamical-systems",
+      "target": "phase-transitions",
+      "type": "soft",
+      "reason": "Critical slowing down is a fixed point losing its stability."
+    },
+    {
       "source": "probability-basics",
       "target": "power-laws",
       "type": "hard",
       "reason": "Zipf's law is a power-law probability distribution."
+    },
+    {
+      "source": "gradient-descent",
+      "target": "regularization",
+      "type": "hard",
+      "reason": "Weight decay is a modification of the gradient step."
+    },
+    {
+      "source": "generalization",
+      "target": "regularization",
+      "type": "hard",
+      "reason": "Regularization exists to choose solutions that generalize."
     },
     {
       "source": "linear-algebra",
@@ -1450,8 +1792,14 @@
     {
       "source": "eigendecomposition-svd",
       "target": "representation-similarity",
-      "type": "soft",
+      "type": "hard",
       "reason": "Principal angles are computed with an SVD."
+    },
+    {
+      "source": "kernel-methods",
+      "target": "representation-similarity",
+      "type": "soft",
+      "reason": "An RSM is the Gram matrix of a linear kernel, and CKA compares kernels."
     },
     {
       "source": "neural-tangent-kernel",
@@ -1472,6 +1820,12 @@
       "reason": "Deep linear networks give a solvable example of rich dynamics."
     },
     {
+      "source": "kernel-methods",
+      "target": "rich-lazy-regimes",
+      "type": "soft",
+      "reason": "Lazy training is kernel regression with a fixed kernel."
+    },
+    {
       "source": "hessian-curvature",
       "target": "saddle-to-saddle",
       "type": "hard",
@@ -1488,6 +1842,12 @@
       "target": "saddle-to-saddle",
       "type": "soft",
       "reason": "Saddles and plateaus are features of the loss landscape."
+    },
+    {
+      "source": "dynamical-systems",
+      "target": "saddle-to-saddle",
+      "type": "hard",
+      "reason": "Escape time from a saddle comes from exponential growth along an unstable direction."
     },
     {
       "source": "generalization",
@@ -1530,6 +1890,18 @@
       "target": "scaling-laws",
       "type": "soft",
       "reason": "Structured data with discrete parts underlies the quantization model."
+    },
+    {
+      "source": "architectures",
+      "target": "scaling-laws",
+      "type": "hard",
+      "reason": "Kaplan et al.'s models are transformers, and the depth experiment compares architectures."
+    },
+    {
+      "source": "entropy-information",
+      "target": "scaling-laws",
+      "type": "soft",
+      "reason": "Loss is cross-entropy, bounded below by the entropy of the data."
     },
     {
       "source": "deep-linear-networks",
@@ -1598,6 +1970,12 @@
       "reason": "Symmetry breaking happens in parameter space, not in the learned function."
     },
     {
+      "source": "regularization",
+      "target": "semantic-development",
+      "type": "soft",
+      "reason": "The Landau demonstration is driven by weight decay."
+    },
+    {
       "source": "neural-tangent-kernel",
       "target": "silent-alignment",
       "type": "hard",
@@ -1614,6 +1992,12 @@
       "target": "silent-alignment",
       "type": "soft",
       "reason": "Alignment happens during the initial plateau."
+    },
+    {
+      "source": "kernel-methods",
+      "target": "silent-alignment",
+      "type": "hard",
+      "reason": "Alignment is measured with kernel\u2013target alignment of the tangent kernel."
     },
     {
       "source": "neural-network-basics",
@@ -1650,6 +2034,18 @@
       "target": "similar-representations",
       "type": "soft",
       "reason": "Which representation training picks when many fit."
+    },
+    {
+      "source": "architectures",
+      "target": "similar-representations",
+      "type": "hard",
+      "reason": "The experiments use a CNN on the Random Hierarchy Model and learned embeddings."
+    },
+    {
+      "source": "regularization",
+      "target": "similar-representations",
+      "type": "soft",
+      "reason": "Minimum-norm solutions remove the auxiliary part of the representation."
     },
     {
       "source": "rich-lazy-regimes",
@@ -1706,6 +2102,12 @@
       "reason": "The Boltzmann distribution is a probability distribution over microstates."
     },
     {
+      "source": "entropy-information",
+      "target": "statistical-mechanics-basics",
+      "type": "hard",
+      "reason": "The free energy $F = E - TS$ uses the entropy."
+    },
+    {
       "source": "linear-algebra",
       "target": "symmetry",
       "type": "hard",
@@ -1724,40 +2126,10 @@
       "reason": "Noether's theorem for learning is stated along gradient-flow trajectories."
     },
     {
-      "source": "neural-network-basics",
-      "target": "universal-phenomena",
+      "source": "dynamical-systems",
+      "target": "symmetry",
       "type": "hard",
-      "reason": "The experiments train fully connected and convolutional networks."
-    },
-    {
-      "source": "semantic-development",
-      "target": "universal-phenomena",
-      "type": "soft",
-      "reason": "Small-initialization alignment is assumed in Saxe et al. (2019)."
-    },
-    {
-      "source": "similar-representations",
-      "target": "universal-phenomena",
-      "type": "soft",
-      "reason": "Converging representations are one of the universal phenomena discussed."
-    },
-    {
-      "source": "hierarchical-data",
-      "target": "universal-phenomena",
-      "type": "hard",
-      "reason": "The Random Hierarchy Model is the main dataset."
-    },
-    {
-      "source": "silent-alignment",
-      "target": "universal-phenomena",
-      "type": "hard",
-      "reason": "Small-initialization neuron alignment is one of the phenomena."
-    },
-    {
-      "source": "representation-similarity",
-      "target": "universal-phenomena",
-      "type": "soft",
-      "reason": "Converging representations are compared across networks."
+      "reason": "Spontaneous symmetry breaking is a pitchfork bifurcation."
     },
     {
       "source": "statistical-mechanics-basics",
@@ -1770,6 +2142,12 @@
       "target": "variational-free-energy",
       "type": "hard",
       "reason": "Uses expectations, Jensen's inequality and the KL divergence."
+    },
+    {
+      "source": "entropy-information",
+      "target": "variational-free-energy",
+      "type": "hard",
+      "reason": "The gap $F[q] - F$ is a KL divergence."
     }
   ],
   "papers": [
@@ -2145,15 +2523,7 @@
     },
     {
       "source": "chizat-2019",
-      "target": "limits-of-learning"
-    },
-    {
-      "source": "chizat-2019",
       "target": "rich-lazy-regimes"
-    },
-    {
-      "source": "chizat-2019",
-      "target": "universal-phenomena"
     },
     {
       "source": "woodworth-2020",
@@ -2404,10 +2774,6 @@
       "target": "hierarchical-data"
     },
     {
-      "source": "cagnetta-2024",
-      "target": "universal-phenomena"
-    },
-    {
       "source": "van-rossem-2025",
       "target": "similar-representations"
     },
@@ -2450,10 +2816,6 @@
     {
       "source": "min-2024",
       "target": "silent-alignment"
-    },
-    {
-      "source": "min-2024",
-      "target": "universal-phenomena"
     }
   ]
 }

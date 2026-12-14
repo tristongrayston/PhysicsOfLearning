@@ -662,6 +662,24 @@ if (typeof document !== "undefined") {
     if (m.length) { showDetails(m[0].id); cy.animate({ center: { eles: cy.getElementById(m[0].id) }, duration: 250 }); }
   });
 
+  /* ---------- "How to use this map" guide ---------- */
+  const guide = $("#guide");
+  const guideHide = $("#guide-hide");
+  const saveGuidePref = () => store.set("kg.guideHidden", guideHide.checked);
+  const openGuide = () => { if (!guide.open) guide.showModal(); };
+  const closeGuide = () => { saveGuidePref(); if (guide.open) guide.close(); };
+  guide.addEventListener("close", saveGuidePref);   // also covers Esc
+  guideHide.addEventListener("change", saveGuidePref);
+  guide.addEventListener("click", (e) => {
+    if (e.target === guide || e.target.closest("[data-close-guide]")) closeGuide();  // backdrop or close buttons
+  });
+  $("#open-guide").addEventListener("click", openGuide);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-guide]")) { e.preventDefault(); openGuide(); }
+  });
+  guideHide.checked = store.get("kg.guideHidden", true);
+  if (!store.get("kg.guideHidden", false)) openGuide();
+
   /* ---------- init ---------- */
   refreshKnownClasses();
   cy.ready(() => runLayout(readHash));

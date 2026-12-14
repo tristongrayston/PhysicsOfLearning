@@ -9,6 +9,9 @@ prerequisites:
   - id: probability-basics
     type: hard
     reason: The noise is the variance of a sample mean.
+  - id: linear-algebra
+    type: hard
+    reason: The noise is measured by the trace of the gradient covariance.
 content:
   markdown: content/gradient-noise.md
 goals:

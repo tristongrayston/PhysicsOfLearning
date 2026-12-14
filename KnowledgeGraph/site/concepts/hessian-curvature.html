@@ -11,14 +11,56 @@
 <nav class="doc-nav"><a href="../index.html#concept=hessian-curvature">&larr; Back to graph</a></nav>
 <article class="doc-body">
 <h1 id="hessian-curvature">Hessian &amp; Curvature</h1>
-<p>The Hessian $H(\theta) = \nabla^2 L(\theta)$ is the matrix of second derivatives of the loss. Its eigenvalues measure curvature along each eigen-direction; the top eigenvalue $\lambda_{\max}$ is called the <strong>sharpness</strong>.</p>
+<p>The Hessian $H(w) = \nabla^2 L(w)$ is the matrix of second derivatives of the loss, $H_{ij} = \partial^2 L / \partial w_i \partial w_j$. It is symmetric, so it has real eigenvalues and orthonormal eigenvectors. Each eigenvalue is the <strong>curvature</strong> of the loss along its eigenvector: how fast the slope changes as you move that way. The top eigenvalue $\lambda_{\max}$ is called the <strong>sharpness</strong>.</p>
+<h2 id="reading-a-critical-point">Reading a critical point</h2>
+<p>At a critical point ($\nabla L = 0$) the Taylor expansion is $L(w + \delta) \approx L(w) + \frac12 \delta^\top H \delta$, so the eigenvalue signs decide its type:</p>
+<table>
+<thead>
+<tr>
+<th>Hessian eigenvalues</th>
+<th>Critical point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>all positive</td>
+<td>local minimum (a bowl)</td>
+</tr>
+<tr>
+<td>all negative</td>
+<td>local maximum</td>
+</tr>
+<tr>
+<td>mixed signs</td>
+<td>saddle point</td>
+</tr>
+<tr>
+<td>some zero</td>
+<td>flat directions; second order cannot decide</td>
+</tr>
+</tbody>
+</table>
+<h2 id="worked-example-a-two-layer-scalar-network">Worked example: a two-layer scalar network</h2>
+<p>Take $L(a, b) = \frac12 (s - ab)^2$, the loss of $f(x) = abx$ fitting a target of strength $s &gt; 0$. Differentiating twice,</p>
+<p>$$H(a, b) = \begin{pmatrix} b^2 &amp; 2ab - s \\ 2ab - s &amp; a^2 \end{pmatrix}.$$</p>
+<ul>
+<li><strong>At the origin</strong>, $H = \begin{pmatrix} 0 &amp; -s \\ -s &amp; 0\end{pmatrix}$ with eigenvalues $\pm s$: a saddle. The loss falls along $a = b$ and rises along $a = -b$.</li>
+<li><strong>On the valley of minima</strong> $ab = s$, $H = \begin{pmatrix} b^2 &amp; s \\ s &amp; a^2\end{pmatrix}$ has determinant $a^2 b^2 - s^2 = 0$ and trace $a^2 + b^2$. So its eigenvalues are $0$, along the valley, and $a^2 + b^2$. Every point on the valley fits the data equally well, but the sharpness $a^2 + b^2 \ge 2ab = 2s$ is smallest at the balanced point $a = b$.</li>
+</ul>
 <h2 id="stability-of-gradient-descent-on-a-quadratic">Stability of gradient descent on a quadratic</h2>
-<p>Take $L(\theta) = \tfrac12 \lambda \theta^2$. Gradient descent gives</p>
-<p>$$\theta_{t+1} = (1 - \eta\lambda)\, \theta_t.$$</p>
+<p>Take $L(w) = \tfrac12 \lambda w^2$. Gradient descent gives</p>
+<p>$$w_{t+1} = (1 - \eta\lambda)\, w_t .$$</p>
 <p>This converges iff $|1 - \eta\lambda| &lt; 1$, i.e. $\lambda &lt; 2/\eta$. For a general quadratic, every Hessian eigenvalue must satisfy this, so the condition is</p>
 <p>$$\lambda_{\max} &lt; \frac{2}{\eta}.$$</p>
-<h2 id="edge-of-stability">Edge of stability</h2>
-<p>Cohen et al. observed that during full-batch training of neural networks, sharpness rises until it reaches $2/\eta$ and then hovers there while the loss still (non-monotonically) decreases.</p>
+<p>The sharpest direction is the first to go unstable. Near a minimum of any smooth loss the same holds, using the Hessian at the minimum: a minimum sharper than $2/\eta$ cannot hold gradient descent.</p>
+<h2 id="progressive-sharpening-and-the-edge-of-stability">Progressive sharpening and the edge of stability</h2>
+<p>Cohen et al. (2021) observed that during full-batch training of neural networks, sharpness rises steadily (<strong>progressive sharpening</strong>) until it reaches $2/\eta$, then hovers there (the <strong>edge of stability</strong>) while the loss keeps decreasing, non-monotonically.</p>
+<h2 id="where-it-shows-up">Where it shows up</h2>
+<ul>
+<li><a class="xref" href="descent-lemma.html"><em>Descent Lemma &amp; β-Smoothness</em></a>: a global bound on the Hessian's eigenvalues.</li>
+<li><a class="xref" href="../index.html#concept=hyperparameter-disentangle"><em>Hyperparameters Decide Which Minima Are Reachable</em></a>: the edge of stability and which minima a step size can reach.</li>
+<li><a class="xref" href="saddle-to-saddle.html"><em>Saddles, Plateaus &amp; Saddle-to-Saddle Dynamics</em></a>: escape along negative-curvature directions.</li>
+</ul>
 </article>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>

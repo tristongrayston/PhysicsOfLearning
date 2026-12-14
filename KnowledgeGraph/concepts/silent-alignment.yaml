@@ -12,6 +12,9 @@ prerequisites:
   - id: saddle-to-saddle
     type: soft
     reason: Alignment happens during the initial plateau.
+  - id: kernel-methods
+    type: hard
+    reason: Alignment is measured with kernel–target alignment of the tangent kernel.
 content:
   markdown: content/silent-alignment.md
 goals:
